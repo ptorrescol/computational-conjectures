@@ -1,0 +1,66 @@
+{
+  "checked": "2026-11-29",
+  "scale": "1000000000000000",
+  "graph": {
+    "witness": {
+      "degrees": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "products": [
+        3,
+        4,
+        6,
+        6
+      ],
+      "lower": "10524877143252584",
+      "upper": "10524877143252593"
+    },
+    "graphCounts": {
+      "2": 0,
+      "3": 0,
+      "4": 15,
+      "5": 125
+    },
+    "maximizerCopies": 12,
+    "nonmaxUpper": "10000000000000008",
+    "globalMaximality": "Connected simple graph with 4 edges has at most 5 vertices; all cases enumerated."
+  },
+  "threeUniform": {
+    "witness": {
+      "degrees": [
+        4,
+        4,
+        3,
+        3,
+        1
+      ],
+      "products": [
+        16,
+        36,
+        36,
+        48,
+        48
+      ],
+      "lower": "30728414928479162",
+      "upper": "30728414928479172"
+    },
+    "balancedCount": 12,
+    "otherCount": 240,
+    "balancedUpper": "26943012562182540",
+    "globalMaximality": "Not claimed or needed: witness beats every structure permitted by the conjecture."
+  },
+  "rationalProofs": true,
+  "unrestrictedGraphCounts": {
+    "2": 0,
+    "3": 0,
+    "4": 15,
+    "5": 135,
+    "6": 330,
+    "7": 315,
+    "8": 105
+  },
+  "disconnectedThreeUniformBound": "Every disconnected simple 3-uniform hypergraph with 5 edges has F<30, whereas witness F>30; proof in script comments and audit report."
+}

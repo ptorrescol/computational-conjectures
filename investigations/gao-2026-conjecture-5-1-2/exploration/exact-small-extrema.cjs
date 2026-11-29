@@ -1,0 +1,23 @@
+const fs=require('fs'),assert=require('assert/strict');
+// Enumerates vertex-incidence types with labelled edges. Every simple
+// k-uniform hypergraph without isolated vertices is represented, possibly
+// repeatedly under edge permutations. No bound on vertex count is imposed.
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+function sqrtFloor(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));for(;;){let y=(x+n/x)/2n;if(y>=x)return x;x=y;}}
+const SCALE=10n**18n;
+function radical(products){const terms=new Map();for(const p of products){let t=p,s=1;for(let a=2;a*a<=t;a++)while(t%(a*a)===0){s*=a;t/=a*a;}let num=BigInt(s*(p+1)),den=BigInt(p);const old=terms.get(t)||[0n,1n];num=num*old[1]+old[0]*den;den*=old[1];let g=gcd(num,den);terms.set(t,[num/g,den/g]);}return [...terms].sort((a,b)=>a[0]-b[0]).map(([r,[a,b]])=>`${a}/${b}*sqrt(${r})`).join('+');}
+function exactScore(products){let lower=0n,upper=0n;for(const q of products){let p=BigInt(q),r=sqrtFloor(p*SCALE*SCALE);assert(r*r<=p*SCALE*SCALE&&(r+1n)**2n>p*SCALE*SCALE);lower+=r*(p+1n)/p;upper+=(r+1n)*(p+1n)/p+1n;}return {lower,upper};}
+function run(k,m,seconds){const start=Date.now(),size=1<<m,types=[];for(let mask=1;mask<size;mask++){let bits=[];for(let i=0;i<m;i++)if(mask>>i&1)bits.push(i);types.push({mask,bits,d:bits.length});}types.sort((a,b)=>b.d-a.d||a.mask-b.mask);const rem=Array(m).fill(k),counts=Array(types.length).fill(0),products=Array(m).fill(1),suffix=Array(types.length+1).fill(0),cache=new Map();for(let i=types.length-1;i>=0;i--)suffix[i]=suffix[i+1]|types[i].mask;let visits=0,valid=0,complete=true,best=-Infinity,bestProducts,bestCounts,bestKey,tieDegreePatterns=new Set(),uncertain=0,bestInterval;
+ function visit(){// Different labelled hyperedges must be different sets.
+  for(let i=0;i<m;i++)for(let j=0;j<i;j++){let different=false;for(let z=0;z<types.length;z++)if(counts[z]&&((types[z].mask>>i&1)!==(types[z].mask>>j&1))){different=true;break;}if(!different)return;}
+  let seen=1;for(let pass=0;pass<m;pass++)for(let z=0;z<types.length;z++)if(counts[z]&&(types[z].mask&seen))seen|=types[z].mask;if(seen!==size-1)return;valid++;const pk=[...products].sort((a,b)=>a-b).join(',');let interval=cache.get(pk);if(!interval){interval=exactScore(products);cache.set(pk,interval);}if(bestInterval&&interval.upper<bestInterval.lower)return;let score=products.reduce((s,p)=>s+Math.sqrt(p)+1/Math.sqrt(p),0);const key=radical(products);let replace=!bestKey;if(bestKey&&key!==bestKey){if(interval.lower>bestInterval.upper)replace=true;else if(interval.upper<bestInterval.lower)return;else {uncertain++;throw Error('Exact enclosures overlap for different radical forms');}}
+  if(replace){best=score;bestProducts=[...products];bestCounts=[...counts];bestKey=key;bestInterval=interval;tieDegreePatterns=new Set();}if(key===bestKey){let ds=[];for(let z=0;z<types.length;z++)for(let c=0;c<counts[z];c++)ds.push(types[z].d);tieDegreePatterns.add(ds.sort((a,b)=>b-a).join(','));}
+ }
+ function search(pos){if((++visits&16383)===0&&Date.now()-start>seconds*1000){complete=false;throw 'budget';}let needed=0;for(let i=0;i<m;i++)if(rem[i])needed|=1<<i;if(!needed){visit();return;}if(pos===types.length||(needed&~suffix[pos]))return;const t=types[pos];let max=Math.min(...t.bits.map(i=>rem[i]));for(let c=max;c>=0;c--){counts[pos]=c;for(let i of t.bits){rem[i]-=c;products[i]*=t.d**c;}search(pos+1);for(let i of t.bits){rem[i]+=c;products[i]/=t.d**c;}}counts[pos]=0;
+ }
+ try{search(0);}catch(e){if(e!=='budget')throw e;}
+ let E=Array.from({length:m},()=>[]),v=0;for(let z=0;z<types.length;z++)for(let c=0;c<(bestCounts?.[z]||0);c++){for(let i of types[z].bits)E[i].push(v);v++;}
+ return {k,m,complete,visits,validRepresentations:valid,seconds:(Date.now()-start)/1000,best,bestProducts,bestRadicalForm:bestKey,bestInterval,tiedDegreePatterns:[...tieDegreePatterns],witnessEdges:E,witnessVertexCount:v,uncertain};
+}
+const extended=process.argv.includes('--extended');
+const jobs=extended?[[2,7,20],[2,8,20],[4,5,25]]:[[2,3,15],[2,4,15],[2,5,20],[2,6,25],[3,4,20],[3,5,30],[3,6,45]];let results=[];for(const [k,m,budget] of jobs){const r=run(k,m,budget);results.push(r);fs.writeFileSync(__dirname+(extended?'/exact-extended-extrema-results.json':'/exact-small-extrema-results.json'),JSON.stringify({method:'Exhaustive incidence-type enumeration; complete=false means a time-limited partial enumeration. All objective comparisons use exact integer enclosures and canonical radical forms. Floating-point values are display only.',results},(_,v)=>typeof v==='bigint'?v.toString():v,2));console.log(JSON.stringify(r,(_,v)=>typeof v==='bigint'?v.toString():v));}

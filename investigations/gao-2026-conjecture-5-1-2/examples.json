@@ -1,0 +1,39 @@
+{
+  "label_convention": "Vertices are integers from 1 through vertex_count, matching the note.",
+  "cases": [
+    {
+      "id": "triangle-with-pendant-edge",
+      "k": 2,
+      "m": 4,
+      "vertex_count": 4,
+      "edges": [[1,2],[1,3],[1,4],[2,3]],
+      "expected_degrees": [3,2,2,1],
+      "expected_products": [6,6,3,4],
+      "conjectured_regular_degree": 2,
+      "witness_exact": "7*sqrt(6)/3 + 4*sqrt(3)/3 + 5/2",
+      "predicted_exact": "10"
+    },
+    {
+      "id": "three-uniform-five-edges",
+      "k": 3,
+      "m": 5,
+      "vertex_count": 5,
+      "edges": [[1,2,3],[1,2,4],[1,2,5],[1,3,4],[2,3,4]],
+      "expected_degrees": [4,4,3,3,1],
+      "expected_products": [48,48,16,36,36],
+      "conjectured_regular_degree": 3,
+      "witness_exact": "199/12 + 49*sqrt(3)/6",
+      "predicted_exact": "140*sqrt(3)/9"
+    }
+  ],
+  "infinite_family": {
+    "k": 2,
+    "construction": "K_n with one new pendant vertex",
+    "n_min": 7,
+    "edge_count": "n*(n-1)/2 + 1",
+    "predicted_upper_twice": "n^3 - 3*n^2 + 9*n - 7",
+    "core_lower_twice": "n*(n-1)^2",
+    "twice_bound_difference": "(n-1)*(n-7)",
+    "proof": "note/main.tex, section 3"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "method": "Exhaustive incidence-type enumeration; complete=false means a time-limited partial enumeration. All objective comparisons use exact integer enclosures and canonical radical forms. Floating-point values are display only.",
+  "results": [
+    {
+      "k": 2,
+      "m": 7,
+      "complete": true,
+      "visits": 9978154,
+      "validRepresentations": 146003,
+      "seconds": 1.913,
+      "best": 23.7583302491977,
+      "bestProducts": [
+        12,
+        12,
+        12,
+        4,
+        9,
+        9,
+        9
+      ],
+      "bestRadicalForm": "25/2*sqrt(1)+13/2*sqrt(3)",
+      "bestInterval": {
+        "lower": "23758330249197702406",
+        "upper": "23758330249197702420"
+      },
+      "tiedDegreePatterns": [
+        "4,3,3,3,1"
+      ],
+      "witnessEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "witnessVertexCount": 5,
+      "uncertain": 0
+    },
+    {
+      "k": 2,
+      "m": 8,
+      "complete": false,
+      "visits": 103383040,
+      "validRepresentations": 563505,
+      "seconds": 20.019,
+      "best": 28.958401362942524,
+      "bestProducts": [
+        16,
+        12,
+        12,
+        8,
+        12,
+        12,
+        8,
+        9
+      ],
+      "bestRadicalForm": "91/12*sqrt(1)+9/2*sqrt(2)+26/3*sqrt(3)",
+      "bestInterval": {
+        "lower": "28958401362942530927",
+        "upper": "28958401362942530943"
+      },
+      "tiedDegreePatterns": [
+        "4,4,3,3,2"
+      ],
+      "witnessEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "witnessVertexCount": 5,
+      "uncertain": 0
+    },
+    {
+      "k": 4,
+      "m": 5,
+      "complete": true,
+      "visits": 5739915,
+      "validRepresentations": 450062,
+      "seconds": 0.859,
+      "best": 80.3125,
+      "bestProducts": [
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "bestRadicalForm": "1285/16*sqrt(1)",
+      "bestInterval": {
+        "lower": "80312500000000000000",
+        "upper": "80312500000000000010"
+      },
+      "tiedDegreePatterns": [
+        "4,4,4,4,4"
+      ],
+      "witnessEdges": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "witnessVertexCount": 5,
+      "uncertain": 0
+    }
+  ]
+}

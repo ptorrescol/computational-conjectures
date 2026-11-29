@@ -1,0 +1,21 @@
+{
+  "id": "gao-2026-conjecture-5-1-2",
+  "title": "Counterexamples to Gao's Conjecture 5.1(2)",
+  "author": "Pablo Torres",
+  "created": "2026-11-29",
+  "source": {
+    "author": "Wei Gao",
+    "doi": "10.47443/dml.2025.164",
+    "statement": "Conjecture 5.1, part (2)",
+    "page": 14,
+    "version_checked": "Publisher PDF, Discrete Mathematics Letters 17 (2026), pp. 7-14",
+    "pdf": "https://www.dmlett.com/archive/v17/DML26_v17_pp7-14.pdf"
+  },
+  "verification": "exact arguments and executable checks prepared",
+  "independent_review": "pending",
+  "originality": "unconfirmed; no earlier resolution located in recorded searches",
+  "publication": "public research note on GitHub; no journal submission",
+  "correspondence": "email drafted; sending not evidenced",
+  "zenodo": null,
+  "repository": "https://github.com/ptorrescol/computational-conjectures"
+}

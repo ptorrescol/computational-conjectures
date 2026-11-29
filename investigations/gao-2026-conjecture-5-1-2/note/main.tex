@@ -1,0 +1,165 @@
+% Editable in Overleaf. Choose pdfLaTeX as the compiler.
+% The diagrams are drawn in TikZ and can be edited below.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\F}{F}
+\newcommand{\RR}{\mathrm{RR}}
+\newcommand{\R}{\mathrm{R}}
+\tikzset{vertex/.style={circle,fill=black,inner sep=1.8pt},
+ pendant/.style={draw=red!65!black,thick}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Counterexamples to Conjecture 5.1(2)\par}
+\vspace{5pt}
+{\normalsize Pablo Torres\par}
+\vspace{4pt}
+{\small 29 November 2026}
+\end{center}
+
+An extremal problem asks which connected uniform hypergraph with a fixed number
+of hyperedges maximizes a given degree-based index. For the sum of the Randi\'{c}
+and reciprocal Randi\'{c} indices, Gao~\cite{Gao} proposed an almost-regular
+description of the maximizers. We give two explicit counterexamples to
+Conjecture 5.1(2), including a 3-uniform example, and an infinite family for
+ordinary graphs. Originality and independent review remain unconfirmed.
+
+For an edge $e$, write $p_e=\prod_{v\in e}d_H(v)$, so that
+\[
+\F(H)=(\R+\RR)(H)=\sum_{e\in E(H)}\left(\sqrt{p_e}+\frac1{\sqrt{p_e}}\right).
+\]
+Part~(2) proposes that, when $\binom nk<m<\binom{n+1}k$, a maximizer has
+$n+1$ vertices with all degrees differing by at most one. In each case below,
+a connected simple example exceeds \emph{every} hypergraph of that proposed form.
+
+\section*{1. A graph with four edges}
+For $k=2$ and $m=4$, the proposed form has four vertices and degree sum $8$.
+Its degrees must all equal $2$, forcing the cycle $C_4$, with $\F(C_4)=10$.
+Instead, take $E(G)=\{12,13,14,23\}$, where $ij$ denotes $\{i,j\}$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,font=\small]
+ \foreach \v/\x/\y in {a/0/0,b/1.6/0,c/1.6/1.3,d/0/1.3}
+   \node[vertex] (\v) at (\x,\y) {};
+ \draw (a)--(b)--(c)--(d)--(a);
+ \node[below] at (a) {$2$}; \node[below] at (b) {$2$};
+ \node[above] at (c) {$2$}; \node[above] at (d) {$2$};
+ \node at (0.8,-0.8) {$C_4:\ \F=10$};
+ \node[vertex,label=left:$2$] (u) at (5,0) {};
+ \node[vertex,label=left:$2$] (v) at (5,1.3) {};
+ \node[vertex,label=above:$3$] (w) at (6.5,0.65) {};
+ \node[vertex,label=above:$1$] (z) at (8.4,0.65) {};
+ \draw (u)--(v)--(w)--(u); \draw[pendant] (w)--(z);
+ \node at (6.6,-0.8) {$G:\ \F\approx10.524877$};
+\end{tikzpicture}
+
+{\small Figure 1. The predicted cycle and the competing graph; labels are degrees.}
+\end{center}
+
+The degrees of $G$ are $(3,2,2,1)$, and its edge products are $6,6,3,4$. Hence
+\[
+\F(G)=\frac{7\sqrt6}{3}+\frac{4\sqrt3}{3}+\frac52
+\approx10.5248771433>10.
+\]
+For an exact comparison, $\sqrt6>12/5$ and $\sqrt3>17/10$ give
+$\F(G)>311/30>10$.
+
+\section*{2. A 3-uniform example with five hyperedges}
+For $k=3$ and $m=5$, the proposed form has five vertices and degree sum $15$,
+forcing every degree to equal $3$. Every such hypergraph $B$ therefore has
+\[
+\F(B)=5\left(\sqrt{27}+\frac1{\sqrt{27}}\right)
+=\frac{140\sqrt3}{9}\approx26.9430125622.
+\]
+Take $V(H)=\{1,2,3,4,5\}$ and $E(H)=\{123,124,125,134,234\}$, where $ijk$
+denotes $\{i,j,k\}$. This consists of $K_4^{(3)}$ with an additional hyperedge
+$125$ containing a new vertex. It is connected and simple, with degrees
+$(4,4,3,3,1)$ and edge products $48,48,16,36,36$. Consequently,
+\[
+\F(H)=\frac{199}{12}+\frac{49\sqrt3}{6}\approx30.7284149285,
+\qquad
+\F(H)-\F(B)=\frac{597-266\sqrt3}{36}>\frac{65}{36}>0,
+\]
+using $\sqrt3<2$. Thus the same obstruction also occurs for $k>2$.
+
+\newpage
+\section*{3. An infinite family for $k=2$}
+For every integer $n\ge7$, let $G_n$ be $K_n$ with a new pendant vertex
+attached to one core vertex. It has $n+1$ vertices and $m=\binom n2+1$ edges,
+so $\binom n2<m<\binom{n+1}2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,font=\small]
+ \foreach \i in {0,...,6}
+   \coordinate (v\i) at ({360*\i/7}:1.05);
+ \foreach \i in {0,...,5} {
+   \pgfmathtruncatemacro{\first}{\i+1}
+   \foreach \j in {\first,...,6} {
+     \draw[gray!65] (v\i)--(v\j);
+   }
+ }
+ \foreach \i in {0,...,6} \node[vertex] at (v\i) {};
+ \node[vertex,label=above:degree $1$] (leaf) at (4,0) {};
+ \draw[pendant] (v0)--(leaf);
+ \node[above right] at (v0) {degree $n$};
+ \node at (2.6,-0.4) {new pendant edge};
+ \node at (0,-1.45) {$K_n$ core (illustrated with $n=7$)};
+\end{tikzpicture}
+
+{\small Figure 2. The construction $G_n$; the other $n-1$ core vertices have degree $n-1$.}
+\end{center}
+
+\textbf{Upper bound for every proposed maximizer $B$.}
+Its $n+1$ vertices have total degree
+\[
+2m=n(n-1)+2=(n+1)(n-2)+4.
+\]
+For $n\ge7$, the degree-spread condition therefore forces four degrees equal
+to $n-1$ and the remaining $n-3$ degrees equal to $n-2$.
+For any graph without isolated vertices, AM--GM on each edge $uv$ gives
+\[
+\sqrt{d(u)d(v)}\le\frac{d(u)+d(v)}2,
+\qquad
+\frac1{\sqrt{d(u)d(v)}}\le\frac{1/d(u)+1/d(v)}2.
+\]
+Summing yields $\RR\le\frac12\sum_v d(v)^2$ and $\R\le |V|/2$;
+the latter follows because each vertex contributes $d(v)$ copies of $1/d(v)$.
+Thus
+\begin{align*}
+\F(B)&\le\tfrac12\bigl[4(n-1)^2+(n-3)(n-2)^2+n+1\bigr]\\
+&=\tfrac12(n^3-3n^2+9n-7)=:U_n.
+\end{align*}
+
+\textbf{Lower bound for $G_n$.}
+Each core vertex has degree at least $n-1$. The $\RR$ contribution from
+the $\binom n2$ core edges alone is at least
+\[
+L_n=\binom n2(n-1)=\tfrac12n(n-1)^2.
+\]
+The pendant edge and the $\R$ contributions are strictly positive, so
+$\F(G_n)>L_n$. Finally,
+\[
+L_n-U_n=\tfrac12(n-1)(n-7)\ge0\qquad(n\ge7).
+\]
+Therefore $\F(G_n)>\F(B)$ for every graph $B$ of the proposed form, for every
+$n\ge7$. This gives infinitely many distinct edge counts, starting with
+$m=22,29,37,46,\ldots$; the conclusion does not depend on a finite search.
+
+These comparisons concern part~(2); they do not require a determination of the
+global maximizers or address part~(1).
+
+\begin{thebibliography}{1}\small
+\bibitem{Gao} W. Gao,
+On the Sum of the Randi\'{c} Index and the Reciprocal Randi\'{c} Index of Uniform
+Hypergraphs, \emph{Discrete Mathematics Letters} \textbf{17} (2026), 7--14.
+\href{https://doi.org/10.47443/dml.2025.164}{doi:10.47443/dml.2025.164}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+{
+  "name": "computational-conjectures",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible mathematical investigations by Pablo Torres",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "verify": "node scripts/verify-all.cjs",
+    "test": "node --test tests/verification.test.cjs"
+  }
+}

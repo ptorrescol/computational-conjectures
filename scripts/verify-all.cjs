@@ -1,0 +1,19 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const cases = path.join(root, 'investigations');
+let count = 0;
+for (const entry of fs.readdirSync(cases, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))) {
+  if (!entry.isDirectory()) continue;
+  const verifier = path.join(cases, entry.name, 'verify.cjs');
+  if (!fs.existsSync(verifier)) continue;
+  console.log(`\nVerifying ${entry.name}`);
+  const result = spawnSync(process.execPath, [verifier], { cwd: root, stdio: 'inherit' });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status || 1);
+  count++;
+}
+if (!count) throw new Error('No investigation verifiers found.');
+console.log(`\nAll ${count} investigation verifier(s) passed.`);

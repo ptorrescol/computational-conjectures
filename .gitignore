@@ -1,0 +1,17 @@
+# Private working material and generated outputs
+.local/
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.toc
+.DS_Store
+Thumbs.db
+investigations/*/exploration/generated/

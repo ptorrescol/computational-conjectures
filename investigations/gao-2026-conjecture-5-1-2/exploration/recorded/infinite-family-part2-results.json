@@ -1,0 +1,663 @@
+{
+  "scope": "Exact algebra diagnostics for n=7..100; infinite proof is analytical, not inferred from these samples.",
+  "samples": [
+    {
+      "n": 7,
+      "m": "22",
+      "predictedUpper": 126,
+      "actual": 135.33398007429355,
+      "twiceCertifiedCoreGap": "0"
+    },
+    {
+      "n": 8,
+      "m": "29",
+      "predictedUpper": 192.5,
+      "actual": 206.50059827686812,
+      "twiceCertifiedCoreGap": "7"
+    },
+    {
+      "n": 9,
+      "m": "37",
+      "predictedUpper": 280,
+      "actual": 299.65839336882397,
+      "twiceCertifiedCoreGap": "16"
+    },
+    {
+      "n": 10,
+      "m": "46",
+      "predictedUpper": 391.5,
+      "actual": 417.80868554878197,
+      "twiceCertifiedCoreGap": "27"
+    },
+    {
+      "n": 11,
+      "m": "56",
+      "predictedUpper": 530,
+      "actual": 563.9524835411939,
+      "twiceCertifiedCoreGap": "40"
+    },
+    {
+      "n": 12,
+      "m": "67",
+      "predictedUpper": 698.5,
+      "actual": 741.0905820813256,
+      "twiceCertifiedCoreGap": "55"
+    },
+    {
+      "n": 13,
+      "m": "79",
+      "predictedUpper": 900,
+      "actual": 952.2236222579687,
+      "twiceCertifiedCoreGap": "72"
+    },
+    {
+      "n": 14,
+      "m": "92",
+      "predictedUpper": 1137.5,
+      "actual": 1200.3521310623623,
+      "twiceCertifiedCoreGap": "91"
+    },
+    {
+      "n": 15,
+      "m": "106",
+      "predictedUpper": 1414,
+      "actual": 1488.476548465686,
+      "twiceCertifiedCoreGap": "112"
+    },
+    {
+      "n": 16,
+      "m": "121",
+      "predictedUpper": 1732.5,
+      "actual": 1819.597246608997,
+      "twiceCertifiedCoreGap": "135"
+    },
+    {
+      "n": 17,
+      "m": "137",
+      "predictedUpper": 2096,
+      "actual": 2196.71454379033,
+      "twiceCertifiedCoreGap": "160"
+    },
+    {
+      "n": 18,
+      "m": "154",
+      "predictedUpper": 2507.5,
+      "actual": 2622.8287149004327,
+      "twiceCertifiedCoreGap": "187"
+    },
+    {
+      "n": 19,
+      "m": "172",
+      "predictedUpper": 2970,
+      "actual": 3100.939999364521,
+      "twiceCertifiedCoreGap": "216"
+    },
+    {
+      "n": 20,
+      "m": "191",
+      "predictedUpper": 3486.5,
+      "actual": 3634.0486072899716,
+      "twiceCertifiedCoreGap": "247"
+    },
+    {
+      "n": 21,
+      "m": "211",
+      "predictedUpper": 4060,
+      "actual": 4225.154724296524,
+      "twiceCertifiedCoreGap": "280"
+    },
+    {
+      "n": 22,
+      "m": "232",
+      "predictedUpper": 4693.5,
+      "actual": 4877.258515361395,
+      "twiceCertifiedCoreGap": "315"
+    },
+    {
+      "n": 23,
+      "m": "254",
+      "predictedUpper": 5390,
+      "actual": 5593.360127916101,
+      "twiceCertifiedCoreGap": "352"
+    },
+    {
+      "n": 24,
+      "m": "277",
+      "predictedUpper": 6152.5,
+      "actual": 6376.459694366824,
+      "twiceCertifiedCoreGap": "391"
+    },
+    {
+      "n": 25,
+      "m": "301",
+      "predictedUpper": 6984,
+      "actual": 7229.557334165076,
+      "twiceCertifiedCoreGap": "432"
+    },
+    {
+      "n": 26,
+      "m": "326",
+      "predictedUpper": 7887.5,
+      "actual": 8155.653155523521,
+      "twiceCertifiedCoreGap": "475"
+    },
+    {
+      "n": 27,
+      "m": "352",
+      "predictedUpper": 8866,
+      "actual": 9157.747256848934,
+      "twiceCertifiedCoreGap": "520"
+    },
+    {
+      "n": 28,
+      "m": "379",
+      "predictedUpper": 9922.5,
+      "actual": 10238.839727947541,
+      "twiceCertifiedCoreGap": "567"
+    },
+    {
+      "n": 29,
+      "m": "407",
+      "predictedUpper": 11060,
+      "actual": 11401.930651045594,
+      "twiceCertifiedCoreGap": "616"
+    },
+    {
+      "n": 30,
+      "m": "436",
+      "predictedUpper": 12281.5,
+      "actual": 12650.02010165879,
+      "twiceCertifiedCoreGap": "667"
+    },
+    {
+      "n": 31,
+      "m": "466",
+      "predictedUpper": 13590,
+      "actual": 13986.108149337146,
+      "twiceCertifiedCoreGap": "720"
+    },
+    {
+      "n": 32,
+      "m": "497",
+      "predictedUpper": 14988.5,
+      "actual": 15413.194858306504,
+      "twiceCertifiedCoreGap": "775"
+    },
+    {
+      "n": 33,
+      "m": "529",
+      "predictedUpper": 16480,
+      "actual": 16934.280288023732,
+      "twiceCertifiedCoreGap": "832"
+    },
+    {
+      "n": 34,
+      "m": "562",
+      "predictedUpper": 18067.5,
+      "actual": 18552.36449365945,
+      "twiceCertifiedCoreGap": "891"
+    },
+    {
+      "n": 35,
+      "m": "596",
+      "predictedUpper": 19754,
+      "actual": 20270.447526519558,
+      "twiceCertifiedCoreGap": "952"
+    },
+    {
+      "n": 36,
+      "m": "631",
+      "predictedUpper": 21542.5,
+      "actual": 22091.529434414773,
+      "twiceCertifiedCoreGap": "1015"
+    },
+    {
+      "n": 37,
+      "m": "667",
+      "predictedUpper": 23436,
+      "actual": 24018.61026198585,
+      "twiceCertifiedCoreGap": "1080"
+    },
+    {
+      "n": 38,
+      "m": "704",
+      "predictedUpper": 25437.5,
+      "actual": 26054.690050990863,
+      "twiceCertifiedCoreGap": "1147"
+    },
+    {
+      "n": 39,
+      "m": "742",
+      "predictedUpper": 27550,
+      "actual": 28202.768840559722,
+      "twiceCertifiedCoreGap": "1216"
+    },
+    {
+      "n": 40,
+      "m": "781",
+      "predictedUpper": 29776.5,
+      "actual": 30465.846667420512,
+      "twiceCertifiedCoreGap": "1287"
+    },
+    {
+      "n": 41,
+      "m": "821",
+      "predictedUpper": 32120,
+      "actual": 32846.9235661013,
+      "twiceCertifiedCoreGap": "1360"
+    },
+    {
+      "n": 42,
+      "m": "862",
+      "predictedUpper": 34583.5,
+      "actual": 35348.99956911064,
+      "twiceCertifiedCoreGap": "1435"
+    },
+    {
+      "n": 43,
+      "m": "904",
+      "predictedUpper": 37170,
+      "actual": 37975.0747070994,
+      "twiceCertifiedCoreGap": "1512"
+    },
+    {
+      "n": 44,
+      "m": "947",
+      "predictedUpper": 39882.5,
+      "actual": 40728.14900900633,
+      "twiceCertifiedCoreGap": "1591"
+    },
+    {
+      "n": 45,
+      "m": "991",
+      "predictedUpper": 42724,
+      "actual": 43611.2225021892,
+      "twiceCertifiedCoreGap": "1672"
+    },
+    {
+      "n": 46,
+      "m": "1036",
+      "predictedUpper": 45697.5,
+      "actual": 46627.2952125433,
+      "twiceCertifiedCoreGap": "1755"
+    },
+    {
+      "n": 47,
+      "m": "1082",
+      "predictedUpper": 48806,
+      "actual": 49779.36716460876,
+      "twiceCertifiedCoreGap": "1840"
+    },
+    {
+      "n": 48,
+      "m": "1129",
+      "predictedUpper": 52052.5,
+      "actual": 53070.43838166795,
+      "twiceCertifiedCoreGap": "1927"
+    },
+    {
+      "n": 49,
+      "m": "1177",
+      "predictedUpper": 55440,
+      "actual": 56503.50888583404,
+      "twiceCertifiedCoreGap": "2016"
+    },
+    {
+      "n": 50,
+      "m": "1226",
+      "predictedUpper": 58971.5,
+      "actual": 60081.57869813162,
+      "twiceCertifiedCoreGap": "2107"
+    },
+    {
+      "n": 51,
+      "m": "1276",
+      "predictedUpper": 62650,
+      "actual": 63807.647838570454,
+      "twiceCertifiedCoreGap": "2200"
+    },
+    {
+      "n": 52,
+      "m": "1327",
+      "predictedUpper": 66478.5,
+      "actual": 67684.71632621271,
+      "twiceCertifiedCoreGap": "2295"
+    },
+    {
+      "n": 53,
+      "m": "1379",
+      "predictedUpper": 70460,
+      "actual": 71715.7841792349,
+      "twiceCertifiedCoreGap": "2392"
+    },
+    {
+      "n": 54,
+      "m": "1432",
+      "predictedUpper": 74597.5,
+      "actual": 75903.85141498427,
+      "twiceCertifiedCoreGap": "2491"
+    },
+    {
+      "n": 55,
+      "m": "1486",
+      "predictedUpper": 78894,
+      "actual": 80251.91805003097,
+      "twiceCertifiedCoreGap": "2592"
+    },
+    {
+      "n": 56,
+      "m": "1541",
+      "predictedUpper": 83352.5,
+      "actual": 84762.98410021602,
+      "twiceCertifiedCoreGap": "2695"
+    },
+    {
+      "n": 57,
+      "m": "1597",
+      "predictedUpper": 87976,
+      "actual": 89440.04958069547,
+      "twiceCertifiedCoreGap": "2800"
+    },
+    {
+      "n": 58,
+      "m": "1654",
+      "predictedUpper": 92767.5,
+      "actual": 94286.11450598112,
+      "twiceCertifiedCoreGap": "2907"
+    },
+    {
+      "n": 59,
+      "m": "1712",
+      "predictedUpper": 97730,
+      "actual": 99304.17888997842,
+      "twiceCertifiedCoreGap": "3016"
+    },
+    {
+      "n": 60,
+      "m": "1771",
+      "predictedUpper": 102866.5,
+      "actual": 104497.2427460212,
+      "twiceCertifiedCoreGap": "3127"
+    },
+    {
+      "n": 61,
+      "m": "1831",
+      "predictedUpper": 108180,
+      "actual": 109868.30608690421,
+      "twiceCertifiedCoreGap": "3240"
+    },
+    {
+      "n": 62,
+      "m": "1892",
+      "predictedUpper": 113673.5,
+      "actual": 115420.36892491307,
+      "twiceCertifiedCoreGap": "3355"
+    },
+    {
+      "n": 63,
+      "m": "1954",
+      "predictedUpper": 119350,
+      "actual": 121156.43127185233,
+      "twiceCertifiedCoreGap": "3472"
+    },
+    {
+      "n": 64,
+      "m": "2017",
+      "predictedUpper": 125212.5,
+      "actual": 127079.49313907132,
+      "twiceCertifiedCoreGap": "3591"
+    },
+    {
+      "n": 65,
+      "m": "2081",
+      "predictedUpper": 131264,
+      "actual": 133192.55453748847,
+      "twiceCertifiedCoreGap": "3712"
+    },
+    {
+      "n": 66,
+      "m": "2146",
+      "predictedUpper": 137507.5,
+      "actual": 139498.61547761384,
+      "twiceCertifiedCoreGap": "3835"
+    },
+    {
+      "n": 67,
+      "m": "2212",
+      "predictedUpper": 143946,
+      "actual": 146000.67596957026,
+      "twiceCertifiedCoreGap": "3960"
+    },
+    {
+      "n": 68,
+      "m": "2279",
+      "predictedUpper": 150582.5,
+      "actual": 152701.73602311302,
+      "twiceCertifiedCoreGap": "4087"
+    },
+    {
+      "n": 69,
+      "m": "2347",
+      "predictedUpper": 157420,
+      "actual": 159604.79564764808,
+      "twiceCertifiedCoreGap": "4216"
+    },
+    {
+      "n": 70,
+      "m": "2416",
+      "predictedUpper": 164461.5,
+      "actual": 166712.85485224985,
+      "twiceCertifiedCoreGap": "4347"
+    },
+    {
+      "n": 71,
+      "m": "2486",
+      "predictedUpper": 171710,
+      "actual": 174028.91364567672,
+      "twiceCertifiedCoreGap": "4480"
+    },
+    {
+      "n": 72,
+      "m": "2557",
+      "predictedUpper": 179168.5,
+      "actual": 181555.97203638675,
+      "twiceCertifiedCoreGap": "4615"
+    },
+    {
+      "n": 73,
+      "m": "2629",
+      "predictedUpper": 186840,
+      "actual": 189297.03003255167,
+      "twiceCertifiedCoreGap": "4752"
+    },
+    {
+      "n": 74,
+      "m": "2702",
+      "predictedUpper": 194727.5,
+      "actual": 197255.08764207037,
+      "twiceCertifiedCoreGap": "4891"
+    },
+    {
+      "n": 75,
+      "m": "2776",
+      "predictedUpper": 202834,
+      "actual": 205433.14487258138,
+      "twiceCertifiedCoreGap": "5032"
+    },
+    {
+      "n": 76,
+      "m": "2851",
+      "predictedUpper": 211162.5,
+      "actual": 213834.2017314749,
+      "twiceCertifiedCoreGap": "5175"
+    },
+    {
+      "n": 77,
+      "m": "2927",
+      "predictedUpper": 219716,
+      "actual": 222461.25822590367,
+      "twiceCertifiedCoreGap": "5320"
+    },
+    {
+      "n": 78,
+      "m": "3004",
+      "predictedUpper": 228497.5,
+      "actual": 231317.31436279413,
+      "twiceCertifiedCoreGap": "5467"
+    },
+    {
+      "n": 79,
+      "m": "3082",
+      "predictedUpper": 237510,
+      "actual": 240405.37014885547,
+      "twiceCertifiedCoreGap": "5616"
+    },
+    {
+      "n": 80,
+      "m": "3161",
+      "predictedUpper": 246756.5,
+      "actual": 249728.4255905898,
+      "twiceCertifiedCoreGap": "5767"
+    },
+    {
+      "n": 81,
+      "m": "3241",
+      "predictedUpper": 256240,
+      "actual": 259289.48069430052,
+      "twiceCertifiedCoreGap": "5920"
+    },
+    {
+      "n": 82,
+      "m": "3322",
+      "predictedUpper": 265963.5,
+      "actual": 269091.5354661011,
+      "twiceCertifiedCoreGap": "6075"
+    },
+    {
+      "n": 83,
+      "m": "3404",
+      "predictedUpper": 275930,
+      "actual": 279137.5899119226,
+      "twiceCertifiedCoreGap": "6232"
+    },
+    {
+      "n": 84,
+      "m": "3487",
+      "predictedUpper": 286142.5,
+      "actual": 289430.64403752156,
+      "twiceCertifiedCoreGap": "6391"
+    },
+    {
+      "n": 85,
+      "m": "3571",
+      "predictedUpper": 296604,
+      "actual": 299973.69784848695,
+      "twiceCertifiedCoreGap": "6552"
+    },
+    {
+      "n": 86,
+      "m": "3656",
+      "predictedUpper": 307317.5,
+      "actual": 310769.75135024684,
+      "twiceCertifiedCoreGap": "6715"
+    },
+    {
+      "n": 87,
+      "m": "3742",
+      "predictedUpper": 318286,
+      "actual": 321821.8045480751,
+      "twiceCertifiedCoreGap": "6880"
+    },
+    {
+      "n": 88,
+      "m": "3829",
+      "predictedUpper": 329512.5,
+      "actual": 333132.85744709685,
+      "twiceCertifiedCoreGap": "7047"
+    },
+    {
+      "n": 89,
+      "m": "3917",
+      "predictedUpper": 341000,
+      "actual": 344705.9100522952,
+      "twiceCertifiedCoreGap": "7216"
+    },
+    {
+      "n": 90,
+      "m": "4006",
+      "predictedUpper": 352751.5,
+      "actual": 356543.9623685161,
+      "twiceCertifiedCoreGap": "7387"
+    },
+    {
+      "n": 91,
+      "m": "4096",
+      "predictedUpper": 364770,
+      "actual": 368650.0144004731,
+      "twiceCertifiedCoreGap": "7560"
+    },
+    {
+      "n": 92,
+      "m": "4187",
+      "predictedUpper": 377058.5,
+      "actual": 381027.06615275383,
+      "twiceCertifiedCoreGap": "7735"
+    },
+    {
+      "n": 93,
+      "m": "4279",
+      "predictedUpper": 389620,
+      "actual": 393678.11762982316,
+      "twiceCertifiedCoreGap": "7912"
+    },
+    {
+      "n": 94,
+      "m": "4372",
+      "predictedUpper": 402457.5,
+      "actual": 406606.16883602843,
+      "twiceCertifiedCoreGap": "8091"
+    },
+    {
+      "n": 95,
+      "m": "4466",
+      "predictedUpper": 415574,
+      "actual": 419814.2197756038,
+      "twiceCertifiedCoreGap": "8272"
+    },
+    {
+      "n": 96,
+      "m": "4561",
+      "predictedUpper": 428972.5,
+      "actual": 433305.270452674,
+      "twiceCertifiedCoreGap": "8455"
+    },
+    {
+      "n": 97,
+      "m": "4657",
+      "predictedUpper": 442656,
+      "actual": 447082.32087125885,
+      "twiceCertifiedCoreGap": "8640"
+    },
+    {
+      "n": 98,
+      "m": "4754",
+      "predictedUpper": 456627.5,
+      "actual": 461148.37103527604,
+      "twiceCertifiedCoreGap": "8827"
+    },
+    {
+      "n": 99,
+      "m": "4852",
+      "predictedUpper": 470890,
+      "actual": 475506.4209485455,
+      "twiceCertifiedCoreGap": "9016"
+    },
+    {
+      "n": 100,
+      "m": "4951",
+      "predictedUpper": 485446.5,
+      "actual": 490159.4706147926,
+      "twiceCertifiedCoreGap": "9207"
+    }
+  ]
+}

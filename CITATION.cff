@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "For an individual result, cite its investigation note and exact archived version when available. This citation describes the overall project."
+title: "Computational Conjectures"
+type: software
+authors:
+  - family-names: Torres
+    given-names: Pablo
+    affiliation: IE University
+version: 0.1.0
+abstract: "Computational exploration of mathematical conjectures with explicit examples, exact arguments, and reproducible verification. Public research project; independent review and originality assessments are recorded per investigation. No DOI assigned."
+url: "https://github.com/ptorrescol/computational-conjectures"
+date-released: 2026-11-29

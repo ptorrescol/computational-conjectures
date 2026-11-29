@@ -1,0 +1,372 @@
+{
+  "results": [
+    {
+      "m": 8,
+      "minVertices": 5,
+      "excludedFromVertexCount": 7,
+      "exclusionUpperScaled": "28798221281347034656",
+      "scale": "1000000000000000000",
+      "counts": [
+        {
+          "n": 5,
+          "tested": 45,
+          "connected": 45
+        },
+        {
+          "n": 6,
+          "tested": 6435,
+          "connected": 6165
+        }
+      ],
+      "bestProducts": [
+        8,
+        8,
+        9,
+        12,
+        12,
+        12,
+        12,
+        16
+      ],
+      "bestDegrees": [
+        4,
+        4,
+        3,
+        3,
+        2
+      ],
+      "bestEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bestScore": 28.958401362942528,
+      "bestEnclosure": {
+        "lo": "28958401362942530927",
+        "hi": "28958401362942530943"
+      },
+      "tiedPatterns": [
+        "4,4,3,3,2"
+      ],
+      "status": "Global for connected simple graphs, using proven spectral upper bound for excluded vertex counts and exact exhaustive comparisons below cutoff."
+    },
+    {
+      "m": 9,
+      "minVertices": 5,
+      "excludedFromVertexCount": 7,
+      "exclusionUpperScaled": "34676914536239791292",
+      "scale": "1000000000000000000",
+      "counts": [
+        {
+          "n": 5,
+          "tested": 10,
+          "connected": 10
+        },
+        {
+          "n": 6,
+          "tested": 5005,
+          "connected": 4945
+        }
+      ],
+      "bestProducts": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        16,
+        16,
+        16
+      ],
+      "bestDegrees": [
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "bestEdges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bestScore": 35.2666604983954,
+      "bestEnclosure": {
+        "lo": "35266660498395404814",
+        "hi": "35266660498395404832"
+      },
+      "tiedPatterns": [
+        "4,4,4,3,3"
+      ],
+      "status": "Global for connected simple graphs, using proven spectral upper bound for excluded vertex counts and exact exhaustive comparisons below cutoff."
+    },
+    {
+      "m": 11,
+      "minVertices": 6,
+      "excludedFromVertexCount": 8,
+      "exclusionUpperScaled": "46602816808281585746",
+      "scale": "1000000000000000000",
+      "counts": [
+        {
+          "n": 6,
+          "tested": 1365,
+          "connected": 1365
+        },
+        {
+          "n": 7,
+          "tested": 352716,
+          "connected": 343140
+        }
+      ],
+      "bestProducts": [
+        5,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        20,
+        20,
+        20,
+        20
+      ],
+      "bestDegrees": [
+        5,
+        4,
+        4,
+        4,
+        4,
+        1
+      ],
+      "bestEdges": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "bestScore": 46.966252583997985,
+      "bestEnclosure": {
+        "lo": "46966252583997981079",
+        "hi": "46966252583997981101"
+      },
+      "tiedPatterns": [
+        "5,4,4,4,4,1"
+      ],
+      "status": "Global for connected simple graphs, using proven spectral upper bound for excluded vertex counts and exact exhaustive comparisons below cutoff."
+    },
+    {
+      "m": 14,
+      "minVertices": 6,
+      "excludedFromVertexCount": 8,
+      "exclusionUpperScaled": "68156059729381760098",
+      "scale": "1000000000000000000",
+      "counts": [
+        {
+          "n": 6,
+          "tested": 15,
+          "connected": 15
+        },
+        {
+          "n": 7,
+          "tested": 116280,
+          "connected": 116175
+        }
+      ],
+      "bestProducts": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "bestDegrees": [
+        5,
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "bestEdges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "bestScore": 68.76594202199648,
+      "bestEnclosure": {
+        "lo": "68765942021996466888",
+        "hi": "68765942021996466916"
+      },
+      "tiedPatterns": [
+        "5,5,5,5,4,4"
+      ],
+      "status": "Global for connected simple graphs, using proven spectral upper bound for excluded vertex counts and exact exhaustive comparisons below cutoff."
+    }
+  ]
+}
