@@ -2,9 +2,16 @@
   "name": "computational-conjectures",
   "version": "0.1.0",
   "private": true,
+  "description": "Investigating published mathematical conjectures through computation and rigorous analysis.",
+  "author": "Pablo Torres",
   "license": "SEE LICENSE IN LICENSE.md",
-  "description": "Reproducible mathematical investigations by Pablo Torres",
-  "engines": { "node": ">=22" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ptorrescol/computational-conjectures.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "verify": "node scripts/verify-all.cjs",
     "test": "node --test tests/verification.test.cjs"

@@ -1,46 +1,60 @@
 # Computational Conjectures
 
-Mathematical investigations by **Pablo Torres**, an Applied Mathematics undergraduate at IE University. This project explores published conjectures through computation, explicit examples, and mathematical arguments.
+Investigating published mathematical conjectures through computation and rigorous analysis, searching for proofs, counterexamples, and new insights.
 
-Each investigation explains the original claim, records what was checked, and provides the material needed to reproduce its findings. A computed candidate, an exact argument, an independent review, and a claim of originality are recorded separately.
+A research project by **Pablo Torres**, an Applied Mathematics undergraduate at IE University. Each investigation follows a mathematical question from its original statement through computational exploration and mathematical arguments, with notes and code that others can inspect and reproduce.
+
+[Explore the investigations](#investigations) · [Read the research approach](docs/methodology.md) · [Reproduce the findings](#reproduce-the-findings)
 
 ## Investigations
 
-| Case | Finding | Verification | Originality | Publication |
-| --- | --- | --- | --- | --- |
-| [Gao (2026), Conjecture 5.1(2)](investigations/gao-2026-conjecture-5-1-2/) | Two small counterexamples and an infinite family for ordinary graphs | Exact arguments and executable checks; external review pending | Unconfirmed | Public research note; not independently reviewed |
+The project explores problems across mathematics. The current investigation is listed below; further cases will be added as they develop.
 
-## Reproduce the main findings
+| Investigation | Finding | Current status |
+| --- | --- | --- |
+| [Gao (2026), Conjecture 5.1(2)](investigations/gao-2026-conjecture-5-1-2/) | Two explicit counterexamples and an infinite family for ordinary graphs | Exact arguments and executable checks prepared; independent review pending; originality unconfirmed |
 
-Install Node.js 22 or newer, then run from this directory:
+## A small example with a larger consequence
+
+Which connected graph with four edges maximizes the sum of the Randić and reciprocal Randić indices? For this case, Gao's Conjecture 5.1(2) proposes a four-cycle, where every vertex has two neighbours.
+
+A triangle with one extra vertex attached to it gives a larger value:
+
+```mermaid
+graph TD
+    v1((1)) --- v2((2))
+    v2 --- v3((3))
+    v3 --- v1
+    v1 --- v4((4))
+```
+
+This graph scores approximately **10.524877**, compared with **10** for the four-cycle. An exact inequality establishes the strict difference. The example contradicts the proposed description of a maximizer; it does not need to be the best graph itself.
+
+[Read the illustrated note](investigations/gao-2026-conjecture-5-1-2/note/note.pdf) · [Inspect the examples](investigations/gao-2026-conjecture-5-1-2/examples.json) · [View the verifier](investigations/gao-2026-conjecture-5-1-2/verify.cjs)
+
+## Research approach
+
+Investigations begin with the precise conjecture and relevant literature. Bounded computational experiments help identify promising patterns and constructions, which are then studied through exact calculations and mathematical arguments. Each case records what its evidence establishes and what remains unresolved.
+
+The [research approach](docs/methodology.md) explains this process in more detail. For checking a finding or suggesting a contribution, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Reproduce the findings
+
+With Node.js 22 or newer installed, run these commands from the repository root:
 
 ```sh
 npm run verify
 npm test
 ```
 
-There are no third-party JavaScript dependencies and no installation step. Verification is small and runs locally. Optional historical searches have separate instructions and are not run by these commands. Compiling the notes requires a LaTeX installation or Overleaf.
-
-## Structure
-
-- `investigations/`: self-contained cases, with only the files each needs.
-- `docs/templates/investigation/`: a small starting point for a new case.
-- `docs/methodology.md`: the research, verification, review, and release process.
-- `scripts/`: the project-wide verification runner.
-- `tests/`: checks that the verification rejects invalid evidence.
-
-The Git repository starts **in this folder**. Its parent `MathResearch` directory is not part of the repository.
+There are no third-party JavaScript dependencies or packages to install. These commands run the main verifiers and tests; optional discovery searches are documented separately within each investigation. Instructions for compiling a research note are provided alongside that note.
 
 ## AI assistance
 
-AI tools assist with finding candidate problems, exploring constructions, writing code, and preparing drafts. The project records explicit inputs, exact arguments, and reproducible checks so the results can be assessed independently. AI output and numerical experiments are not treated as independent peer review; the author is responsible for understanding, checking, and accurately presenting released work.
+AI tools assist with finding candidate problems, exploring constructions, writing code, and preparing drafts. Pablo is responsible for understanding, checking, and accurately presenting the work. Explicit arguments and reproducible checks allow readers to assess the findings; AI assistance does not constitute independent mathematical review.
 
-## Review and releases
+## Citation and licensing
 
-This repository shares ongoing research, including findings awaiting independent review. No Zenodo deposit or journal submission has been made. We plan to archive stable, reviewed investigation packages on Zenodo. Updates to an archived investigation receive new versions. A DOI is not mathematical certification or proof of historical priority.
+To cite the overall project, see [CITATION.cff](CITATION.cff). For a specific finding, cite its investigation note and version. Review, originality, and publication status are recorded within each investigation.
 
-Author-facing correspondence and drafts are kept separately from the public-facing investigation. The project is maintained at https://github.com/ptorrescol/computational-conjectures.
-
-## Citation and reuse
-
-See [CITATION.cff](CITATION.cff). For a specific finding, cite that investigation's note and, once available, its version-specific DOI. No DOI has been assigned. Code is licensed under MIT; research notes, documentation, and diagrams under CC BY 4.0. See [LICENSE.md](LICENSE.md) for coverage and third-party exclusions.
+Code is licensed under **MIT**; research notes, documentation, and diagrams under **CC BY 4.0**. See [LICENSE.md](LICENSE.md) for the full terms and third-party exclusions.
