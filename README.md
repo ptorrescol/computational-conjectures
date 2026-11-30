@@ -24,8 +24,8 @@ There are no third-party JavaScript dependencies and no installation step. Verif
 ## Structure
 
 - `investigations/`: self-contained cases, with only the files each needs.
-- `templates/investigation/`: a small starting point for a new case.
-- `methodology.md`: the research, verification, review, and release process.
+- `docs/templates/investigation/`: a small starting point for a new case.
+- `docs/methodology.md`: the research, verification, review, and release process.
 - `scripts/`: the project-wide verification runner.
 - `tests/`: checks that the verification rejects invalid evidence.
 
@@ -43,4 +43,4 @@ Author-facing correspondence and drafts are kept separately from the public-faci
 
 ## Citation and reuse
 
-See [CITATION.cff](CITATION.cff). For a specific finding, cite that investigation's note and, once available, its version-specific DOI. No DOI has been assigned. Reuse licensing is awaiting local review; see [LICENSE.md](LICENSE.md).
+See [CITATION.cff](CITATION.cff). For a specific finding, cite that investigation's note and, once available, its version-specific DOI. No DOI has been assigned. Code is licensed under MIT; research notes, documentation, and diagrams under CC BY 4.0. See [LICENSE.md](LICENSE.md) for coverage and third-party exclusions.

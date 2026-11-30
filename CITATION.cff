@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "For an individual result, cite its investigation note and exact archived version when available. This citation describes the overall project."
+message: >-
+  Please cite this repository when referring to the overall project.
+  For a specific mathematical finding, cite the corresponding
+  investigation note and its version.
 title: "Computational Conjectures"
 type: software
 authors:
@@ -7,6 +10,11 @@ authors:
     given-names: Pablo
     affiliation: IE University
 version: 0.1.0
-abstract: "Computational exploration of mathematical conjectures with explicit examples, exact arguments, and reproducible verification. Public research project; independent review and originality assessments are recorded per investigation. No DOI assigned."
+date-released: "2026-11-29"
+abstract: >-
+  Investigations of published mathematical conjectures through
+  computation and rigorous analysis, searching for proofs,
+  counterexamples, and new insights. Includes research notes,
+  explicit constructions, and reproducible verification code.
 url: "https://github.com/ptorrescol/computational-conjectures"
-date-released: 2026-11-29
+repository-code: "https://github.com/ptorrescol/computational-conjectures"

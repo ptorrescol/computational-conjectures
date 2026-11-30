@@ -40,7 +40,7 @@ Expected outcomes: three labelled balanced graph candidates, twelve labelled bal
 - Exact mathematical arguments and executable checks prepared.
 - Independent mathematical review pending.
 - Originality unconfirmed; see [literature.md](literature.md).
-- Author-facing email drafted; no sent correspondence is evidenced in this project.
+- Email sent to Dr Gao, as reported by Pablo; reply pending.
 - Public research note on GitHub; no journal submission or Zenodo DOI.
 
 The optional [exploration](exploration/) folder preserves the larger searches and recorded results. Those scripts are not needed to check the counterexamples and do not run automatically. The note is public-facing and separate from the correspondence note prepared for Dr Gao.
