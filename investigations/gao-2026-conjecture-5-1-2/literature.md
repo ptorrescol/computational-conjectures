@@ -1,6 +1,10 @@
 # Literature and originality record
 
-Prepared 29 November 2026. **Originality is not established.** This record summarizes the searches performed in the research session; it is not a complete database export or proof of priority.
+Updated 30 November 2026; literature searches recorded on 29 November 2026.
+
+**To our knowledge, these results provide the first refutation of Gao's Conjecture 5.1(2).** No earlier resolution was located in the recorded searches. This assessment concerns the application of the examples and the infinite-family argument to the conjecture; the familiar graph constructions themselves are not claimed new. Prior work may have been missed.
+
+This record summarizes the searches performed in the research session. The 30 November update reorganizes the assessment and correspondence status; no new literature search was performed.
 
 ## Queries used
 
@@ -20,12 +24,16 @@ No earlier refutation was located in the material inspected. A complete cited-by
 
 These are at least two verified citing works, not a claim of a complete or fixed citation count.
 
+## Author enquiry
+
+Pablo reports sending Dr Gao an email asking whether the examples meet the intended hypotheses and whether these counterexamples or another resolution are already known. No reply has been reported. This enquiry supplies no author confirmation of correctness or priority at present.
+
 ## Next originality checks
 
-- Ask the author whether the interpretation and examples are valid and whether any resolution is already known.
+- Record any reply to the author enquiry, distinguishing comments on correctness from information about prior work.
 - Seek independent review by a graph theory or combinatorics specialist.
 - Check MathSciNet/zbMATH and equivalent graph-index extremal results where accessible.
-- Repeat correction and citation searches before a public release.
-- Record actual correspondence dates and references when available; a drafted email is not a sent message.
+- Repeat correction and citation searches before a further release or submission.
+- Record correspondence dates and references when available, identifying user-reported events.
 
 The graph constructions themselves are elementary and familiar. Any possible novelty is their application and the resulting argument for this published conjecture, not invention of a triangle with a pendant edge.

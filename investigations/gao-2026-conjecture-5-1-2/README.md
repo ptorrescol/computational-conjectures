@@ -4,6 +4,14 @@
 
 This is specifically **Conjecture 5.1, part (2)**, not a conjecture numbered 5.2. The file identifier is `gao-2026-conjecture-5-1-2`.
 
+## Current verification status
+
+Updated 30 November 2026.
+
+**Correctness — Exact arguments and computational checks documented.** The two counterexamples have explicit hypothesis checks and exact comparisons; the infinite family has an analytical proof with executable algebraic checks. The verifier and all five tests passed on 30 November. Independent mathematical review is pending. See the [correctness assessment](verification.md).
+
+**Originality — To our knowledge, these results provide the first refutation of Conjecture 5.1(2).** The searches recorded on 29 November found no earlier resolution. Prior work may have been missed; the [originality record](literature.md) documents the search coverage and limitations.
+
 ## The claim
 
 For a connected k-uniform hypergraph with m edges, the objective is the sum, over edges, of the square root of the product of incident vertex degrees plus its reciprocal. When C(n,k) < m < C(n+1,k), the conjecture proposes a maximizer on n+1 vertices with all degrees differing by at most one. Definitions and the exact source are in [source.md](source.md).
@@ -35,13 +43,10 @@ Or run `npm run verify` from the project root. Only Node.js 22+ is needed; there
 
 Expected outcomes: three labelled balanced graph candidates, twelve labelled balanced 3-uniform candidates, two strict separations, and a passing family identity. Verification does not claim global optimality of the examples.
 
-## Status
+## Publication and correspondence
 
-- Exact mathematical arguments and executable checks prepared.
-- Independent mathematical review pending.
-- Originality unconfirmed; see [literature.md](literature.md).
-- Email sent to Dr Gao, as reported by Pablo; reply pending.
 - Public research note on GitHub; no journal submission or Zenodo DOI.
+- Email sent to Dr Gao, as reported by Pablo; no reply reported.
 
 The optional [exploration](exploration/) folder preserves the larger searches and recorded results. Those scripts are not needed to check the counterexamples and do not run automatically. The note is public-facing and separate from the correspondence note prepared for Dr Gao.
 
