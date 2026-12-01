@@ -44,7 +44,7 @@ On 30 November 2026, the investigation verifier passed with both strict separati
 
 The mathematical note, examples, and executable checks are available for review. No independent mathematical review has been recorded. The next step is review of the source interpretation, finite comparisons, and infinite-family inequalities by a graph theory or combinatorics specialist, recording the version examined, comments, and responses.
 
-Pablo reports sending the author an email; no reply has been reported. Correspondence alone does not constitute a completed review. The existing calculations and automated checks are not an independent human review or proof-assistant certification.
+An email has been sent to the author; no reply has been reported. 
 
 ## Assessment history
 
