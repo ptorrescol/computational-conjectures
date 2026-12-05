@@ -8,11 +8,12 @@ A research project by **Pablo Torres**, an Applied Mathematics undergraduate at 
 
 ## Investigations
 
-The project explores problems across mathematics. The current investigation is listed below; further cases will be added as they develop.
+The project explores problems across mathematics. Each investigation links to its result, supporting evidence, and reproduction instructions.
 
 | Investigation | Finding | Current status |
 | --- | --- | --- |
 | [Gao (2026), Conjecture 5.1(2)](investigations/gao-2026-conjecture-5-1-2/) | Two explicit counterexamples and an infinite family for ordinary graphs | Exact arguments and executable checks prepared; independent review pending; originality unconfirmed |
+| [Gordeev (2026), Question 4.1](investigations/gordeev-unit-cube-cubed-tour/) | Sharp supremum 8√2 for five, six and seven points, with geometric bounds for several arbitrary-size families | Exact certificates and replay programs available. Independent review, priority, and the universal bound remain open. |
 
 ## A small example with a larger consequence
 
@@ -32,6 +33,12 @@ This graph scores approximately **10.524877**, compared with **10** for the four
 
 [Read the illustrated note](investigations/gao-2026-conjecture-5-1-2/note/note.pdf) · [Inspect the examples](investigations/gao-2026-conjecture-5-1-2/examples.json) · [View the verifier](investigations/gao-2026-conjecture-5-1-2/verify.cjs)
 
+## Cubed tour lengths in the unit cube
+
+The cube-tour investigation reduces a continuous geometry problem to boxes that can be certified with exact arithmetic. It proves the sharp supremum for five through seven points and records the analytic approaches to arbitrary point sets, including the limits of the flow and tour-joining arguments.
+
+[Read the note](investigations/gordeev-unit-cube-cubed-tour/note/note.pdf) · [Replay the certificates](investigations/gordeev-unit-cube-cubed-tour/verification.md) · [Read the original question](https://arxiv.org/html/2611.03403#S4)
+
 ## Research approach
 
 Investigations begin with the precise conjecture and relevant literature. Bounded computational experiments help identify promising patterns and constructions, which are then studied through exact calculations and mathematical arguments. Each case records what its evidence establishes and what remains unresolved.
@@ -47,7 +54,7 @@ npm run verify
 npm test
 ```
 
-There are no third-party JavaScript dependencies or packages to install. These commands run the main verifiers and tests; optional discovery searches are documented separately within each investigation. Instructions for compiling a research note are provided alongside that note.
+There are no third-party JavaScript dependencies or packages to install. These commands run the main verifiers and tests. The cube-tour investigation has [separate replay commands](investigations/gordeev-unit-cube-cubed-tour/verification.md) for the larger saved certificates. Instructions for compiling a research note are provided alongside that note.
 
 ## AI assistance
 

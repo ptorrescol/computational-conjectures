@@ -1,0 +1,8 @@
+{
+  "alternatingCorners": [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]],
+  "certificateArchives": {
+    "cube-tours-42515-results.tar.gz": "54520c454c4350fecefc9997e96d8f0ee5916f74f602887b9a459ef1ed125677",
+    "cube-seven-42542-results.tar.gz": "bf8dc3df573c529211d1a08cb5bc7dae5367674e95ec3e55058abd14764066f1",
+    "cube-seven-resume-42552-results.tar.gz": "3346f85b7d5619514c76cdc7bfcf8953386abf91fe813a9e08bc9f3463cbc56e"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "gordeev-unit-cube-cubed-tour",
+  "title": "Cubed tour lengths in the unit cube",
+  "author": "Pablo Torres",
+  "created": "2026-12-05",
+  "source": {
+    "author": "Alexey Gordeev",
+    "statement": "Question 4.1",
+    "url": "https://arxiv.org/html/2611.03403#S4",
+    "original_conjecture": "Balogh, Clemen and Dumitrescu, Conjecture 5.5",
+    "doi": "10.1007/s00453-024-01257-w"
+  },
+  "verification": "exact coverage for five, six and seven points; analytic results for further geometric families",
+  "independent_review": "pending",
+  "originality": "unconfirmed; no matching fixed-size upper bounds found in the recorded literature checks",
+  "publication": "repository research note prepared for review",
+  "repository": "https://github.com/ptorrescol/computational-conjectures"
+}

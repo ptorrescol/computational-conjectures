@@ -1,0 +1,211 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\bound}{8\sqrt{2}}
+\newcommand{\caseurl}{https://github.com/ptorrescol/computational-conjectures/tree/main/investigations/gordeev-unit-cube-cubed-tour}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cubed tour lengths in the unit cube\\[3pt]
+\large Exact bounds for five, six and seven points}\\[8pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+5 December 2026
+\end{center}
+
+Balogh, Clemen and Dumitrescu conjectured the sharp upper bound
+\(\bound=2^{7/2}\) on the minimum sum of cubed edge lengths in a tour
+through a finite set in the unit cube~\cite[Conjecture~5.5]{bcd}.
+Gordeev asks the precise three-dimensional question in
+Question~4.1 of the Sofia problem list~\cite{problems}.
+I give exact computational proofs for five, six and seven points, and
+analytic bounds that apply to some configurations of arbitrary size.
+
+\section{The five-, six- and seven-point results}
+
+For \(X=\{p_1,\dots,p_n\}\subset[0,1]^3\), write \(F(X)\) for the minimum of
+\(\sum_{i=1}^{n}\|p_{\sigma(i)}-p_{\sigma(i+1)}\|_2^3\)
+over cyclic orderings \(\sigma\), with \(\sigma(n+1)=\sigma(1)\).
+
+\textbf{Theorem.} \emph{If \(n\in\{5,6,7\}\) and all points are distinct, then
+\(F(X)<\bound\). At each of these sizes the supremum of \(F\) is \(\bound\).}
+
+\textit{Sharpness.}
+The alternating cube corners \(000,011,101,110\) form a regular tetrahedron
+with edge length \(\sqrt2\)~\cite[Theorem~1.3(i)]{bcd}. Hold these four
+points fixed and bring the extra points towards any one corner. In the
+limit a tour must make at least four transitions between different
+corners, and it can make exactly four by keeping each cluster consecutive.
+The minimum of the finitely many labelled tour costs is continuous.
+
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,z={(.45cm,.34cm)}]
+  \draw[gray] (0,0,0)--(1,0,0)--(1,1,0)--(0,1,0)--cycle;
+  \draw[gray] (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+  \draw[gray] (0,0,0)--(0,0,1) (1,0,0)--(1,0,1)
+              (1,1,0)--(1,1,1) (0,1,0)--(0,1,1);
+  \draw[blue!65!black,thick] (0,0,0)--(0,1,1)--(1,0,1)--(1,1,0)--cycle;
+  \foreach \x/\y/\z in {0/0/0,0/1/1,1/0/1,1/1/0}
+    \fill[blue!65!black] (\x,\y,\z) circle (1.8pt);
+\end{tikzpicture}\qquad
+\begin{minipage}{0.48\linewidth}\small
+One of the tours through the four alternating corners.
+Each of its four edges lies along a face diagonal and contributes
+\(2\sqrt2\).
+\end{minipage}
+\end{center}
+
+\textit{Reduce the continuous domain.}
+Stretch each nonconstant coordinate to span \([0,1]\). For a constant
+coordinate give two labels the values \(0\) and \(1\). These operations
+cannot decrease any pairwise distance. For each axis choose a pair of labels
+touching opposite faces. Reflections, axis permutations and relabelling
+reduce the three pairs to a three-edge multigraph on the labels. There
+are seven types for five points and eight for six or seven. The eighth type
+has three disjoint pairs. Fixing the six chosen coordinates leaves
+respectively \(9,12,15\) free coordinates in each chart.
+
+\textit{Certify boxes.}
+For a fixed tour, the cost is convex in the coordinates. So is a
+fixed average of tour costs, and the minimum tour cost is at most that
+average. Use an individual tour or an average over tours containing
+specified edges. A certificate bounds this function at every vertex of a box
+or uses an upper bound on each edge throughout the box. If the search
+cannot certify a box, bisect a longest side and consider both children.
+
+\newpage
+\section{What the computation checked}
+
+For a box on grid \(1/g\), an edge contributes \(q\sqrt q/g^3\), where
+\(q\) is a squared distance in integer coordinates. The verifier clears
+denominators, subtracts exact multiples of \(\sqrt2\), and encloses the
+other radicals by outward integer square-root bounds. The choice of a
+candidate can use a numerical score. Acceptance uses the integer
+inequalities. At a box vertex, exact equality is allowed only with
+coincident labels. Inside a box face of positive dimension, strict
+convexity supplies strictness because the positive-weight edges contain
+a connected tour, and the fixed coordinates rule out a common
+translation. The separate analytic certificates give strictness directly.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Points & Processed boxes & Corner evaluations & Certified leaves \\
+\midrule
+5 & 1,577 & 622,674 & 792 \\
+6 & 38,614 & 108,900,450 & 19,563 \\
+7 & 579,033 & 11,679,160,468 & 289,968 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Corner evaluations can count the same placement in different boxes.
+The table counts search evaluations separately from certificate replays.
+
+\textbf{Five points.} The verifier uses 12 individual tours and
+10 averages over tours containing a prescribed edge. The 792 leaves
+cover all seven charts. The certificate vertices lie on the quarter grid.
+
+\textbf{Six points.} The eight charts were split into 512 starting boxes.
+Certificates used single tours and averages with up to two prescribed edges.
+The certified leaves cover all starting boxes.
+A separately written replay program checks the partition and the integer
+inequalities from the saved evidence.
+
+\textbf{Seven points.} The eight charts were split into 1,024 starting boxes.
+The proof combines the 289,968 certified leaves in the table with 73 boxes
+covered by an analytic argument for four occupied alternating-corner clusters
+at coordinate radius \(1/4\). Together they cover every starting box.
+
+\textbf{Exploration.} Separate samples recorded 26,174,350 seven-point and
+26,955,069 eight-point evaluations without a counterexample. The eight-point
+case remains open in this work.
+
+\textbf{Reproduction.} The
+\href{\caseurl}{investigation directory} contains the search programs,
+verifiers, certificate archives, and replay commands. It also
+includes a 30-box certificate for the four-point case. Exact
+computer-assisted verification and mathematical review of the argument
+are separate. Independent mathematical review and confirmation of
+priority remain pending.
+
+\newpage
+\section{Progress for arbitrary sizes}
+
+The results below are contributions of this investigation. I found no
+matching statements in the sources checked, and priority remains
+unconfirmed.
+
+\textbf{Corner clusters.}
+I obtain the bound for any finite set within maximum-norm distance
+\(1/16\) of the cube corners, allowing any pattern of occupied corners.
+With all four alternating clusters occupied the radius increases to
+\(1/9\). The corner constructions also allow a separate cluster of any
+size in \([9/20,11/20]^3\).
+In a cluster contained in a cube of side \(\rho\), the published general
+bound of Gordeev gives a path of cost at most \(120\rho^3\) by scaling
+and cutting a cycle~\cite[Theorem~1.9]{gordeev}. I choose one endpoint
+with maximal inward displacement. Near the alternating corners, the
+average reduction in the long joins is linear in that displacement
+and pays for the cubic path costs. For other corner occupancies,
+short corner tours leave enough room for the within-cluster costs.
+
+\textbf{Bounds from tied shortest tours.}
+At a maximizing configuration, average tied shortest tours so the free
+coordinate gradients cancel. The resulting weighted edge flows in the
+three coordinate directions sum to \(F\). A two-edge exchange bounds the
+flow in one direction by \(4\sqrt2\) when one of the opposite faces contains
+exactly two points. Equality forces the alternating-corner tetrahedron.
+A joint estimate gives \(F\le\bound\) if at most four boundary points
+supply or receive flow and their Manhattan diameter is at most \(2\).
+An explicit family on the perimeters of two opposite faces shows that
+the sum of the contacts' unweighted inward reaches can grow without
+bound even when the shortest tours balance and their cost tends to \(2\).
+
+\textbf{Cube edges.}
+For sets on the cube edges with all corners present, paired detours from
+a cube-edge cycle give the bound \((11+5\sqrt5)/2\).
+
+\textbf{Two opposite faces.}
+When both faces contain their four corners, right-triangle paths
+followed by a paired cut and two joins give the bound \(8+2\sqrt2\),
+with arbitrary points inside the faces. If one face is a singleton,
+the bound is \((9\sqrt3+7)/2\), with the other face unrestricted.
+For arbitrary opposite-face sets, a joint estimate of the two residual
+paths and two joins gives \(7+3\sqrt3\). A twelve-point example shows
+that a squared-cost budget of \(4\) for each chosen face tour does not
+by itself ensure a patch below \(8\sqrt2\).
+The \href{\caseurl}{investigation directory} gives the individual arguments.
+
+\section{Next steps}
+
+The immediate target is the sharp bound for two unrestricted opposite
+faces. The twelve-point example motivates choosing the paths and joins
+together so that the endpoints are close enough to connect within the
+remaining cost budget. A sharp joining estimate would give a concrete
+tool to test on partitions of the full cube.
+
+\begin{thebibliography}{9}
+\bibitem{bcd}
+J. Balogh, F. C. Clemen and A. Dumitrescu,
+\emph{On a Traveling Salesman Problem for Points in the Unit Cube},
+Algorithmica 86 (2024), 3054--3078.
+\href{https://doi.org/10.1007/s00453-024-01257-w}{doi:10.1007/s00453-024-01257-w}.
+
+\bibitem{problems}
+\emph{Open problems from the Length Optimization event at MDS 2026,
+6--7 July 2026}, §4, Question 4.1 of Alexey Gordeev.
+\href{https://arxiv.org/html/2611.03403\#S4}{arXiv:2611.03403}, 2026.
+
+\bibitem{gordeev}
+A. Gordeev, \emph{Bollobás--Meir TSP Conjecture Holds Asymptotically},
+\href{https://arxiv.org/abs/2603.22010}{arXiv:2603.22010}, 2026.
+\end{thebibliography}
+\end{document}
