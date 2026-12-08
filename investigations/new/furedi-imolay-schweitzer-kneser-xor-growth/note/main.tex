@@ -1,0 +1,104 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cubic clique growth in Kneser XOR-powers}\\[4pt]
+{\large Counterexamples to Füredi, Imolay and Schweitzer's Conjecture 5}\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+8 December 2026
+\end{center}
+
+Write \(f_\ell(n,k)\) for the clique number of the \(\ell\)-fold XOR-power
+of \(KG(n,k)\). A vertex is an \(\ell\)-tuple of \(k\)-sets, and two vertices
+are adjacent when their sets are disjoint in an odd number of positions.
+Füredi, Imolay and Schweitzer conjectured that the growth exponent in \(n\)
+is \(\lfloor\log_2(\ell+1)\rfloor\) for each \(\ell\) and all sufficiently
+large fixed \(k\)~\cite[Conjecture~5]{fis}.
+I give a construction that yields cubic growth at five and six factors
+and extends to infinitely many factor counts.
+
+\section{Five and six factors}
+
+\textbf{Theorem.} \emph{For each fixed \(k\ge4\),
+\(f_5(n,k)=\Theta_k(n^3)\) and \(f_6(n,k)=\Theta_k(n^3)\).}
+
+Let \(A=\F^m\) have size \(q=2^m\). Number the seven nonzero binary
+vectors of length three by \(1,\ldots,7\), with the least significant bit
+giving the first coefficient. Use five lists of forms:
+\[
+D_1=\{1\},\qquad D_2=\{2,3\},\qquad D_3=\{4,5,6\},\qquad
+D_4=\{1,2,5,7\},\qquad D_5=\{3,4,6,7\}.
+\]
+Repeat forms in each list to obtain \(k\) entries \(d_{ij}\).
+For \(x\in A^3\), use the \(k\)-set
+\(S_i(x)=\{(j,d_{ij}\cdot x):1\le j\le k\}\) in factor \(i\), on a copy
+of \([k]\times A\). The label \(j\) keeps repeated forms in distinct positions.
+
+For distinct \(x,y\in A^3\), the kernel
+\(K=\{d\in\F^3:d\cdot(x-y)=0\}\) is proper. The two sets in factor \(i\)
+are disjoint exactly when \(D_i\) avoids \(K\). The trivial kernel is avoided
+by all five lists. Each one-dimensional kernel is avoided by three lists,
+since every nonzero vector appears twice. The table covers the remaining
+kernels, written as triples of nonzero labels.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Nonzero labels in a two-dimensional kernel & Unique list avoiding the kernel\\
+\midrule
+\(123\) & \(D_3\)\\
+\(145,\ 167\) & \(D_2\)\\
+\(246,\ 257,\ 347,\ 356\) & \(D_1\)\\
+\bottomrule\end{tabular}
+\end{center}
+
+The number of disjoint factors is odd in every case. The \(q^3\) tuples
+are distinct and form a clique. For any \(n\ge k\), choose the largest
+power of two \(q\le n/k\) and enlarge each ground set to size \(n\).
+Then \(q>n/(2k)\). A fixed \(k\)-set in a sixth factor preserves the
+parity. Theorem~4 of the source gives \(O(n^3)\) in both cases~\cite{fis}.
+
+\newpage
+\section{An infinite sequence of factor counts}
+
+\textbf{Proposition.} \emph{Fix integers \(r\ge1\), \(s\ge0\), and
+\(k\ge4r+s\). Whenever \(6^r2^s-1\le\ell\),
+\(f_\ell(n,k)=\Omega_k(n^{3r+s})\). This exceeds the conjectured
+exponent if \(\ell+1<2^{3r+s}\).}
+
+Take \(r\) independent blocks of three variables in \(A\) and \(s\) blocks
+of one variable. For each three-variable block, the sum modulo two of the
+five factors' disjointness indicators is the indicator that the block
+differs. For a one-variable block, one singleton containing its value does
+the same job. Write \(P_j\) for this bit for block \(j\). The bit indicating
+that at least one block differs is
+\[
+1+\prod_{j=1}^{r+s}(1+P_j)\pmod 2.
+\]
+Expanding this polynomial chooses at most one indicator from each block,
+and the all-empty choice cancels. There are \(6^r2^s-1\) choices remaining.
+Realize their products by taking the union of the selected sets with
+disjoint position labels. Such a union is disjoint from its counterpart
+exactly when every selected block's pair is disjoint. Each choice uses
+at most \(4r+s\) forms, which can be repeated to reach \(k\) as above.
+Thus \(q^{3r+s}\) tuples form a clique, and fixed sets supply any extra
+factors. Choosing \(q\) as before gives the claimed lower bound.
+
+For example, one five-factor block and one singleton block give
+quartic growth as a lower bound for \(11\le\ell\le14\) and fixed
+\(k\ge5\). More generally, taking \(s=0\) gives infinitely many refuted
+factor counts \(\ell=6^r-1\).
+
+\begin{thebibliography}{1}
+\bibitem{fis} Z. Füredi, A. Imolay and Á. Schweitzer,
+\emph{Clique Number of XOR-Powers of Kneser Graphs},
+Electron. J. Combin. 33(2) (2026), \#P2.47.
+\href{https://doi.org/10.37236/14969}{doi:10.37236/14969}.
+\end{thebibliography}
+\end{document}

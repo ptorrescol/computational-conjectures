@@ -1,8 +1,8 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const verifier=require('../investigations/gao-2026-conjecture-5-1-2/verify.cjs');
-const examples=require('../investigations/gao-2026-conjecture-5-1-2/examples.json');
+const verifier=require('../investigations/new/gao-2026-conjecture-5-1-2/verify.cjs');
+const examples=require('../investigations/new/gao-2026-conjecture-5-1-2/examples.json');
 test('every proposed balanced candidate is beaten with exact enclosures',()=>{
   const result=verifier.verifyAll(examples);
   assert.deepEqual(result.cases.map(c=>c.balancedCandidates),[3,12]);

@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cross-intersecting matchings of triples}\\[4pt]
+{\large The sharp bound and the unique extremizer}\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+8 December 2026
+\end{center}
+
+Let \(\mathcal A_1,\ldots,\mathcal A_t\) be matchings of \(k\)-sets,
+with \(t\ge2\) and \(d_i=|\mathcal A_i|\ge2\). The matchings are
+\emph{cross-intersecting} if every edge in one matching meets every edge
+in each other matching. Füredi, Imolay and Schweitzer conjectured
+\(\sum_i d_i(d_i-1)\le\binom{2k}{k}\) after Lemma~7 of their journal
+paper~\cite{fis}. The affine plane, already used in this setting by
+Aharoni et al.~\cite[Example~6.2]{agk}, violates the bound at \(k=3\).
+I show that this example gives the maximum and classifies every violation at
+that uniformity.
+
+\textbf{Theorem.} \emph{For \(k=3\), the maximum of \(\sum_i d_i(d_i-1)\)
+is \(24\). The only systems exceeding \(\binom{6}{3}=20\) are, up to
+relabeling of the points in their union and the matchings, the four
+parallel classes of the affine plane of order three.}
+
+\section{The affine-plane example}
+
+On \(\mathbb F_3^2\), use the three lines \(y=mx+b\), \(b\in\mathbb F_3\),
+as the matching for each of the three slopes \(m\), and the lines
+\(x=b\) as a fourth matching. Within a class the lines are disjoint.
+Between classes every pair of lines meets in exactly one point.
+The four matching sizes are \(3\), giving weight \(4\cdot 3\cdot2=24\).
+Here is the explicit example with point \((x,y)\) labeled \(1+x+3y\).
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Direction & Three lines\\\midrule
+Vertical & \(147,\ 258,\ 369\)\\
+Slope 0 & \(123,\ 456,\ 789\)\\
+Slope 1 & \(159,\ 267,\ 348\)\\
+Slope 2 & \(168,\ 249,\ 357\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Upper bound and equality}
+
+Each matching has size at most three, because any triple in another
+matching meets all its disjoint edges. Let \(E_i\) be the event that a
+uniformly random ordering of the ground set puts one edge of
+\(\mathcal A_i\) entirely before another. Cross intersection makes the
+events \(E_i\) mutually exclusive~\cite[proof of Lemma~7]{fis}.
+For a two-edge class \(\Pr(E_i)=2/\binom63=1/10\).
+
+For a three-edge class, the six directed comparisons have probabilities
+\(1/20\) each. A pair of comparisons either is incompatible, shares its
+first or last edge, or forms a chain. There are six pairs sharing an
+extreme edge, each with probability \(1/\binom93=1/84\). There are six
+chains, each with probability \((3!)^3/9!=1/1680\). The only nonempty
+triple intersections are the six total orders, each with probability
+\(1/1680\). Inclusion--exclusion gives
+\[
+\Pr(E_i)=6/20-6/84-6/1680+6/1680=8/35.
+\]
+With no three-edge class, at most ten two-edge classes fit and the weight
+is at most 20. With one three-edge class, at most seven two-edge classes
+fit and the weight is again at most 20.
+
+\newpage
+\section{Why the affine plane is the only violation}
+
+With at least two three-edge classes, use the first class as three rows
+and the second as three columns of a \(3\times3\) grid. Each column has
+one point in every row, so their cells are singletons and their union is
+the same set of nine points. Every edge in an additional class is a
+permutation transversal of that grid. Two distinct transversals are
+disjoint exactly when their relative permutation is a 3-cycle, which
+is equivalent to having the same parity. Therefore each additional
+class takes at least two of the three transversals of one parity. Two
+classes cannot use the same parity, because they would contain distinct
+transversals of that parity in different classes. These would be disjoint.
+
+For instance, the parity split of the six transversals, with each
+permutation written as its three column labels, is
+\[
+\text{even: }012,\ 120,\ 201,\qquad
+\text{odd: }021,\ 102,\ 210.
+\]
+
+There are at most two additional classes. The weight can exceed 20 only
+if both have size three, in which case each uses its entire parity class.
+Label rows and columns by \(\mathbb F_3\). The two parity classes of
+permutations are the maps \(x\mapsto x+b\) and \(x\mapsto -x+b\),
+respectively, which are exactly the remaining directions of the affine plane.
+This gives uniqueness and sharpness. Adding unused points gives the same
+example on any larger ground set. For larger prime-power \(k\), the
+affine-plane family has weight \(k(k^2-1)\), which is below the conjectured
+bound for \(k\ge4\). Indeed, at \(k=4\) the two values are 60 and 70, and
+thereafter the binomial coefficient grows by a factor greater than 3 per
+step while \(k(k^2-1)\) grows by at most 2.
+
+\begin{thebibliography}{2}
+\bibitem{fis} Z. Füredi, A. Imolay and Á. Schweitzer,
+\emph{Clique Number of XOR-Powers of Kneser Graphs},
+Electron. J. Combin. 33(2) (2026), \#P2.47.
+\href{https://doi.org/10.37236/14969}{doi:10.37236/14969}.
+\bibitem{agk} R. Aharoni, E. Berger, H. Guo and D. Kotlar,
+\emph{Coloring, list coloring, and fractional coloring in intersections of matroids},
+Combinatorica 45 (2025), 46.
+\href{https://doi.org/10.1007/s00493-025-00178-8}{doi:10.1007/s00493-025-00178-8}.
+\end{thebibliography}
+\end{document}

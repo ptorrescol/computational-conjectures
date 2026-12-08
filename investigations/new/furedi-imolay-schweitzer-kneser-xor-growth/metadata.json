@@ -1,0 +1,10 @@
+{
+  "id": "furedi-imolay-schweitzer-kneser-xor-growth",
+  "title": "Cubic clique growth in Kneser XOR-powers",
+  "source": { "doi": "10.37236/14969", "statement": "Conjecture 5", "page": 3 },
+  "verification": "analytic proof and executable finite checks",
+  "originality": "no prior higher-power refutation located in the documented search",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

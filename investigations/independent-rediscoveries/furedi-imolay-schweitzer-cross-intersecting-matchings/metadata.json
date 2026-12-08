@@ -1,0 +1,10 @@
+{
+  "id": "furedi-imolay-schweitzer-cross-intersecting-matchings",
+  "title": "Cross-intersecting matchings of triples",
+  "source": { "doi": "10.37236/14969", "statement": "Conjecture following Lemma 7", "page": 5 },
+  "verification": "analytic proof and executable finite checks",
+  "originality": "independent rediscovery of a published example, with a sharp upper bound and classification for which no earlier proof was located",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

@@ -1,0 +1,9 @@
+# Originality assessment
+
+Checked 8 December 2026. Targeted searches used DOI `10.37236/14969`, arXiv `2510.01509`, paper title and authors, and combinations of `five XOR factors`, `Kneser`, `cubic growth`, `Fano plane`, `binary linear forms`, and `semi-intersecting`. I compared the published version with arXiv v1 and checked the earlier papers below and public problem indexes. I found no earlier five- or six-factor cubic construction or matching growth result in the sources checked.
+
+- The source's Theorem 4 supplies the upper bound. Its §4 construction uses an incidence matrix with all nonzero binary rows to obtain the lower exponent stated in Conjecture 5. [Original paper](https://doi.org/10.37236/14969).
+- Alon and Lubetzky develop the coding interpretation of XOR powers, including powers of complete graphs. Imolay, Kocsis and Schweitzer study the two-factor Kneser problem and ask about higher powers. [Codes and Xor graph products](https://www.tau.ac.il/~nogaa/PDFS/xor4.pdf) · [Two-factor paper](https://arxiv.org/abs/2104.13505).
+- A Left to Solve entry for `2510.01509` reports a Lean proof accepted on 4 December. The displayed formal statement addresses a two-factor exact-value claim. It gives no five- or six-factor growth theorem. MathDB separately indexes the higher-power conjecture. [Formal statement and result](https://lefttosolve.com/p/arxiv-2510.01509) · [Higher-power problem entry](https://mathdb.com/p/370700/asymptotic-order-conjecture-for-higher-xor-powers-of-kneser).
+
+The precise priority claim is the five-list construction attaining cubic growth for five and six factors, together with the resulting asymptotic refutation. The broader composition is a consequence of that construction and the Boolean expansion of OR. The search covers accessible indexed sources. Independent review, including any earlier informal or unpublished result, remains pending.
