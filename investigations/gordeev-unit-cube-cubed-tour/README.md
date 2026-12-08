@@ -31,7 +31,10 @@ Independent mathematical review and confirmation of priority remain pending. The
 | [Opposite-face flow](exploration/arguments/opposite-face-flow.md) and [combined-flow bound](exploration/arguments/combined-flow-bound.md) | Two-edge exchanges give a sharp directional bound on a two-point face. A boundary budget controls the sum of the three flows for some sets of contacts. |
 | [Normal sections and thin sets](exploration/arguments/normal-sections-and-thin-sets.md) | A geometric refinement of the flow bound, plus direct bounds in triangles and near line segments. |
 | [Cube edges and inward reach](exploration/arguments/inward-reach-and-cube-edges.md) | A construction covers points on the cube edges with corners represented. Explicit balanced shortest tours show why unweighted inward reach cannot give a uniform bound. |
-| [Joining two opposite faces](exploration/arguments/tours-on-opposite-faces.md) and [joint budget](exploration/arguments/joint-two-face-budget.md) | Several two-face families meet 8√2. A joint path-and-join estimate gives 7+3√3 for arbitrary opposite-face sets. An example explains why separate square-cost budgets alone cannot give a sharp patch. |
+| [Planar sections and thin slabs](exploration/arguments/plane-sections-and-free-endpoints.md) | The sharp coplanar bound is 6√3. The 8√2 bound also holds within distance 1/32768 of a plane. |
+| [Two opposite faces](exploration/arguments/unrestricted-two-face-estimate.md) | The unrestricted cubed tour cost is below 11.7 by an exact certificate. The sharp value 8√2 remains open. |
+| [Two points opposite an arbitrary face](exploration/arguments/arbitrary-upper-pair.md) | A hand proof gives the sharp bound 8√2, with equality only at the alternating corners. It extends to collinear sets on one face. The [diagonal-corner proof](exploration/arguments/diagonal-pair-proof.md) is a step in the argument. |
+| [Other two-face constructions](exploration/arguments/tours-on-opposite-faces.md) | Includes triangular halves with [free endpoints](exploration/arguments/plane-sections-and-free-endpoints.md), [adjacent endpoints](exploration/arguments/adjacent-and-opposite-endpoints.md), and the earlier [joint budget](exploration/arguments/joint-two-face-budget.md). |
 
 ## Reproduce the results
 

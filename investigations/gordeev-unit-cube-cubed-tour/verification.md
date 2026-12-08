@@ -48,3 +48,14 @@ The first-run replay should report 1,024 units, 976 complete units and 268,135 l
 | [42552](exploration/recorded/cube-seven-resume-42552-results.tar.gz) | `3346f85b7d5619514c76cdc7bfcf8953386abf91fe813a9e08bc9f3463cbc56e` |
 
 The exact logic is explained in the [five-point proof](exploration/arguments/five-point-proof.md), [six-point proof](exploration/arguments/six-point-proof.md), and [seven-point proof](exploration/arguments/seven-point-proof.md). These proofs use known facts about convexity and explicit analytic neighborhood lemmas. A matching archive hash confirms file identity. The replay and analytic arguments establish the coverage and inequalities.
+
+## Opposite-face checks
+
+From the investigation directory, run the standard-library Python checkers:
+
+```sh
+python exploration/verify-diagonal-pair.py
+python exploration/verify-two-face-joins.py
+```
+
+The diagonal-pair check independently verifies the endpoint inequality on 72 strict boxes and two boxes covered by the [hand proof](exploration/arguments/diagonal-pair-proof.md). The [unrestricted two-face certificate](exploration/arguments/unrestricted-two-face-estimate.md) checks 18,012 strict boxes at maximum depth 44 and proves the bound below 11.7. These computations vary four or eight scalar coordinates of cut endpoints. Their bounds apply independently of point-set size.

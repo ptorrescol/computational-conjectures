@@ -17,7 +17,7 @@
 {\LARGE\bfseries Cubed tour lengths in the unit cube\\[3pt]
 \large Exact bounds for five, six and seven points}\\[8pt]
 Pablo Torres \quad\textbar\quad IE University\\[3pt]
-5 December 2026
+5 December 2026 (revised 8 December 2026)
 \end{center}
 
 Balogh, Clemen and Dumitrescu conjectured the sharp upper bound
@@ -173,24 +173,36 @@ bound even when the shortest tours balance and their cost tends to \(2\).
 For sets on the cube edges with all corners present, paired detours from
 a cube-edge cycle give the bound \((11+5\sqrt5)/2\).
 
+\textbf{Planar sections.}
+Every coplanar set in the cube admits a tour of cost at most \(6\sqrt3\).
+Two opposite cube corners attain this value. An enclosing rectangle
+gives a squared-cost estimate via Newman's right-triangle paths.
+Bounding its diagonal jointly with the section diameter gives the
+cubed-cost estimate. Grouping points into small cells extends the
+\(8\sqrt2\) bound to sets within distance \(1/32768\) of any one plane.
+
 \textbf{Two opposite faces.}
-When both faces contain their four corners, right-triangle paths
-followed by a paired cut and two joins give the bound \(8+2\sqrt2\),
-with arbitrary points inside the faces. If one face is a singleton,
-the bound is \((9\sqrt3+7)/2\), with the other face unrestricted.
-For arbitrary opposite-face sets, a joint estimate of the two residual
-paths and two joins gives \(7+3\sqrt3\). A twelve-point example shows
-that a squared-cost budget of \(4\) for each chosen face tour does not
-by itself ensure a patch below \(8\sqrt2\).
-The \href{\caseurl}{investigation directory} gives the individual arguments.
+If one face contains two arbitrary points and the other face is
+unrestricted, I obtain the sharp bound \(8\sqrt2\), with equality only at
+the alternating tetrahedron. For a widely separated pair, moving the
+two points outward to opposite corners increases the cost of each
+fixed tour using their edge. The constructed tour uses that edge, so
+subdividing it gives the same bound for any collinear set on one face.
+
+For two unrestricted faces, I obtain a uniform upper bound below
+\(11.7\). I cut a longest edge from a squared-cost tour on each face
+and bound the two paths together with the cheaper matching of their
+endpoints. An exact computation covers the four projected endpoints
+in 18,012 boxes. The sharp bound remains open.
 
 \section{Next steps}
 
-The immediate target is the sharp bound for two unrestricted opposite
-faces. The twelve-point example motivates choosing the paths and joins
-together so that the endpoints are close enough to connect within the
-remaining cost budget. A sharp joining estimate would give a concrete
-tool to test on partitions of the full cube.
+A sharp two-face estimate would need more information about the
+remaining paths than their longest cuts and squared-cost budgets
+supply. The unrestricted cube also needs a way to control points
+away from the two faces. The \href{\caseurl}{investigation directory}
+contains the detailed arguments, obstructions and exact checks.
+
 
 \begin{thebibliography}{9}
 \bibitem{bcd}
