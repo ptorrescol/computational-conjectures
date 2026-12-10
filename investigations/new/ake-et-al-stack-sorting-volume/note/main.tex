@@ -1,0 +1,141 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Exponentially large stack-sorting volumes}\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+10 December 2026
+\end{center}
+
+\textbf{Abstract.} The proposed \(\sqrt n\) bound for intrinsic
+Euclidean volumes of stack-sorting polytopes fails for every
+\(n\ge3\). Repeated direct sums give exponentially large examples.
+For \(r=\lfloor n/3\rfloor\ge2\), there is an \((r-1)\)-dimensional
+stack-sorting simplex of squared volume \(r\,3^{r-1}\).
+There are also two-dimensional counterexamples at every length
+\(n\ge6\).
+
+\section*{The volume question}
+
+Let \(s\) be West's deterministic stack-sorting map, and let
+\(P(\pi)\) be the convex hull of \(\pi\) and its iterates under \(s\)
+through the identity. Ake, Lewis, Louie and Vindas-Mel\'endez
+conjecture in Section 6, item 3 of \cite{ake} that the maximum
+Euclidean volume of \(P(\pi)\) over permutations of length \(n\)
+is \(\sqrt n\). Here Euclidean volume is measured in the affine
+span of each polytope, as in their Example 4.5.
+
+The reversal \(\pi=(n,n-1,\ldots,1)\) sorts in one pass. Every input
+entry is pushed before any is popped, so the stack outputs the
+entries in increasing order. The polytope is a segment, with
+squared length
+\[
+  \sum_{i=1}^{n}(n+1-2i)^2=\frac{n(n^2-1)}{3}.
+\]
+This is greater than \(n\) for \(n\ge3\). The reversal maximizes
+length among the possible one-pass orbit segments by the
+rearrangement inequality. The paper's own example \(12543\) in
+Section 6, item 2 also gives a segment of length \(\sqrt8>\sqrt5\).
+
+If the comparison is restricted to dimension \(n-1\) in the
+permutation hyperplane, the problem already has the stated value.
+Theorem 3.3 and Corollary 2.15 in \cite{ake} force every such
+permutation to end in \(n,1\), and Lemma 4.4 gives volume
+\(\sqrt n\) for all these simplices.
+
+\section*{Repeating a stack-sorting orbit}
+
+For permutations \(\alpha\) of length \(a\) and \(\beta\) of
+length \(b\), the direct sum \(\alpha\oplus\beta\) concatenates
+\(\alpha\) with the entries of \(\beta\) increased by \(a\).
+The first entry of the second block exceeds every entry of the
+first, so it flushes the stack before the second block is processed.
+Consequently
+\[
+ s(\alpha\oplus\beta)=s(\alpha)\oplus s(\beta).
+\]
+The same identity holds for any number of blocks and any
+number of passes.
+
+Take \(m\) copies of the same block \(\alpha\) in direct sum and
+append an increasing block of \(t\) entries, with \(t=0\) allowed.
+At every pass all copies follow the same orbit and the tail remains
+fixed. Up to translation the entire polytope is the image of
+\(P(\alpha)\) by the diagonal map
+\[
+ x\longmapsto (x,x,\ldots,x,0_t).
+\]
+Every inner product on difference vectors is multiplied by \(m\).
+If \(P(\alpha)\) has dimension \(k\), its image has dimension \(k\)
+and its Euclidean volume is multiplied by \(m^{k/2}\).
+
+\newpage
+\section*{Exact volumes and growth}
+
+For \(r\ge2\), let \(\rho_r=(2,3,\ldots,r,1)\). After \(j\) passes,
+where \(0\le j\le r-1\), its orbit vertex is
+\[
+ (2,3,\ldots,r-j,1,r-j+1,\ldots,r),
+\]
+with an empty first run at \(j=r-1\).
+Indeed, \(s\) fixes any increasing tail of larger entries and
+sends the last entry of the remaining increasing run past \(1\).
+Taking the identity as the base vertex, the nonzero edge
+vectors are \(w_k=(1,\ldots,1,-k,0,\ldots,0)\), with \(k\)
+initial ones for \(1\le k\le r-1\).
+For \(k<j\), the dot product \(w_k\cdot w_j=k-k=0\).
+Their squared norms are \(k(k+1)\), so the simplex volume,
+computed from the Gram determinant, is
+\[
+ \frac{\sqrt{\prod_{k=1}^{r-1} k(k+1)}}{(r-1)!}=\sqrt r.
+\]
+Thus \(m\) copies of \(\rho_r\) followed by a fixed increasing
+tail, of total length \(n=mr+t\), have dimension \(r-1\) and volume
+\[
+ V(r,m)=\sqrt r\, m^{(r-1)/2}.
+\]
+For \(r=3,m=2,t=0\), the permutation \(231564\) gives a triangle
+of area \(2\sqrt3>\sqrt6\).
+More generally, with \(r=3\), \(m=\lfloor n/3\rfloor\), and
+\(n\ge6\), the squared area \(3m^2\) is greater than
+\(n\le3m+2\).
+
+Let \(M(n)\) be the maximum intrinsic volume over permutations
+of length \(n\). Choosing \(m=3\) and \(r=\lfloor n/3\rfloor\) gives
+\[
+ M(n)
+ \ \ge\ \sqrt{\lfloor n/3\rfloor}\,
+ 3^{(\lfloor n/3\rfloor-1)/2}
+ \ =\ \Omega\bigl(\sqrt n\,3^{n/6}\bigr).
+\]
+The growth rate is sharp within this repeated-block family,
+including repetitions of any maximal-depth base block of size \(r\),
+since all such bases have volume \(\sqrt r\) by Lemma 4.4 of \cite{ake}.
+For any integer \(m\ge1\),
+\[
+ V(r,m)=\sqrt{r/m}\,\exp\!\left(\frac{mr}{2}\frac{\log m}{m}\right)
+ \le \sqrt n\,3^{n/6}.
+\]
+The function \(\log x/x\) decreases for \(x>e\), and
+\(\log 3/3>\log 2/2\), so its largest integer value is at \(m=3\).
+The fixed tail allows this growth up to a constant factor at
+every sufficiently large \(n\).
+
+The exact maximum over arbitrary permutations remains open in the
+sources checked. The accompanying verifier recomputes the orbit
+and integer Gram entries for fixed examples.
+
+\begin{thebibliography}{1}
+\bibitem{ake}
+C. Ake, S. F. Lewis, A. Louie and A. R. Vindas-Mel\'endez.
+On the geometry of stack-sorting simplices.
+\emph{American Journal of Combinatorics} 4 (2025), 52--68.
+\href{https://ajcombinatorics.org/ojs/index.php/AmJC/article/view/35}{Journal article}.
+\end{thebibliography}
+\end{document}

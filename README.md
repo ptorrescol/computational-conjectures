@@ -22,6 +22,7 @@ These are results developed in this project for which the checks to date found n
 | [Minimum Graovac–Ghorbani index at odd girth](investigations/new/majstorovic-ergotic-odd-unicyclic-gg/) | The unique minimizer at even order is the cycle on n−1 vertices with one leaf | Analytic proof prepared. Independent review and priority confirmation are pending. |
 | [Bao and Yu (2025), Conjecture 5](investigations/new/bao-yu-twelve-distances/) | Sharp maximum of 27 points for twelve distances at lattice diameter at most six, attained with two diameter pairs | Exact finite proof and verifier available. The unrestricted maximum and priority remain open. |
 | [Cruickshank, Dewar and Kitson, Conjecture 4.20](investigations/new/cruickshank-dewar-kitson-norm-connectivity/) | Counterexamples in every odd dimension from five onward, with exact optima in dimensions four and five | Analytic proof and exact verifier available. Independent review and priority confirmation are pending. |
+| [Ake et al. (2025), stack-sorting volume](investigations/new/ake-et-al-stack-sorting-volume/) | Counterexamples to the intrinsic Euclidean volume bound and an exponential lower bound from repeated blocks | Analytic proof and exact verifier available. The unrestricted maximum and priority remain open. |
 
 ### Independent rediscoveries
 

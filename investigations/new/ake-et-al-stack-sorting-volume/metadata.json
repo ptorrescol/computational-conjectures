@@ -1,0 +1,15 @@
+{
+  "id": "ake-et-al-stack-sorting-volume",
+  "title": "Exponentially large stack-sorting volumes",
+  "source": {
+    "doi": "10.63151/amjc.v4i.35",
+    "arxiv": "2508.00219v1",
+    "statement": "Section 6, question (3), on maximum intrinsic Euclidean volume",
+    "page": 66
+  },
+  "verification": "analytic argument with exact orbit and Gram replay",
+  "originality": "no matching repeated-block volume bound located in bounded searches as of 2026-12-10",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}
