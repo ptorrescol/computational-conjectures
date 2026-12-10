@@ -1,0 +1,7 @@
+# Literature and priority
+
+Checked 10 December 2026 by title, arXiv identifier, DOI, authors, conjecture number, double-star terminology, and searches for later counterexamples, tree packings and the first even dimension after four.
+
+- The source proves the maximum-norm monochrome reduction and gives a double-star lower bound for all dimensions. It gives the exact values for dimensions two and three. Remark 4.21 reduces dimension four to excluding four copies of the tree with branch sizes `2,2,2,1`. The center-count argument here supplies that exclusion at the level of abstract tree packings. [Cruickshank, Dewar and Kitson, §4.6](https://arxiv.org/html/2508.00134v1#S4.SS6).
+- Kolokolnikov treats ordinary Fiedler numbers for trees under a degree constraint. Bounds for individual trees do not impose the edge-disjoint packing or coordinate-realizability conditions here. [Kolokolnikov](https://arxiv.org/abs/1412.6147).
+- The public journal metadata confirms the 2026 publication. The detailed statement and framework comparison were checked in the complete arXiv v1. The publisher page available in this review did not expose the journal full text, so the proposition numbers are cited from the preprint. The bounded follow-up found no earlier proof for dimension four, no matching odd-dimensional counterexamples or dimension-five optimum, and no identical upper bound for dimension six. Priority remains unconfirmed. [Journal record](https://doi.org/10.1016/j.laa.2026.03.009).

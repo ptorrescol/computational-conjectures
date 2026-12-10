@@ -21,6 +21,7 @@ These are results developed in this project for which the checks to date found n
 | [Füredi, Imolay and Schweitzer (2026), Conjecture 5](investigations/new/furedi-imolay-schweitzer-kneser-xor-growth/) | Cubic clique growth for five and six XOR factors, with counterexample families for infinitely many factor counts | Analytic proof and executable checks available. No prior higher-power refutation located. Independent review is pending. |
 | [Minimum Graovac–Ghorbani index at odd girth](investigations/new/majstorovic-ergotic-odd-unicyclic-gg/) | The unique minimizer at even order is the cycle on n−1 vertices with one leaf | Analytic proof prepared. Independent review and priority confirmation are pending. |
 | [Bao and Yu (2025), Conjecture 5](investigations/new/bao-yu-twelve-distances/) | Sharp maximum of 27 points for twelve distances at lattice diameter at most six, attained with two diameter pairs | Exact finite proof and verifier available. The unrestricted maximum and priority remain open. |
+| [Cruickshank, Dewar and Kitson, Conjecture 4.20](investigations/new/cruickshank-dewar-kitson-norm-connectivity/) | Counterexamples in every odd dimension from five onward, with exact optima in dimensions four and five | Analytic proof and exact verifier available. Independent review and priority confirmation are pending. |
 
 ### Independent rediscoveries
 

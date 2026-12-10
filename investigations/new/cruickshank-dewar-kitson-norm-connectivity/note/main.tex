@@ -1,0 +1,260 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\gap}{\alpha}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counterexamples to the balanced double-star conjecture}\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+10 December 2026
+\end{center}
+
+\textbf{Abstract.} An explicit cyclic integer framework disproves
+Cruickshank, Dewar and Kitson's maximum-norm algebraic connectivity
+conjecture in every odd dimension \(d\ge5\). The conjectured value is
+attained in dimension four and the exact optimum in dimension five
+is the Fiedler number of a tree with branch sizes \(3,2,2,1,1\).
+An exhaustive tree comparison and a packing argument give a
+dimension-six upper bound below \(0.292\).
+
+\section*{Frameworks and the cyclic construction}
+
+Write \(\gap(G)\) for the second-smallest eigenvalue of the ordinary
+graph Laplacian. In the maximum norm, an edge receives the color of
+the coordinate where the endpoints differ most in absolute value.
+We require a strict winner on each edge. Theorem 4.6 in the preprint
+\cite{cdk} expresses \(a(K_{2d},\ell_\infty^d)\) as the maximum, over
+such placements, of the minimum of the \(d\) monochrome Fiedler
+numbers. Lemma 4.18 gives the lower bound \(\gap(T_d)\) for the
+balanced double star \(T_d\). When the minimum is positive, all
+colors are spanning trees, since their total edge count is
+\(d(2d-1)\). Each vertex has positive degree in every color, so
+its degree in any one color is at most \(d\).
+
+Let \(d=2l+1\ge5\), \(C=d^2\), \(M=4C\), and \(m_j=j(d-2j)\).
+All indices are modulo \(d\). Use points \(A_j=(a_{j-i})_i\) and
+\(B_j=(b_{j-i})_i\), with
+\[
+ a_0=M,\quad a_j=M-dj,\quad a_{-j}=0,\qquad
+ b_0=-C,\quad b_j=-C-m_j,\quad b_{-j}=C+m_j
+ \quad(1\le j\le l).
+\]
+Cyclically shifting the vertices shifts the colors. For an orbit
+of edges of fixed lag, the unique edge with the largest difference
+in coordinate zero has color zero, and its shifts have the other
+colors.
+
+\textbf{Within the two families.} For \(A\)-edges of undirected lag
+\(s\in[1,l]\), the unique difference of size \(M\) is on \(A_0A_{-s}\).
+For \(B\)-edges, a pair with nonzero indices of opposite signs has
+index sum \(r=j+k\in\{s,d-s\}\), where the pair is \(B_jB_{-k}\).
+Its difference is \(2C+r(d-r)-(j-k)^2\).
+Exactly one of \(s,d-s\) is even, and in that case the unique
+maximizer has \(j=k=r/2\), which is in \([1,l]\).
+The opposite-sign pair through \(B_0\) gives \(2C+m_s\), which is
+smaller since \(m_s<s(d-s)\). Same-sign differences are less than
+\(2C\).
+
+\textbf{Between the families.} For lag \(r\), compare \(A_jB_{j+r}\).
+If \(a_j=0\) its difference is at most \(C+d^2/8\), less than the
+difference for \(j=0\). For \(0\le j\le l\), the difference is
+positive before taking absolute value, and maximizing it is
+equivalent to minimizing \(dj+b_{j+r}\). For \(0\le r\le l\), the
+unique minimum is at \(j=0\): if \(j+r\le l\), then
+\(m_{j+r}-m_r<dj\) for \(j>0\), using \(m_0=0\);
+if \(j+r>l\), then \(b_{j+r}>0\). For \(r=-h\), \(1\le h\le l\),
+the unique minimum is at \(j=h\). Earlier indices give a positive
+value, whereas \(dh-C<0\), and later indices cost an extra
+\(d(j-h)-m_{j-h}>0\).
+
+\newpage
+\section*{Spectral comparison in every odd dimension}
+
+The color-zero tree is centered at \(A_0\). Its branches are the
+\(l\) leaves \(A_{-j}\), the \(l\) two-vertex branches \(B_jB_{-j}\)
+rooted at \(B_j\), and the branch rooted at \(B_0\) with the \(l\)
+leaves \(A_j\). The other colors are cyclic shifts.
+
+For \(0<t<1\), first eliminate the leaves at distance two from
+the center in \(L-tI\). Each gives a positive pivot \(1-t\).
+A branch of size \(b\), rooted next to the
+center and with \(b-1\) leaves, gives the root pivot
+\[
+ q_b=b-t-\frac{b-1}{1-t}.
+\]
+For \(b=1\) use the formula directly. When the branch pivots are
+nonzero, the remaining center pivot is \(k-t-\sum_b 1/q_b\),
+where \(k\) is the number of branches and the sum includes
+multiplicities. Congruence preserves inertia, so exactly one negative
+pivot and no zero pivot imply \(\gap(G)>t\) for a tree \(G\).
+
+Leaf elimination on both halves of \(T_d\) gives the matrix with
+diagonal \(q_d\) and off-diagonal \(-1\). Its antisymmetric mode
+has pivot \(q_d+1\), and the smallest positive eigenvalue is the
+smaller root of
+\[
+ t^2-(d+2)t+2=0.
+\]
+Indeed the other center mode has zeros at \(0,d\), and the leaf
+elimination is valid below \(1\). This root lies in \((0,3/10)\)
+for \(d\ge5\). At \(t=\gap(T_d)\), the odd-dimensional tree
+has \(q_{l+1}=-t/2\), while \(q_1\) and \(q_2\) are positive.
+Using \(2lt=t^2-3t+2\), its center pivot is
+\[
+ d-t+\frac{2}{t}-\frac{l}{q_1}-\frac{l}{q_2}
+ = (2-t)\left(\frac1t-\frac{1}{2(1-3t+t^2)}\right)>0.
+\]
+The sign follows from \(2t^2-7t+2>0\) on this interval.
+There is exactly one negative pivot and no zero pivot.
+Every color therefore beats \(T_d\), which disproves Conjecture
+4.20 for all odd \(d\ge5\).
+
+\section*{Two upper-bound tools}
+
+If an edge of a \(2d\)-vertex tree splits it into two halves of
+size \(d\), its Fiedler number is at most \(\gap(T_d)\).
+Take a Fiedler vector on \(T_d\), constant over the leaves
+of each half since the leaf-difference eigenvalue is \(1\).
+Use the center values at the endpoints of the splitting edge
+and the leaf values on the rest of each half. The vector keeps
+its sum and norm. The energy cannot increase, because each
+endpoint has at most \(d-1\) neighbors in its own half, and
+edges between constant vertices have zero energy.
+
+A second bound comes from packing. In a decomposition into
+\(d\) spanning trees, a degree-\(d\) vertex in one tree must be
+a leaf in every other tree. Suppose each tree has one degree-\(d\)
+center and at most \(b\) leaf neighbors of its center.
+The \(d\) centers are distinct, and the edges among them in any
+tree can only go from its center to one of those leaf neighbors.
+The complete graph on the centers requires \(d(d-1)/2\) edges,
+so such a packing is impossible if \(db<d(d-1)/2\).
+
+\newpage
+\section*{Dimensions four and five}
+
+For dimensions four and five, a tree of diameter at least five
+has gap at most \(\gap(P_6)=2-\sqrt3<3/10\). Adding a leaf to
+a tree cannot increase its gap: extend a zero-sum test vector
+at the new vertex by its neighbor's value, and recenter. Its
+energy is unchanged and its norm does not decrease. Trees of
+diameter at most three and maximum degree at most \(d\) on \(2d\)
+vertices must be \(T_d\). A tree of diameter four is described
+by the sizes of the branches at its center, with at most \(d\)
+branches and each of size at most \(d\). A branch of size \(d\)
+gives the balanced-edge bound.
+
+In dimension four, \(\gap(T_4)>1/3\), from the double-star
+quadratic. With the center branch sizes bounded by three,
+the pivot check at \(1/3\) excludes three of the four possible lists.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Branch sizes&\((3,3,1)\)&\((3,2,2)\)&\((3,2,1,1)\)\\
+\midrule
+Negative pivots&At least 2&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining list \((2,2,2,1)\) is \(H_8\) in
+Remark 4.21 of \cite{cdk}. Four copies cannot pack by the
+center bound with \(b=1\). Thus the optimum is \(\gap(T_4)\).
+
+In dimension five, \(\gap(T_5)<3/10\).
+The cyclic construction attains the gap of \(S\), the tree
+with branch sizes \((3,2,2,1,1)\). Its inertia at \(3/10\)
+has exactly one negative pivot, so \(\gap(S)>3/10\).
+Any diameter-four tree with two branches of size at least three
+has at least two negative branch pivots at \(3/10\).
+After also discarding size-five branches by the balanced-edge
+bound, the lists other than \(S\) are
+\[
+ (4,2,2,1),\quad (4,2,1,1,1),\quad (3,2,2,2),\quad
+ (2,2,2,2,1).
+\]
+The first three each have two negative pivots at \(3/10\).
+For these checks the pivots \(q_1,\dots,q_4\) are given by
+\[
+ (q_1,q_2,q_3,q_4)=(7/10,19/70,-11/70,-41/70).
+\]
+The center pivot for \(S\) is \(47/10+70/11-140/19-20/7>0\).
+To exceed \(\gap(S)\), all five colors would have to be
+\((2,2,2,2,1)\), which cannot pack with \(b=1\).
+Therefore \(a(K_{10},\ell_\infty^5)=\gap(S)\).
+
+\section*{A bound in dimension six}
+
+The exact replay generates all 551 unlabelled twelve-vertex trees
+by adding one leaf to each smaller tree and deduplicating by
+canonical rooted encodings minimized over all possible roots.
+Every nontrivial tree has a leaf, so this covers every tree. Among
+the 520 trees of maximum degree at most six, rational elimination
+at \(29/100\) leaves only the branch lists
+\[
+ (2,2,2,2,2,1),\qquad (3,2,2,2,1,1),\qquad
+ (3,2,2,2,2).
+\]
+Let \(U\) denote the last tree. Its gap lies strictly between
+\(29/100\) and \(292/1000\) by the same pivot checks.
+A decomposition beating \(\gap(U)\) would use only the first
+two types. Each has a degree-six center and at most two leaf
+neighbors, so the center bound excludes any mixture of them.
+Consequently
+\[
+ 4-\sqrt{14}=\gap(T_6)\le a(K_{12},\ell_\infty^6)
+ \le\gap(U)<0.292.
+\]
+Whether the lower bound is attained in dimension six remains open.
+
+\newpage
+\section*{Further consequences of the certificates}
+
+In dimension seven the following sequences, with the same cyclic
+coordinate convention as above, give a separate lower bound:
+\[
+ a=(100,89,78,0,65,0,0),\qquad
+ b=(-10,-20,-22,-16,16,22,20).
+\]
+The integer check of all 91 edges verifies a unique winner for
+each edge and seven isomorphic trees with branch sizes
+\((3,3,2,2,1,1,1)\). At \(t=1/4\) the branch pivots by size
+are \(3/4,5/12,1/12\), all positive. The constant vector has
+negative quadratic form for \(L-tI\), so the remaining center
+pivot is negative. Thus this framework has value above \(1/4\).
+The double-star quadratic gives \(\gap(T_7)<1/4\).
+
+The two-orbit cyclic construction uses odd \(d\). At even \(d\)
+the half-turn in the orbit fixes the unordered antipodal edges
+but cyclically moves their colors, which is incompatible with a
+unique winner. A separate symmetry obstruction applies to every
+centrally symmetric placement of \(2d\) distinct points.
+Its antipodal involution preserves edge colors and has no fixed
+vertex. If the framework has positive value, the involution
+preserves each monochrome tree. The center of a finite tree is a
+vertex or an edge. A vertex center is impossible for a
+fixed-point-free involution, so the involution exchanges the
+endpoints of a center edge and exchanges its two halves. The
+balanced-edge bound then shows that centrally symmetric
+placements give at most \(\gap(T_d)\).
+
+The short verifier checks the fixed placements and the finite
+rational sign computations. The analytic orbit and inertia
+arguments establish the odd-dimensional theorem. The exact
+optima from dimension six onward and the conjectured equalities
+in even dimensions from six onward remain open here.
+
+\begin{thebibliography}{1}
+\bibitem{cdk}
+J. Cruickshank, S. Dewar and D. Kitson.
+Algebraic connectivity in normed spaces.
+\emph{Linear Algebra and its Applications} 739 (2026), 10--42.
+\href{https://doi.org/10.1016/j.laa.2026.03.009}{Journal article}.
+The numbering here follows
+\href{https://arxiv.org/abs/2508.00134v1}{arXiv:2508.00134v1}.
+\end{thebibliography}
+\end{document}

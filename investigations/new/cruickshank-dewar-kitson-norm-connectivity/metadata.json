@@ -1,0 +1,15 @@
+{
+  "id": "cruickshank-dewar-kitson-norm-connectivity",
+  "title": "Counterexamples to the balanced double-star conjecture",
+  "source": {
+    "doi": "10.1016/j.laa.2026.03.009",
+    "arxiv": "2508.00134v1",
+    "statement": "Conjecture 4.20 in arXiv v1",
+    "page": 22
+  },
+  "verification": "analytic proof and exact integer and rational replay",
+  "originality": "no matching prior result located in bounded searches as of 2026-12-10",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}
