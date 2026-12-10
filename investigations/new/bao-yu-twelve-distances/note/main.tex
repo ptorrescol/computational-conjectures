@@ -1,0 +1,141 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Twelve distances in a triangular lattice}\\[4pt]
+Sharp bound for sets of diameter at most six\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+10 December 2026
+\end{center}
+
+\textbf{Abstract.} A subset of the unit triangular lattice with at
+most twelve distinct distances and diameter at most six has at most
+27 points. A 27-point example attains the bound with exactly twelve
+distances and two diameter pairs. The upper bound follows from an
+exhaustive integer check of 466 finite cases.
+
+\section*{A 27-point set with two diameter pairs}
+Use coordinates in the basis \((1,0),(1/2,\sqrt{3}/2)\).
+The squared norm of \((x,y)\) is \(Q(x,y)=x^2+xy+y^2\).
+Erd\H{o}s and Fishburn gave a 27-point triangular-lattice set
+with eleven distances \cite[Fig.~4]{ef}. Bao and Yu recover the same
+hexagon for their eleven- and twelve-distance searches
+\cite[Constructions 3.1.5--3.1.6]{by}. In these coordinates it is
+\[
+ B=\{(x,y):-3\le x\le2,\ 0\le y\le5,\ 0\le x+y\le5\}.
+\]
+Here \(x\) and \(y\) range over integers. Replace \((-3,4)\) by \((3,1)\)
+to obtain the set \(S\).
+Evaluating \(Q\) on the differences of all 351 unordered pairs gives
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+Squared distance&1&3&4&7&9&12&13&16&19&21&25&28\\
+\midrule
+Pairs&61&48&45&66&27&21&36&12&18&12&3&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two diameter pairs join \((3,1)\) to \((-3,3)\) and \((-3,5)\).
+The removed point would be at squared distance 27 from \((3,1)\).
+The exchange introduces squared distance 28 while leaving the original
+eleven distances present.
+
+\begin{center}
+\begin{tikzpicture}[x={(0.63cm,0cm)},y={(0.315cm,0.546cm)}]
+  \draw[blue!65!black,thick] (-3,3)--(3,1)--(-3,5);
+  \foreach \x in {-3,...,2}{
+    \foreach \y in {0,...,5}{
+      \pgfmathtruncatemacro{\strip}{\x+\y}
+      \ifnum\strip>-1
+      \ifnum\strip<6
+      \pgfmathtruncatemacro{\removed}{(\x==-3)*(\y==4)}
+      \ifnum\removed=0
+        \fill (\x,\y) circle (1.45pt);
+      \fi
+      \fi
+      \fi
+    }
+  }
+  \draw[gray] (-3,4) circle (2.1pt);
+  \fill[blue!65!black] (3,1) circle (2.2pt);
+  \node[anchor=west] at (3.17,1) {\((3,1)\)};
+  \node[gray,anchor=east] at (-3.17,4) {\((-3,4)\)};
+\end{tikzpicture}
+
+The hollow point is removed. The blue segments are the two diameter pairs.
+\end{center}
+
+\newpage
+\section*{Exact upper bound for diameter at most six}
+
+\textbf{Theorem.}
+\emph{Every subset of the unit triangular lattice with diameter at most
+six and at most twelve distinct distances has size at most 27.
+The bound is attained with exactly twelve distances.}
+
+Suppose there were 28 points, and choose a pair at maximum distance
+in that set. Translation puts one endpoint at \(0\). Rotations by
+multiples of \(60^\circ\) and reflections put the other endpoint
+\(v=(x,y)\) in the sector \(x\ge y\ge0\). These maps preserve the
+lattice and the distances. The sector representatives with
+\(0<Q(v)\le36\) have squared norms
+\[
+ 1,\ 3,\ 4,\ 7,\ 9,\ 12,\ 13,\ 16,\ 19,\ 21,\ 25,\ 27,\ 28,\ 31,\ 36.
+\]
+There are fifteen representatives. To see the search bounds, write
+\(Q(x,y)=(y+x/2)^2+3x^2/4\) and use the symmetric formula for \(y\).
+Every point within distance six of \(0\) has \(|x|,|y|\le6\).
+
+For each representative, let \(d=Q(v)\). An allowed list \(A\)
+consists of \(d\) and eleven smaller squared norms, or all the
+smaller norms if there are fewer than eleven. Any actual list of at
+most twelve distances with largest square \(d\) is contained in an
+allowed list. The total is
+\[
+ 12+\binom{12}{11}+\binom{13}{11}+\binom{14}{11}=466
+\]
+cases across the fifteen representatives.
+Each of the other 26 points must lie in the pool of integer coordinate pairs
+\[
+ \{p: Q(p)\in A,\ Q(p-v)\in A\}.
+\]
+Two pool points conflict if their squared distance is outside \(A\).
+A matching of \(r\) conflict edges forces at least \(r\) deletions.
+If that bound leaves fewer than 26 points, the case is impossible.
+Otherwise, select one conflict edge and consider both ways of
+deleting an endpoint. This covers every conflict-free subset,
+and each recursive call has fewer points. With no conflicts,
+all remaining points are compatible. The accompanying
+\emph{verify.cjs} uses this recursion to rule out keeping 26
+points in every case. The largest initial pool contains 40 points.
+The set \(S\) gives equality.
+
+\section*{Implications}
+The example fails the multiplicity threshold in Bao and Yu's
+Conjecture~5 \cite[\S5.2]{by} within the diameter-restricted class.
+A 28-point lattice set with at most twelve distances, as asked for
+by Erd\H{o}s and Fishburn \cite[p.~124]{ef}, must have squared
+diameter at least 37 in these lattice units. If the unrestricted
+lattice maximum is 27, the same example refutes the lattice
+interpretation of Conjecture~5. The unrestricted lattice and
+planar maxima are outside the verified range.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{by} L.-R. Bao and W.-H. Yu.
+\emph{Constructions of large \(m\)-distance sets on triangular lattice}.
+\href{https://arxiv.org/abs/2509.00880}{arXiv:2509.00880v1}, 2025.
+\bibitem{ef} P. Erd\H{o}s and P. Fishburn.
+Maximum planar sets that determine \(k\) distances.
+\emph{Discrete Mathematics} 160 (1996), 115--125.
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf}{Article}.
+\end{thebibliography}
+\end{document}

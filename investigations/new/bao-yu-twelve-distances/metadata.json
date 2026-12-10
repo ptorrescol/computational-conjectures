@@ -1,0 +1,14 @@
+{
+  "id": "bao-yu-twelve-distances",
+  "title": "Twelve distances in a triangular lattice of bounded diameter",
+  "source": {
+    "arxiv": "2509.00880v1",
+    "statement": "Conjecture 5 at twelve distances under a diameter bound, and the related Erdős–Fishburn 28-point question",
+    "page": 4
+  },
+  "verification": "exact computational proof with executable replay",
+  "originality": "no matching result located in bounded searches as of 2026-12-10",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

@@ -1,0 +1,9 @@
+# Literature and priority
+
+Checked 10 December 2026 by title, arXiv identifier, author names, the 28-point question, distance multiplicity, and the lattice diameter formulation.
+
+The authors' public implementation takes an integer budget, uses the corresponding initial segment of the norm list, and fixes a unit pair. This independently identifies the scope of the comparison. [Bao–Yu search code](https://github.com/BaoCoder613/triangular-m-distance/blob/main/2D-all-m-dis-construct.cpp).
+
+- Erdős and Fishburn exhibit 27 points with eleven distances and ask for 28 with at most twelve. Bao and Yu recover the same 27-point construction in both their eleven- and twelve-distance searches. Their twelve-distance search uses the twelve smallest squared norms and anchors a unit pair. The example here replaces squared distance 27 in that allowed list with 28, uses all twelve allowed distances, and has two diameter pairs. [Erdős–Fishburn, pp. 123–124](https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf#page=9) · [Bao–Yu, §§2–3](https://arxiv.org/html/2509.00880v1#S2).
+- Ahmed and Wildstrom derive bounds using chosen hexagonal regions. Balaji et al. compare structured lattice configurations and correct the Erdős–Fishburn hexagon tables. The upper bound here covers all distance sets and all diameter-vector directions in the specified diameter range. [Ahmed–Wildstrom](https://tanbir.github.io/files/preprints/ahmed_wildstrom_distance_sets.pdf) · [Balaji et al., §4](https://arxiv.org/html/1911.11688v3#S4).
+- Amit and Claude's posted exact result classifies the largest planar seven-distance sets. Its distance budget is seven, while this investigation concerns twelve. The bounded search did not locate an earlier instance of the modified 27-point construction or an earlier proof of the diameter-restricted maximum. Priority is unconfirmed. [Amit and Claude](https://hexagonmath.org/2610.00534v3).
