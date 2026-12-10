@@ -1,0 +1,14 @@
+{
+  "id": "majstorovic-ergotic-odd-unicyclic-gg",
+  "title": "Minimum Graovac–Ghorbani index at odd girth",
+  "source": {
+    "doi": "10.3390/math12030384",
+    "statement": "Conjecture 1 and the sharp even-order comparison with a cycle and one leaf",
+    "page": 16
+  },
+  "verification": "analytic proof checked",
+  "originality": "no earlier full proof of the even-order extension located in bounded search",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

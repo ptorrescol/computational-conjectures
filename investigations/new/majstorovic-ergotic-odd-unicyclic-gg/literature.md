@@ -1,0 +1,7 @@
+# Literature and priority
+
+Checked 10 December 2026 by title, DOI, author, alternate index notation, odd-girth and pendant-edge terms, and the RePEc citation list.
+
+- The original paper gives the individual bounds in Lemmas 6 and 7 and uses the extra weight of a leaf in Theorem 6. At odd order the conjecture follows by applying those bounds and Lemma 8. At even order the conjecture follows term by term. Theorem 5 already covers girth three from order six. [Majstorović Ergotić, 2024](https://www.mdpi.com/2227-7390/12/3/384).
+- Theorem 7 already gives the sharp even-order comparison when no bridge weight is below the cycle-edge threshold. Theorem 8, combined with Theorem 4, covers two paths with small bridge weights. The paragraph before Section 4 identifies one path with small bridge weights as the remaining case. The two-bridge argument here handles all bridge configurations and proves uniqueness. [Original paper, Section 3](https://www.mdpi.com/2227-7390/12/3/384).
+- The author's 2024 conference abstract reports partial results for odd girth. The RePEc citing papers concern random graph statistics and a different topological index. The searches did not locate an earlier full proof of the sharp even-order minimum. This is a bounded literature check, and priority remains unconfirmed. [Conference abstract](https://www.mi.sanu.ac.rs/cseecdma2024/book-web.pdf#page=37) · [Citation list](https://ideas.repec.org/a/gam/jmathe/v12y2024i3p384-d1325869.html).

@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The minimum Graovac--Ghorbani index at odd girth}\\[7pt]
+Pablo Torres \quad\textbar\quad IE University\\[3pt]
+10 December 2026
+\end{center}
+
+\textbf{Abstract.}
+Among unicyclic graphs of order \(n\) and odd girth at least five,
+the unique minimizer is \(C_n\) for odd \(n\) and \(C_{n-1}\) with
+one leaf for even \(n\). The odd-order result and the original
+cycle comparison follow from bounds in Majstorovi\'c Ergoti\'c's
+2024 paper. At even order, a second bridge of known weight gives
+the sharp bound without a restriction on the other bridges.
+
+\section*{Edge weights}
+Write \(I(G)\) for the Graovac--Ghorbani index. The weight of
+\(uv\) is \(\sqrt{(n_u+n_v-2)/(n_un_v)}\), where \(n_u\) and \(n_v\)
+count the vertices strictly nearer to their respective endpoints.
+With \(t=n_u+n_v\), this weight is at least
+\[
+ h(t)=\frac{2\sqrt{t-2}}{t}.
+\]
+The product \(n_un_v\) is at most \(t^2/4\), and \(h\) decreases
+strictly on \([4,\infty)\), as its derivative has the sign of \(4-t\).
+For a cycle edge at odd girth \(s\ge5\), exactly one cycle vertex
+ties, so \(4\le s-1\le t\le n-1\). Every vertex in a tree attached
+at the tied vertex also ties. For a bridge, the counts are the
+two component sizes after deletion. A bridge cutting off \(i\)
+vertices weighs \(\sqrt{(n-2)/(i(n-i))}\). In particular, a leaf
+edge weighs \(\ell=\sqrt{(n-2)/(n-1)}\).
+
+\section*{The original comparison}
+For odd \(n\), each cycle edge weighs at least \(b=h(n-1)\) and
+each bridge at least \(a=2\sqrt{(n-2)/(n^2-1)}\). Here \(b\ge a\)
+since \(b^2/a^2=1+(n-5)/((n-1)(n-2))\). If the graph has a
+bridge, it has a leaf edge. Its \(n\) edges therefore give
+\(I(G)\ge(n-1)a+\ell>I(C_n)\). The strict comparison is exactly
+Lemma~8 of \cite{me}, because \((n-1)a+\ell\) is the index of
+\(C_{n-1}\) with one leaf for odd \(n\). The remaining graph is \(C_n\).
+
+For even \(n\), every bridge weighs at least \(h(n)\) and every
+cycle edge weighs at least \(h(n-1)>h(n)\). Thus \(I(G)>I(C_n)\).
+These comparisons give Conjecture~1 of \cite{me} directly.
+
+\newpage
+\section*{The sharp even-order minimum}
+Theorems~7 and~8 of \cite{me} give the sharp comparison in the
+cases with zero or two attached paths carrying small bridge
+weights after the path reduction. The bound below also covers
+the case of a single such path.
+
+Suppose \(n\ge6\) is even. Set
+\[
+ a=h(n),\qquad c=2\sqrt{\frac{n-3}{n(n-2)}},\qquad d=h(n-2).
+\]
+Each cycle edge weighs at least \(c\). If \(t=n-1\), this follows
+from the maximum integer product \(n(n-2)/4\).
+If \(t\le n-2\), the edge weighs at least \(d\ge c\), where the
+squared difference is \(4(n-6)/(n(n-2)^2)\).
+At least one cycle edge has \(t\le n-2\). Choose any cycle vertex
+with an attached tree of size at least two, and use the cycle edge
+opposite that vertex. Consequently the cycle contributes at least
+\((s-1)c+d\).
+
+Let \(H_n\) be \(C_{n-1}\) with a single leaf. One cycle edge has
+counts \(((n-2)/2,(n-2)/2)\), as both the attachment vertex and
+the leaf tie. Every other cycle edge has counts \(n/2,(n-2)/2\)
+in some order. Hence \(I(H_n)=(n-2)c+d+\ell\).
+
+Write \(m=n-s\) for the number of bridges. If \(m=1\), the graph
+is \(H_n\). Otherwise \(m\ge3\) and \(n\ge8\). In addition to
+a leaf edge, there is a second bridge of weight at least
+\(q=1/\sqrt2\). With two leaves, a second leaf edge suffices.
+With exactly one leaf, the off-cycle vertices form a single
+path, whose next bridge cuts off two vertices and has weight \(q\).
+All other bridges weigh at least \(a\). It follows that
+\[
+ I(G)-I(H_n)\ge q-c-(m-2)(c-a).
+\]
+To see that this is positive, use the identity
+\[
+ 0<1-\frac{a}{c}
+ =\frac{(n-4)/(n-2)^2}{(c/a)(1+c/a)}
+ <\frac{n-4}{2(n-2)^2}.
+\]
+Since \(m-2\le n-7\),
+\[
+ (m-2)(1-a/c)<\frac{(n-7)(n-4)}{2(n-2)^2}
+ <\frac{n-7}{2n},
+\]
+since \(n(n-4)<(n-2)^2\).
+Also \(q/c>(3n-7)/(2n)\). Squaring and clearing positive
+denominators reduces this to
+\[
+ n^3(n-2)-2(n-3)(3n-7)^2
+ =x^4+12x^3+42x^2+66x+182>0,\qquad x=n-8.
+\]
+Together these give \(q/c-1>(m-2)(1-a/c)\), as required.
+Thus \(H_n\) is the unique even-order minimizer up to isomorphism.
+
+\begin{thebibliography}{1}
+\bibitem{me}
+S. Majstorovi\'c Ergoti\'c.
+On unicyclic graphs with minimum Graovac--Ghorbani index.
+\emph{Mathematics} 12 (2024), 384.
+\href{https://doi.org/10.3390/math12030384}{doi:10.3390/math12030384}.
+\end{thebibliography}
+\end{document}
