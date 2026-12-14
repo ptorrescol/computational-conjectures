@@ -1,0 +1,14 @@
+{
+  "id": "prime-field-prescribed-distance-threshold-logarithmic-obstruction",
+  "title": "A logarithmic obstruction to prescribed distances over prime fields",
+  "source": {
+    "doi": "10.48550/arXiv.2601.00529",
+    "statement": "Conjecture 1.3(ii) in the range k≥d/2, arXiv v1",
+    "page": null
+  },
+  "verification": "analytic proof and two fixed grid checks",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

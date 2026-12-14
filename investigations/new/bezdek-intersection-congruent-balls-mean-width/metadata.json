@@ -1,0 +1,14 @@
+{
+  "id": "bezdek-intersection-congruent-balls-mean-width",
+  "title": "Mean width can decrease under continuous contraction of four ball centers",
+  "source": {
+    "doi": "10.48550/arXiv.2602.15352",
+    "statement": "Bezdek’s Conjecture 4 says the mean width of an intersection of congruent balls cannot decrease under a contraction of the centers. The equivalent form asserts that mean width of the ball-convex hull cannot increase.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

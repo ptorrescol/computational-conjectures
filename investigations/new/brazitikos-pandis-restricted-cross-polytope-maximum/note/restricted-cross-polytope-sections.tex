@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Maximal restricted cross-polytope sections through dimension 34}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Let \(B_1^n=\{x:\sum_i|x_i|\le1\}\). A central section through the
+centroid \((1,\ldots,1)/n\) of the positive facet has normal \(u\)
+satisfying \(\|u\|_2=1\) and \(\sum_i u_i=0\). The section formula of
+Brazitikos and Pandis gives its volume as a positive constant
+depending on \(n\) times
+\[
+ I(u)=\int_0^\infty \prod_i(1+u_i^2t^2)^{-1}\,dt .
+\]
+
+\begin{theorem}
+In dimensions \(2\le n\le5\) the maximizing normal is proportional
+to \((1,-1,0,\ldots,0)\). In dimensions \(6\le n\le34\) it is
+proportional to \((1,\ldots,1,-(n-1))\).
+These descriptions are unique up to permutation and overall sign.
+\end{theorem}
+
+\paragraph{Reduction valid in every dimension.}
+For an admissible normal, the magnitudes satisfy
+\(2\max_i z_i\le\sum_i z_i\), where \(z_i=|u_i|\).
+First maximize over nonnegative \(z\) satisfying this inequality and
+\(\sum_i z_i^2=1\). This domain is compact, and the integrand is
+dominated by \((1+t^2/n)^{-1}\) because some \(z_i^2\ge 1/n\).
+If the inequality is strict, transfer a small amount of squared
+mass from another positive coordinate to a largest one. Their sum
+of squares is fixed but their product of squared magnitudes strictly
+decreases. The corresponding denominator strictly decreases for
+\(t>0\), while feasibility persists for a small transfer. Thus all
+maxima of the relaxation have equality. The largest coordinate can
+then take the opposite sign to all remaining nonzero coordinates,
+giving a feasible original normal. Consequently all original
+maximizers also satisfy equality.
+
+Scale that coordinate to \(-1\) and let the other nonzero
+coordinates be \(x_i>0\) with \(\sum_i x_i=1\). Unit normalization
+and a change of integration variable give
+\[
+ F(x)=\sqrt A\int_0^\infty W(t)\,dt,\quad
+ A=1+\sum_i x_i^2,\quad W(t)=\frac{1}{1+t^2}\prod_i(1+x_i^2t^2)^{-1}.
+\]
+Fix a maximizer on its support. In the following derivatives
+\(\mathbb E\) denotes integration against the fixed density
+proportional to \(W\). The simplex multiplier condition for
+\(\log F\) is \(f(x_i)=\lambda\) for every \(i\), where
+\[
+ f(y)=\frac y A-2\mathbb E\!\left[\frac{yt^2}{1+y^2t^2}\right],
+ \qquad
+ f''(y)=4y\,\mathbb E\!\left[\frac{t^4(3-y^2t^2)}{(1+y^2t^2)^3}\right].
+\]
+Differentiation is valid locally on the positive support since the
+integrands and the required derivatives are integrably dominated
+when the positive parameters stay bounded away from zero.
+
+Put \(M=\max_i x_i\). For \(0<y\le M\), the ratio
+\(W(t)/(1+y^2t^2)^{-2}\) is nonincreasing: divide the two factors
+of sizes \(1\) and \(M\) into the two copies of \(1+y^2t^2\),
+and retain the other decreasing factors. Replacing the ratio by
+its value at \(t=\sqrt3/y\) bounds the signed integral below, since
+its other factor changes sign there from positive to negative.
+The resulting integral has the sign of
+\(\int_0^\infty v^4(3-v^2)/(1+v^2)^5\,dv>0\).
+The beta integral shows that the \(v^6\) integral is \(5/3\) times
+the \(v^4\) integral with this denominator. Hence \(f\) is strictly
+convex. It takes the value \(\lambda\) at at most two positive
+levels \(a<b\). If two occur, \(f'(b)>0\).
+Two occurrences of \(b\) could be perturbed in opposite directions.
+The first variations both of \(A\) and of \(W(t)\) vanish in that
+direction, leaving second derivative \(2f'(b)>0\) for \(\log F\),
+which is impossible at a maximum.
+
+Thus a candidate of support at least three has the form
+\((-1,b,a,\ldots,a)\) with \(r\ge1\) copies of \(a\),
+\(v=b/a\ge1\) and \(a=1/(v+r)\). Equal positive coordinates
+correspond to \(v=1\). A support-two candidate is the opposite-sign
+equal pair and has squared normalized objective \((2F/\pi)^2=1/2\).
+
+\paragraph{Exact comparisons.}
+Define
+\[
+ H_r(c)=\frac{2}{\pi}\int_0^\infty
+ \frac{dt}{(1+t^2)(1+c^2t^2)^r}.
+\]
+Starting from \(H_1(c)=1/(1+c)\), differentiation gives
+\(H_{r+1}=H_r+c H'_r/(2r)\). Write
+\(H_r(1/v)=B_r(v)/(s_r(v+1)^r)\). Then
+\[
+ B_1(v)=v,\quad s_1=1,\quad
+ B_{r+1}=(3rv+2r)B_r-v(v+1)B'_r,\quad s_{r+1}=2rs_r.
+\]
+Partial fractions in the factors of sizes \(1,b\) give the normalized
+integral \((H_r(a)-bH_r(a/b))/(1-b^2)\).
+Hence \((2F/\pi)^2=P_r/Q_r\), where
+\begin{align*}
+ P_r&=\big((v+r)^2+v^2+r\big)
+ \big((v+r)B_r(v+r)(v+1)^r-vB_r(v)(v+r+1)^r\big)^2,\\
+ Q_r&=s_r^2r^2(2v+r)^2(v+r+1)^{2r}(v+1)^{2r}.
+\end{align*}
+The accompanying exact checker expands in \(y=v-1\).
+For \(1\le r\le3\), \(Q_r-2P_r\) has nonnegative coefficients and
+positive constant. For \(4\le r\le32\),
+\(P_r(1)Q_r-Q_r(1)P_r\) has nonnegative coefficients and positive
+quadratic coefficient. Thus the support-\((r+2)\) comparison is
+strict for \(v>1\) in the second range. Cross multiplication shows
+that the objective at \(v=1\) first exceeds \(1/2\) at \(r=4\)
+and then increases strictly up to \(r=32\). This proves the claimed
+maximizers. The coefficient comparisons for \(r\ge33\) remain open
+here.
+
+\paragraph{Reference.}
+S. Brazitikos and C. Pandis,
+\emph{Restricted Hyperplane Sections of the Cross-Polytope and the Simplex},
+\href{https://arxiv.org/abs/2606.07163v1}{arXiv:2606.07163v1},
+Conjecture 5.2.
+\end{document}

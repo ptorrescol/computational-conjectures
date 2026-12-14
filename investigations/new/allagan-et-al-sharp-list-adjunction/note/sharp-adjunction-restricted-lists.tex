@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\title{Sharp adjunction for small list components and sunflowers}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+For a family of lists, a hitting set meets every list. The weight
+\(W_s\) sums \(s^{-|T|}\) over its inclusion-minimal hitting sets \(T\).
+Conjecture 8.3 of Allagan et al.\ asks whether adding a list \(D\) of
+\(d\le s\) colors to an \(s\)-uniform family retains at least the fraction
+\(1-e^{-d/s}\) of its weight. An earlier
+\href{https://www.trureturing.org/research/allagan-et-al-2026-sharp-adjunction/}{online certificate}
+refutes the general assertion. We prove it when each intersection
+component has at most two distinct lists, or is a sunflower satisfying a
+condition on the portion of \(D\) in its core. In the intersection graph
+two lists are adjacent if they share a color.
+
+\paragraph{Components.}
+The color sets of distinct components are disjoint, and the base weight
+is the product of their weights. Let \(D_i\) be the portion of \(D\) in
+component \(i\), and let \(z\) be the number of external colors of \(D\)
+divided by \(s\). In component \(i\) let \(h_i\) be the fraction of base
+weight from minimal hitting sets that meet \(D_i\), and \(q_i=1-h_i\).
+Write \(r_i\) for the local weight ratio after adjunction, and
+\(e_i=r_i-h_i\). All old minimal sets meeting \(D_i\) stay minimal, and
+\(0\le e_i\le q_i\) by Lemma 7.9 of the source. Its private-list
+criterion also gives a unique new color whose only private list is
+\(D\) for each new global minimal hitting set. Removing that color
+leaves an old minimal hitting set that avoids \(D\).
+Thus the global ratio \(R\) satisfies
+\[
+ 1-R=(1-z)\prod_i q_i-\sum_i e_i\prod_{j\ne i}q_j
+       \le (1-z)\prod_i(1-r_i).
+\]
+The three terms arise from old sets avoiding \(D\), their external
+extensions, and their extensions in one component. The inequality
+uses \(\prod_i(1-e_i/q_i)\ge1-\sum_i e_i/q_i\) and \(1-z\le1\).
+If a \(q_i\) is zero, every old set meets \(D\), so the conclusion
+already holds. In particular local bounds \(r_i\ge1-e^{-|D_i|/s}\)
+give \(R\ge1-e^{-|D|/s}\), since \(1-z\le e^{-z}\).
+
+\paragraph{One or two distinct lists.}
+Repeated lists leave the family of minimal hitting sets unchanged.
+For a single list the ratio is \(t=|D_i|/s\). For two lists, let \(c\)
+be the common size divided by \(s\), and let \(u,v,w\) be the fractions
+of added colors in the common region and the two private regions.
+The old weight is \(c+(1-c)^2\le1\). New minimal sets have one of
+three forms. A common color in \(D_i\) gives weight \(u\). A common
+color outside \(D_i\) and a private color in \(D_i\) give
+\((c-u)(v+w)\). One private color from each side, with at least one of
+the two in \(D_i\), gives \((1-c)(v+w)-vw\). Additional colors in any
+of these cases would be redundant.
+Set \(t=u+v+w\le1\) and \(b=v+w\). Summing gives
+\[
+ t-tb+b^2-vw\ \ge\ t-tb+\frac34b^2\ \ge\ t-\frac{t^2}{3}.
+\]
+The first bound uses \(vw\le b^2/4\) and the second completes the
+square. Taylor's inequality gives
+\(1-e^{-t}\le t-t^2/2+t^3/6\le t-t^2/3\).
+Since the old weight is at most one, the required ratio follows.
+
+\paragraph{Sunflower components.}
+Suppose \(m\ge2\) distinct lists share the same common core and have
+pairwise disjoint petals. Let \(c\in(0,1)\) be the normalized core size,
+\(a=1-c\) the petal size, \(u\) the normalized part of \(D_i\) in the
+core, and \(v_j\) its parts in the petals. Put \(b=\sum_j v_j\).
+The old weight is \(c+a^m\). A minimal hitting set is either a core
+singleton or a transversal of the petals. The loss of weight after
+adjunction is
+\[
+ (c-u)(1-b)+\prod_{j=1}^m(a-v_j).
+\]
+In fact the first term comes from core colors outside \(D_i\), for
+which an added petal color is now needed. The second counts the petal
+transversals missing every added color. If \(u\le cb/a\), the two terms
+are respectively bounded by \(c e^{-b-u/c}\) and \(a^m e^{-b/a}\).
+Each is at most its base contribution times \(e^{-u-b}\).
+When \(b=0\) the new weight is \(u\), which also suffices because the
+old weight is at most one. A component with \(c=0\) splits into single
+lists. The component argument therefore combines these sunflower
+cases with the two-list result.
+
+\paragraph{Sharpness and reference.}
+The disjoint-list examples in Proposition 7.10 give sharpness as
+an infimum within the restricted class. J. Allagan, B. Bobga Jr.,
+K. Pereyra, F. F. Ngwane and S. Gao,
+\emph{Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs},
+\href{https://arxiv.org/abs/2612.00371v1}{arXiv:2612.00371v1}.
+\end{document}

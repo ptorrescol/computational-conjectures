@@ -1,0 +1,14 @@
+{
+  "id": "basic-et-al-two-one-visibility-clean-ten",
+  "title": "Ten clean vertices in one turn on triangle-free graphs",
+  "source": {
+    "doi": "10.48550/arXiv.2507.00941",
+    "statement": "Conjecture 18, arXiv v1",
+    "page": null
+  },
+  "verification": "analytic proof and exact fixed-graph replay",
+  "originality": "priority open; Heawood upper bound reported by original authors",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{The leading determinant of a cubical thickening}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Kali\v{s}nik and Le\v{s}nik's Conjecture 6.3 predicts that the vertex similarity matrix of a small cubical thickening about skew centers has leading determinant $4^kr^k$, where $k=N2^{N-1}|F|$ \cite{KL}. The four vertices about two centers on the line give a different coefficient. The general coefficient factors over the fibers of coordinate projections.
+
+\paragraph{Two centers on the line.}
+For strictly increasing points $x_1,\ldots,x_m$ set $g_i=x_{i+1}-x_i$. In the exponential-distance matrix subtract $e^{-g_i}$ times row $i$ from row $i+1$, starting at the bottom. For columns $j\le i$, the resulting entry is zero, because $x_{i+1}-x_j=g_i+x_i-x_j$. Thus the determinant is $\prod_{i=1}^{m-1}(1-e^{-2g_i})$. For centers $0$ and $1$ the gaps are $2r,1-2r,2r$, so the determinant is
+\[
+ (1-e^{-4r})^2(1-e^{-2+4r})=16(1-e^{-2})r^2+O(r^3).
+\]
+
+\paragraph{Arbitrary finite centers.}
+Let $F$ be any nonempty finite subset of $\mathbb R^N$ with $N\ge1$. Write $Z_C=(e^{-\lVert p-q\rVert_1})_{p,q\in C}$. For $I\subseteq [N]$ denote the fibers of the coordinate projection on $F$ by $\mathcal F_I$, so $\mathcal F_{\varnothing}=\{F\}$. For small positive $r$ the vertices $V_r=\{p+r s:p\in F,\ s\in\{\pm1\}^N\}$ are distinct. Their similarity determinant is
+\[
+ \det Z_{V_r}=4^k r^k
+     \prod_{I\subseteq[N]}\prod_{C\in\mathcal F_I}\det Z_C
+     +O(r^{k+1}).
+\]
+In particular, for skew $F$ the only factor from a nonsingleton fiber can be $\det Z_F$, from the empty projection.
+
+\paragraph{Proof.}
+Take $2r$ smaller than every nonzero coordinate separation. Each block between centers $p,q$ is a tensor product of $2\times2$ coordinate blocks with entries $e^{-|p_i-q_i+r(s-t)|}$. Use the orthonormal symmetric and antisymmetric vectors $(1,1)/\sqrt2$ and $(1,-1)/\sqrt2$ in each coordinate, on both rows and columns. This changes neither determinant nor block dimensions. For $p_i=q_i$ the transformed block is diagonal with entries $1+e^{-2r}$ and $1-e^{-2r}$. For $p_i\ne q_i$ the fixed sign makes the original block a rank-one outer product times $e^{-|p_i-q_i|}$. In the new basis each antisymmetric index on either side contributes a factor $O(r)$, and the symmetric--symmetric entry tends to $2e^{-|p_i-q_i|}$.
+
+Index row and column modes by their sets $I$ and $J$ of antisymmetric coordinates. Divide a row of mode $I$ by $r^{|I|}$. The resulting entries extend analytically to $r=0$ from the positive side. If $J\setminus I$ is nonempty, its coordinate gives zero at equality or gives an extra factor of $r$ at inequality. Therefore the limit is block lower triangular when the modes are ordered by size. On a diagonal block $I=J$, unequal center coordinates in $I$ also give an extra factor of $r$. For centers agreeing on $I$, each antisymmetric factor divided by $r$ tends to $2$, and the other factors give $2e^{-|p_i-q_i|}$. The diagonal block consequently splits into the matrices $2^N Z_C$ over $C\in\mathcal F_I$. Restoring the row powers contributes $r^{|F|\sum_I |I|}=r^k$. The factors of $2^N$ across the $2^N|F|$ rows contribute $4^k$. Analyticity gives the stated remainder. Each $Z_C$ is strictly positive definite since the product exponential kernel has a Fourier density strictly positive everywhere.
+
+For a separate check, $F=\{(0,0),(1,0)\}$ gives a product of a four-point line set and a two-point line set. The determinant formula for a Kronecker product gives $4^8(1-e^{-2})^2 r^8+O(r^9)$, as the projections onto no coordinates and the second coordinate each contribute $1-e^{-2}$.
+\begin{thebibliography}{1}
+\bibitem{KL} S.~Kali\v{s}nik and D.~Le\v{s}nik, \emph{Continuity of Magnitude at Skew Finite Subsets of $\ell_1^N$}, \href{https://arxiv.org/abs/2603.04271v2}{arXiv:2603.04271v2}, Conjecture 6.3.
+\end{thebibliography}
+\end{document}

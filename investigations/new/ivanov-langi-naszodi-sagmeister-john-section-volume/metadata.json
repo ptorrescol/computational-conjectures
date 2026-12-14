@@ -1,0 +1,14 @@
+{
+  "id": "ivanov-langi-naszodi-sagmeister-john-section-volume",
+  "title": "Sharp symmetric section bounds in fixed-axis John position",
+  "source": {
+    "doi": "10.48550/arXiv.2507.06947",
+    "statement": "Conjecture 5.10 and Theorem 1.7(S1) and (S2), arXiv v2",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "earlier Hadamard examples credited; all-pairs and simultaneous priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

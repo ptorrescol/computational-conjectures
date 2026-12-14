@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A logarithmic obstruction to prescribed distances over prime fields}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+For every even \(d\ge2\), every sufficiently large prime \(p\),
+and every \(b\in\mathbb F_p^\times\), there exists
+\(E\subset\mathbb F_p^d\) with
+\[
+ |E|\gg p^{d/2}\frac{\log p}{\log\log p},\qquad
+ b\notin\left\{\sum_{i=1}^d(x_i-y_i)^2:x,y\in E\right\}.
+\]
+\end{theorem}
+
+\paragraph{Binary construction.}
+Write \(Q_D(x,y)=x^2-Dy^2\) for \(D\in\{-1,2,3,6\}\).
+Put \(L=\lfloor\log p/(6\log\log p)\rfloor\) and
+\(J=\{-L,\ldots,L-1\}\). For each \(j\in J\) choose a different prime
+\(r_j\) with \(D\) a nonsquare modulo \(r_j\).
+Quadratic reciprocity gives fixed progressions \(3\bmod4\),
+\(3\bmod8\), \(5\bmod12\), and \(7\bmod24\), respectively.
+Use the primes of ranks \(2L+1\) through \(4L\) in the chosen
+progression. The prime number theorem for fixed progressions gives
+\(r_j\asymp L\log L\), uniformly in \(j\). In particular all \(r_j<p\),
+\(\sum_j r_j^{-1}=O((\log L)^{-1})\), and
+\[
+ M=\prod_{j\in J}r_j=p^{1/3+o(1)}.
+\]
+
+By the Chinese remainder theorem choose \(t_0\) such that
+\(t_0\equiv-jp\pmod{r_j}\) for each \(j\). Write
+\(t=t_0+uM\) with \(1\le t\le p-1\), so \(u\) ranges over an interval
+of \(U=p^{2/3+o(1)}\) integers. For each \(j\), a single class of
+\(u\bmod r_j\) would make \(t+jp\) divisible by \(r_j^2\).
+Discarding those classes costs at most
+\(U\sum_j r_j^{-1}+2L=o(U)\) candidates. For the remaining \(t\),
+each \(t+jp\) has valuation one at its assigned prime. Since \(D\)
+is a nonsquare there, divisibility of \(x^2-Dy^2\) by that prime
+would force divisibility of both \(x\) and \(y\). Thus none of the
+integers \(t+jp\) is represented by \(Q_D\) over the integers.
+
+If \(\chi\) denotes the quadratic character modulo \(p\), then
+\(\chi(t_0+uM)=\chi(M)\chi(u+t_0M^{-1})\). P\'olya--Vinogradov
+bounds this interval sum by \(O(\sqrt p\log p)=o(U)\). Thus both
+nonzero square classes contain \(U/2+o(U)\) candidates before the
+discards, and both are still represented afterward.
+
+Let \(m=\lfloor\sqrt{Lp/(2(1+|D|))}\rfloor\) and take the grid
+\(\{0,\ldots,m\}^2\). The integer lifted differences under \(Q_D\)
+lie in \([-Lp/2,Lp/2]\), so those congruent to \(t\) are included
+among the excluded \(t+jp\) with \(j\in J\) for large \(p\).
+The grid has \(\gg p\log p/\log\log p\) points. For a prescribed
+residue \(b\), choose \(t\) of its square class and scale the grid by
+a scalar \(s\) with \(s^2=b/t\). The resulting grid omits \(b\).
+
+\paragraph{Lift to all even dimensions.}
+For odd \(p\), the sets of squares and of \(-1\) minus a square
+each have size \((p+1)/2\), so some \(a,b_0\in\mathbb F_p\) satisfy
+\(a^2+b_0^2=-1\). In a block of four standard coordinates, the two
+vectors \((a,b_0,1,0)\), \((-b_0,a,0,1)\) span a totally
+isotropic plane: their squared norms and mutual inner product
+vanish. A nondegenerate four-dimensional space with such a plane
+splits into two hyperbolic planes. To see this, pair a basis of the
+isotropic plane with dual vectors under the bilinear form, and
+subtract half their Gram matrix in the isotropic directions to
+make the dual span isotropic as well. Each paired plane is then
+orthogonal to the other and equivalent to \(x^2-y^2\).
+
+When \(d\equiv2\bmod4\), use four-coordinate blocks and reserve the last
+two coordinates, whose form is \(Q_{-1}\). When \(d\equiv0\bmod4\),
+reserve one hyperbolic plane. At least one of \(2,3,6\) is a square
+modulo \(p>3\), so this plane has form \(Q_D\) for a permitted \(D\).
+Choose one isotropic line from every other hyperbolic plane. Their
+direct sum \(U\) is totally isotropic of dimension \(d/2-1\) and
+orthogonal to the reserved plane. The sum of \(U\) with the binary
+grid multiplies its size by \(p^{d/2-1}\) and leaves its distance
+set unchanged. This proves the theorem.
+
+\paragraph{Relation to the threshold.}
+The modified distance of Cheong, Kang and Kim only replaces some
+standard squared distances by zero. Thus their Conjecture 1.3(ii)
+fails at its literal endpoint when \(k\ge d/2\), already ruled out by
+the lattice construction of Bennett et al. The result here strengthens
+the size bound for missing a prescribed nonzero value.
+
+\paragraph{References.}
+D. Cheong, H. Kang and J. Kim,
+\emph{The Mattila--Sj\"olin problem for the \(k\)-distance over a finite field},
+\href{https://arxiv.org/abs/2601.00529v1}{arXiv:2601.00529v1}.
+M. Bennett, D. Hart, A. Iosevich, J. Pakianathan and M. Rudnev,
+\emph{Group actions and geometric combinatorics in \(\mathbb F_q^d\)},
+\href{https://arxiv.org/abs/1311.4788}{arXiv:1311.4788}.
+\end{document}

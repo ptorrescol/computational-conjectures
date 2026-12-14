@@ -1,0 +1,14 @@
+{
+  "id": "song-dalfo-fiol-zhang-token-radius-connected",
+  "title": "Equality of Laplacian radii for token graphs",
+  "source": {
+    "doi": "10.48550/arXiv.2610.00500",
+    "statement": "Conjecture 1.1 characterizes stars by equality of the Laplacian radii of a graph and all its nontrivial token layers. The printed statement quantifies over all graphs of order at least four.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

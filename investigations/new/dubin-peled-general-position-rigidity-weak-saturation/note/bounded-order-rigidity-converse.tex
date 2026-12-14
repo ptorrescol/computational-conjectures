@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The converse to Kalai's rigidity theorem through order \(d+4\)}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Dubin and Peled ask whether a minimally \(d\)-rigid graph \(G\)
+on at least \(d+1\) vertices is \(K_{d+2}\)-weakly saturated when
+every general-position realization in \(\mathbb R^d\) is infinitesimally
+rigid. Here minimal rigidity means generic rigidity with exactly
+\(d|V(G)|-\binom{d+1}{2}\) edges. General position requires every
+set of at most \(d+1\) points to be affinely independent. Weak
+saturation means that missing edges can be added sequentially, with
+each edge completing a copy of \(K_{d+2}\).
+
+\begin{theorem}
+The implication holds for all \(d\ge3\) and
+\(d+1\le |V(G)|\le d+4\).
+\end{theorem}
+
+\begin{lemma}
+Write \(k=|V(G)|-d-1\ge2\). Suppose every connected component of
+the complement of \(G\) is bipartite, with each side of size
+at most \(k-1\). If \(G\) has the minimal rigidity edge count, it has a
+general-position realization that is infinitesimally flexible.
+\end{lemma}
+
+\begin{proof}
+Assign a nonzero vector in \(\mathbb R^2\) to each vertex, using
+two perpendicular lines for the two sides of each complementary
+component. Use distinct line pairs across components and a fresh line
+for each isolated vertex. Every \(k\) rows then include two independent
+projections, since no line is used at \(k\) vertices.
+Append \(k-2\) real coordinates to each row. For any one \(k\)-row
+minor the determinant is a nonzero polynomial in the new coordinates:
+give the other \(k-2\) rows independent new coordinates after choosing
+two rows with independent projections. Thus generic choices make
+every \(k\)-row minor nonzero at once.
+
+Rescale the rows by nonzero scalars so that their sum is zero.
+Indeed, each row lies in the span of the others, so for each index a row
+dependence exists with nonzero coefficient at that index. The union of
+the coordinate hyperplanes cannot cover the dependence space, giving
+one dependence with every coefficient nonzero. Call the rescaled
+matrix \(Z\).
+
+A basis of \(\ker Z^{\mathsf T}\), beginning with the all-ones vector,
+gives the columns of \((\mathbf 1,P)\). The rows of \(P\) give a
+realization in \(\mathbb R^d\). An affine dependence among \(d+1\)
+rows would produce a nonzero vector in the column space of \(Z\)
+vanishing on the \(k\) omitted rows. The minor condition excludes it.
+Smaller subsets are covered by extending them to \(d+1\) vertices.
+
+The matrix \(\Omega=Z\,\operatorname{diag}(1,1,0,\ldots,0)Z^{\mathsf T}\)
+is nonzero, vanishes off-diagonal on every missing edge, and
+annihilates both \(\mathbf 1\) and \(P\). The negatives of its
+off-diagonal edge entries therefore give a nonzero equilibrium
+stress. The rigidity rows are dependent, and their number equals the
+rank required for infinitesimal rigidity.
+\end{proof}
+
+\paragraph{Proof of the theorem.}
+A vertex of degree \(d\) can be removed while preserving the premise
+and minimal edge count. Given a general-position realization of the
+smaller graph, choose the new point in general position. The original
+\(d\) neighbors then give \(d\) independent edge equations for the
+velocity of the new point. Every infinitesimal motion of the smaller
+graph extends to one of \(G\). A nontrivial motion stays nontrivial.
+Conversely, once the smaller graph has percolated to a clique, the
+\(d\) neighbors allow every missing incident edge to complete a
+\(K_{d+2}\), so restoring the vertex preserves weak saturation.
+
+Since the premise forces minimum degree at least \(d\), we may strip
+such vertices until reaching order \(d+1\), where the edge count
+forces a clique, or until the minimum degree is at least \(d+1\).
+In the latter case the complementary maximum degree is at most \(k-1\)
+and the complementary edge count is \(\binom{k+1}{2}\).
+If the order is \(d+2\), these conditions are incompatible.
+At order \(d+3\), the complement has maximum degree one.
+It cannot contain a complete bipartite graph on at least three
+vertices with two nonempty sides, which would be forced by the
+separator of size at most \(d\) in Dubin and Peled's Lemma 3.1.
+At order \(d+4\), the separator forces exactly four surviving
+vertices, split into two pairs. They form a complementary four-cycle,
+using all their available complementary degrees. The remaining two
+complement edges form either a two-edge path or a matching. All
+complementary bipartition classes have size at most two, and the lemma
+contradicts the premise. Thus the stripping process reaches a clique.
+
+\paragraph{Next order.}
+In a residual core on \(d+5\) vertices, the complement has ten edges
+and maximum degree at most three. A separator of size less than \(d\)
+would leave a complementary \(K_{3,3}\), with the last edge disjoint
+from it. The lemma excludes this case. A separator of size \(d\)
+leaves a complementary \(K_{2,3}\). The lemma excludes such cores
+whenever the complementary components obey its bipartition condition.
+The other attachments are outside the verified range.
+
+\paragraph{References.}
+O. Dubin and Y. Peled, \emph{On the structure of minimally
+\(K_r\)-weakly saturated graphs},
+\href{https://arxiv.org/abs/2612.01128v2}{arXiv:2612.01128v2}.
+A. Y. Alfakih and Y. Ye, \emph{On affine motions and bar frameworks in
+general position}, \href{https://arxiv.org/abs/1009.3318}{arXiv:1009.3318}.
+\end{document}

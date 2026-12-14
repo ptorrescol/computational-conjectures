@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Counterexamples to deletion-shadow signature prefixes}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+The deletion shadow $\Delta\mathcal F$ consists of the words obtained by deleting one position from a word of $\mathcal F$. Question~6 and Conjecture~7 of Randall Shaw \cite{S} propose families that minimize $|\Delta\mathcal F|$ at fixed size. The following two ternary families improve on both proposals.
+
+\paragraph{The proposed prefix.}
+Order the signatures $(c_3,c_2,c_1)$ lexicographically, where $c_i$ counts occurrences of symbol $i$. The prefix ending at $(1,1,n-2)$ contains all words over $\{1,2\}$, together with the words having one $3$ and at most one $2$. This is the family from Question~6 at $(s,k,\ell)=(3,0,1)$. It has $2^n+n^2$ words. Its shadow is the family with the same description at length $n-1$, since each shorter word in that description extends by appending $1$. Thus its shadow has $2^{n-1}+(n-1)^2$ words.
+
+\paragraph{Length four.}
+Take all words of length four over $\{1,2\}$ or over $\{1,3\}$, and add $1123$. The binary blocks share only $1111$, giving $2\cdot16-1+1=32$ words in total. The shadows of the binary blocks consist of the two corresponding binary sets of length three. They share only $111$, so their union has $2\cdot8-1=15$ words. The addition contributes only $123$, because its other deletions give $112$ or $113$. The resulting shadow has size $16$, below the proposed $17$.
+
+\paragraph{Length five, with position-permutation invariance.}
+Take all words of length five over $\{1,2\}$ and all words over $\{1,3\}$ with one, two or three occurrences of $3$. There are $2^5+5+10+10=57$ words. Its shadow consists of the binary words over $\{1,2\}$ and the words over $\{1,3\}$ with one, two or three occurrences of $3$. For the latter class, appending $1$ produces an allowed parent. The shadow therefore has $2^4+4+6+4=30$ words, below the proposed $32$. Both families at length five are invariant under permuting positions. The two examples also work over larger ordered alphabets by putting zero counts for the extra symbols at the front of the prefix endpoint.
+
+\paragraph{Exact finite enumeration over the ternary alphabet.}
+For a candidate shadow $T$, count the parents whose every single-position deletion belongs to $T$. A family with $m$ parents and shadow at most $t$ exists exactly when some $T$ of size $t$ supports $m$ or more parents. The forward implication uses padding, and the reverse uses any $m$ supported parents. The accompanying verifier applies this criterion to all $\binom{27}{15}=17{,}383{,}860$ shadow sets at length three and finds at most $31$ parents. Hence $16$ is optimal at length four for $32$ words. Testing the same criterion at lengths one through three gives optimality of every signature prefix there. Length four is the first ternary failure.
+
+For permutation-invariant families, a whole signature class is either included or excluded. Its deletions exhaust the shorter classes obtained by decrementing one positive count, by permuting positions. The verifier enumerates the $8{,}082$ unions of classes with weight $57$ at length five, weighting each class by its multinomial size. The minimum shadow there is $30$. This does not decide the unrestricted minimum at size $57$.
+
+Leck \cite{L} ruled out a full minimizing order for alphabets of size at least three. The examples here address the specific families in Question~6 and Conjecture~7.
+\begin{thebibliography}{2}
+\bibitem{S} B.~Randall Shaw, \emph{New Optima for the Deletion Shadow}, Electron. J. Combin. \textbf{33}(1) (2026), P1.58. \href{https://doi.org/10.37236/14141}{doi:10.37236/14141}.
+\bibitem{L} U.~Leck, \emph{Nonexistence of a Kruskal--Katona Type Theorem for Subword Orders}, Combinatorica \textbf{24} (2004), 305--312. \href{https://doi.org/10.1007/s00493-004-0018-7}{doi:10.1007/s00493-004-0018-7}.
+\end{thebibliography}
+\end{document}

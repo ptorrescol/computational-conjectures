@@ -1,0 +1,14 @@
+{
+  "id": "rotem-schejter-slomka-complex-ordinary-illumination",
+  "title": "Fifteen directions for Schejter’s three-dimensional product",
+  "source": {
+    "doi": "10.48550/arXiv.2612.09159",
+    "statement": "Theorem 1 and §§2–3, arXiv v2",
+    "page": null
+  },
+  "verification": "analytic proof and exact phase endpoint replay",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Ten clean vertices in one turn on triangle-free graphs}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Conjecture 18 of Ba\v{s}i\'c et al.\ asks whether two cleaners of visibility
+one can clean at least ten vertices in a connected graph, or clean the
+whole graph. A cleaner sees its closed neighborhood \(N[v]\) from \(v\).
+At the start only the vertices seen by the cleaners are clean. Both
+cleaners may then move to neighbors, cleaning their new neighborhoods
+before gas spreads again. We count the vertices just before that spread,
+as in Definition 9 and Figure 3 of the source.
+
+For an edge \(e=uv\), write \(N[e]=N[u]\cup N[v]\). If the cleaners
+traverse edges \(e,f\) on their first move, exactly \(N[e]\cup N[f]\)
+is clean at that instant.
+
+\begin{theorem}
+Two cleaners of visibility one can clean at least ten vertices on
+the first move in a triangle-free cubic graph on at least twelve
+vertices. The same holds for any triangle-free graph of minimum degree
+at least three on at least twenty-one vertices.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the graph is cubic. Every \(N[e]\) has size six.
+A vertex \(w\) belongs to \(N[f]\) precisely when \(f\) has an endpoint
+in \(N[w]\). The four vertices of \(N[w]\) have degree sum twelve and
+induce three edges, so exactly nine edges meet \(N[w]\). For fixed
+\(e\), this gives \(\sum_f |N[e]\cap N[f]|=6\cdot9=54\).
+There are at least eighteen edges. Since the contribution from
+\(f=e\) is six, some \(f\ne e\) contributes at most two. The two
+neighborhoods then cover at least ten vertices.
+
+Now let \(D\ge4\) be the maximum degree. Choose an edge \(uv\) at a
+vertex of degree \(D\), and set \(A=N[uv]\), \(a=|A|\). Triangle-freeness
+gives \(a=D+\deg(v)\ge D+3\). If \(a\ge10\), one cleaner suffices.
+Assume that \(a\le9\), hence \(D\le6\). The number of edges from \(A\)
+to its complement is at most \((a-2)(D-1)\). The endpoints \(u,v\)
+have no neighbors outside \(A\), and each of the other \(a-2\)
+vertices has a neighbor inside \(A\).
+
+If \(a=7\), then \(D=4\). An outside vertex with two outside neighbors
+would give an edge whose neighborhood covers three outside vertices.
+If there is no such edge, each outside vertex sends at least two
+edges to \(A\), and the order is at most \(7+\lfloor 5\cdot3/2\rfloor=14\).
+If \(a\) is eight or nine, any outside edge supplies two outside
+vertices. If there is no outside edge, each outside vertex sends at
+least three edges to \(A\), and the order is at most
+\(9+\lfloor 7\cdot5/3\rfloor=20\). Thus at order twenty-one or higher,
+the chosen first edge and a second edge cover at least ten vertices.
+\end{proof}
+
+\paragraph{The Heawood example.}
+The original paper reports a computed ceiling of ten for this graph.
+To reproduce it, take the incidence graph of the seven points and
+seven lines of the Fano plane. Line \(i\) contains points \(i,i+1,i+3\)
+modulo seven. For each ordered placement of the two cleaners, start
+with gas outside their closed neighborhoods. The accompanying checker
+tries all sixteen move pairs from each of the 196 placements. For
+each transition the spread restores gas precisely outside the new
+closed neighborhoods. Thus these states cover all lengths of play.
+The largest clean set before the spread has ten vertices.
+
+\paragraph{Reference.}
+B. Ba\v{s}i\'c, A. Davies, A. D\v{z}uklevski, S. Gvozdi\'c and Y. Mogge,
+\emph{Seeing is not believing in limited visibility cops and robbers},
+\href{https://arxiv.org/abs/2507.00941v1}{arXiv:2507.00941v1}.
+Theorem 17 gives eight vertices or the whole graph in the general
+connected case. Conjecture 18 remains open in that generality here.
+\end{document}

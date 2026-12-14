@@ -1,0 +1,14 @@
+{
+  "id": "fernique-pchelina-fm-tetrahedron-opposite-face",
+  "title": "Opposite-face separation for FM-tetrahedra",
+  "source": {
+    "doi": "10.48550/arXiv.2505.14110",
+    "statement": "Fernique and Pchelina’s Conjecture 1 states that a vertex ball in an FM-tetrahedron avoids the closed triangular hull of the other three centers.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

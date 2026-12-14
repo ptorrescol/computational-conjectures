@@ -1,0 +1,14 @@
+{
+  "id": "brazitikos-pandis-restricted-cross-polytope-maximum",
+  "title": "Maximal restricted cross-polytope sections through dimension 34",
+  "source": {
+    "doi": "10.1112/jlms.70753",
+    "statement": "Conjecture 5.2 in arXiv:2606.07163v1",
+    "page": null
+  },
+  "verification": "analytic reduction and exact polynomial certificates",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

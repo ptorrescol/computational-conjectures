@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Mean width can decrease when four ball centers contract}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Conjecture~4 of Bezdek \cite{B} predicts that the mean width of an intersection of congruent balls cannot decrease under a pairwise contraction of their centers. Four balls in $\mathbb R^3$ suffice to refute it. The same center motion, with adjusted parameters, works in every dimension $d\ge3$.
+
+\paragraph{The contraction.}
+Fix $0<\theta<\pi/2$. Keep the centers $\pm e_1$ fixed and move the centers $\pm e_2$ to
+\[
+ q_\pm(t)=\pm\cos(t\theta)e_2+\sin(t\theta)e_3,\qquad 0\le t\le1.
+\]
+Their mutual distance is $2\cos(t\theta)$. The other five distances are constant, so all pairwise distances are nonincreasing. Throughout the motion the common radius is $r=\sqrt{1+H^2}$ with $H>0$. By rescaling the intersection about the origin by $1/H$, its constraints become
+\[
+ \lVert v\rVert^2\le 1+2q\cdot v/H
+\]
+for each current center $q$. The fixed centers imply $\lVert v\rVert\le1$ and $|v_1|\le H/2$. The initial rescaled intersection contains the unit ball $L$ in the subspace $v_1=v_2=0$.
+
+\paragraph{The final intersection.}
+Put $S_\theta=\{v:\lVert v\rVert\le1,\ v_1=0,\ \cos\theta\,|v_2|\le\sin\theta\,v_3\}$. Every point in $S_\theta$ satisfies the final rescaled ball inequalities. For any point $v$ in the final intersection the moving-center inequalities give
+\[
+ \sin\theta\,v_3-\cos\theta\,|v_2|\ge-H/2.
+\]
+Set $v_1$ to zero and add $\delta=H/(2\sin\theta)$ to $v_3$. The resulting point lies in the cone of $S_\theta$ and has norm at most $1+\delta$. Radial truncation gives a point in $S_\theta$ at total distance at most $H/2+2\delta$ from $v$.
+
+\paragraph{An explicit radius in dimension three.}
+Write $w$ for the average full directional width on the ambient unit sphere. A planar body's width in three dimensions equals its planar perimeter divided by four, where the perimeter of a segment of length $s$ is $2s$. Indeed, the planar projection of a uniform unit vector in three dimensions has mean length $\pi/4$ and uniform angle, and the planar mean width is the perimeter divided by $\pi$. Choose $\theta=\pi/6$ and $H=1/32$. Then $S_\theta$ is a unit disk sector of opening $\pi/3$. Mean width changes by at most twice the Hausdorff distance, by the support-function bounds. Consequently the final rescaled width is at most
+\[
+ w(S_\theta)+5H=(2+\pi/3)/4+5/32<1=w(L).
+\]
+Scaling back preserves the strict decrease. The original intersections have interior since each center has norm one and $r>1$.
+
+\paragraph{Higher dimensions and the ball-convex hull.}
+Let $L_+=L\cap\{v_3\ge0\}$ and $\gamma=w(L)-w(L_+)>0$. Positivity follows by containment and strict inequality on an open set of directions near $e_3$. The set $S_\theta$ contains $L_+$, and orthogonally projecting its points to $v_2=0$ gives points in $L_+$ at distance at most $\tan\theta$. Thus the final rescaled width is bounded by
+\[
+ w(L_+)+2\tan\theta+H\bigl(1+2/\sin\theta\bigr).
+\]
+Choose $\theta>0$ with $2\tan\theta<\gamma/2$ and then $H>0$ with $H(1+2/\sin\theta)<\gamma/2$. The initial rescaled width is at least $w(L)$, so the inequality remains strict. In each dimension, Lemma~9 of \cite{B} makes the widths of the intersection and the radius-$r$ ball-convex hull sum to $2r$. The same contraction therefore strictly increases the width of the ball-convex hull.
+\begin{thebibliography}{1}
+\bibitem{B} K.~Bezdek, \emph{Notes on uniform contractions of congruent balls}, \href{https://arxiv.org/abs/2602.15352v1}{arXiv:2602.15352v1}, Conjecture 4 and Lemma 9.
+\end{thebibliography}
+\end{document}

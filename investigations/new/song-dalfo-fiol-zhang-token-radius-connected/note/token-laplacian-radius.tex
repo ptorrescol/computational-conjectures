@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Equality of Laplacian radii for token graphs}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Let $F_k(G)$ be the $k$-token graph of a simple graph $G$, and let $\rho(G)$ be its largest Laplacian eigenvalue. Conjecture~1.1 of Song, Dalf\'o, Fiol and Zhang \cite{S} proposes that equality of the radii characterizes stars. The printed unrestricted statement already has a disconnected counterexample \cite{T}. Here the connected characterization is proved and the equality cases are classified for all graphs.
+
+\paragraph{Theorem.}
+For a graph $G$ of order $n\ge4$ and each $2\le k\le\lfloor n/2\rfloor$, equality $\rho(F_k(G))=\rho(G)$ holds exactly when $G$ is edgeless, or its only component containing an edge is a star or a triangle. If $G$ is connected and not a star, then
+\[
+ \rho(F_k(G))-\rho(G)\ \ge\ \frac{4(n-2)}{n^2}.
+\]
+
+\paragraph{The neighborhood-union bound.}
+For a graph with an edge put $M=\max_{uv\in E(G)}|N(u)\cup N(v)|$ for open neighborhoods. For a top Laplacian eigenvector $x$, take an oriented edge maximizing $|x_u-x_v|$ with $D=x_u-x_v>0$. Such an edge exists because the eigenvalue and energy are positive. Subtract the eigenvector equations at $u$ and $v$. The edge $uv$ contributes $2D$, each common neighbor contributes $D$, and every other term is at most $D$. This gives $\rho(G)D\le |N(u)\cup N(v)|D\le MD$, the classical neighborhood-union bound.
+
+\paragraph{The connected case.}
+Suppose $G$ is connected of order at least four and is not a star. A maximizing edge $uv$ can be chosen with both degrees at least two. If one end is a leaf, the other end has a nonleaf neighbor, since otherwise the entire connected graph would be a star. Replacing the leaf by this neighbor preserves the old neighborhood union as a subset. Also $M\ge4$. An edge at a vertex of degree at least three has a union of size at least four; otherwise an internal edge of a path or an edge of a cycle of length at least four suffices.
+
+Partition the $M-2$ vertices of the maximizing union other than $u,v$ into two nonempty leaf sets assigned to adjacent centers $u,v$. Each endpoint has a potential leaf, and there are at least two potential leaves in their union, so distinct leaves can be assigned first. Keep only the edges of these two disjoint stars, with $a,b\ge1$ leaves. The configurations with one token in each star form a Cartesian product component of the two-token graph, whose Laplacian radius is $(a+1)+(b+1)=M$. Use the product of the normalized top star eigenvectors on this component and zero elsewhere. A star with $a$ leaves has squared mass $a/(a+1)$ at its center and $1/(a+1)$ on its leaves altogether, by the eigenvector proportional to $(a,-1,\ldots,-1)$.
+
+Restoring $uv$ creates token edges from configurations with a token at one center and the other on a leaf of the opposite star. Each such edge leads to a zero coordinate, because both tokens are then in the same star. Thus the unit vector's Laplacian energy increases by $a/((a+1)(b+1))+b/((a+1)(b+1))$ from those moves alone. Other restored edges contribute nonnegative energy. Hence
+\[
+ \rho(F_2(G)) \ge M+\frac{M-2}{(a+1)(b+1)}
+             \ge M+\frac{4(M-2)}{M^2}.
+\]
+The term $4(M-2)/M^2$ decreases for $M\ge4$ and $M\le n$. The Laplacian spectra are nested from $F_1$ to $F_{\lfloor n/2\rfloor}$ \cite[Section 2]{S}, so the bound for $F_2$ proves the claimed gap at every eligible $k$.
+
+For a star, the token states split into those with and without its center. The two sides have constant degrees $n-k$ and $k$. Their Laplacian quotient has eigenvalue $n$, while the neighborhood-union bound on this bipartite graph gives an upper bound of $n$. Therefore the star has equality.
+
+\paragraph{Disconnected graphs.}
+If two components contain edges, put one token in a component with maximal radius and one in another component containing an edge. Their Cartesian product component has largest eigenvalue greater than $\rho(G)$. If just one component $H$ contains edges and is neither a star nor a triangle, then $|V(H)|\ge4$ and the block with both tokens in $H$ gives strictness by the connected case. Spectral nesting extends both strict inequalities to each eligible $k$.
+
+If $H$ is a star or triangle, fix the occupied isolated vertices. The corresponding block is an $s$-token graph of $H$, where $s$ is the number of remaining tokens. The cases $s=0$ and $s=|V(H)|$ have radius zero. The other cases have radius at most $\rho(H)$, by the star calculation and the complement symmetry $F_s(H)\cong F_{|V(H)|-s}(H)$ for a triangle. Spectral inclusion of $G=F_1(G)$ gives equality. For an edgeless graph all the radii vanish.
+\begin{thebibliography}{2}
+\bibitem{S} X.~Song, C.~Dalf\'o, M.~\`A.~Fiol and S.~Zhang, \emph{The Algebraic Connectivity and Laplacian Spectral Radius of Token Graphs}, \href{https://arxiv.org/abs/2610.00500v1}{arXiv:2610.00500v1}.
+\bibitem{T} TrureTuring, \href{https://www.trureturing.org/research/song-dalfo-fiol-zhang-2026-token-graph-laplacian-radius-refutation/}{\emph{A disconnected counterexample to the token-radius conjecture}}.
+\end{thebibliography}
+\end{document}

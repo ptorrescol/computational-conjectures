@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp symmetric section bounds in fixed-axis John position}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Let \(B^m\) denote the Euclidean unit ball and \(Q^m=[-1,1]^m\).
+Ivanov, L\'angi, Nasz\'odi and Sagmeister consider a centrally symmetric
+convex body \(K\subset\mathbb R^d\), a linear subspace \(F\) of dimension \(s\),
+and a largest-volume inscribed ellipsoid \(E\) of revolution with fixed
+axis \(F\). When \(E\) is centered at the origin and \(1\le s<d\),
+their Theorem 1.7(S2) gives
+\[
+  \frac{\operatorname{vol}_s(K\cap F)}{\operatorname{vol}_s(E\cap F)}
+  \le \left(\frac ds\right)^{s/2}
+      \frac{\operatorname{vol}_s Q^s}{\operatorname{vol}_s B^s}.
+\]
+Conjecture 5.10 proposes replacing \((d/s)^{s/2}\) with a factor from
+sections of the cube. We show that the displayed bound is attained for
+every \(d,s\). The construction also gives simultaneous attainment for
+any prescribed orthogonal decomposition.
+
+\begin{theorem}
+Let \(\mathbb R^d=F_1\oplus\cdots\oplus F_m\) be an orthogonal
+decomposition into positive dimensions \(d_j=\dim F_j\).
+Choose an orthonormal basis in each block and set \(a_j=\sqrt{d_j/d}\).
+The polytope
+\[
+ K=\left\{(x_1,\ldots,x_m):\ \sum_{j=1}^m a_j\|x_j\|_\infty\le 1\right\}
+\]
+has \(B^d\) as its largest-volume inscribed ellipsoid. In every \(F_j\),
+its section is the cube \(a_j^{-1}Q^{d_j}\) in the chosen coordinates.
+\end{theorem}
+
+\begin{proof}
+The defining inequality is the intersection of the half-spaces
+\(\langle u,x\rangle\le 1\), where \(u=\sum_j a_j\varepsilon_j e_{j,i_j}\).
+Here \(e_{j,i_j}\) is any one of the block basis vectors and
+\(\varepsilon_j\) is a sign. Maximizing over the signs and coordinates
+independently recovers the defining sum. The half-spaces come in opposite
+pairs, and \(\|u\|_2^2=\sum_j a_j^2=1\), so \(B^d\subseteq K\).
+
+Choose the signs and the indices independently and uniformly in each
+block. The expected outer product satisfies
+\[
+ \mathbb E[uu^{\mathsf T}]
+ =\bigoplus_{j=1}^m \frac{a_j^2}{d_j} I_{d_j}
+ =\frac{1}{d}I_d .
+\]
+Signs cancel cross-block terms, and each normal has just one
+nonzero coordinate per block. For an ellipsoid \(c+A B^d\subseteq K\),
+the two inequalities for \(u\) and \(-u\) give
+\(\|A^{\mathsf T}u\|_2\le 1\). Averaging their squared norm bound gives
+\(\operatorname{tr}(AA^{\mathsf T})\le d\). The arithmetic--geometric
+mean inequality on the eigenvalues of \(AA^{\mathsf T}\) yields
+\(|\det A|\le 1\), proving the claim about volume.
+On \(F_j\) the sum is \(a_j\|x_j\|_\infty\), giving the stated cube.
+\end{proof}
+
+\paragraph{Consequences.}
+For two blocks \(F,F^\perp\) of sizes \(s,d-s\), the ball is admissible
+and optimal for the fixed-axis problem because it is optimal over all
+ellipsoids. The section cube has half-side \(\sqrt{d/s}\) and gives
+equality in (S2). The perpendicular cube's inradius is
+\(\sqrt{d/(d-s)}\), giving equality in (S1). A vertex of the section
+cube has Euclidean norm \(\sqrt d\), also attaining the radius in (S3).
+
+Write \(d=sq+r\) with \(0\le r<s\). The square of the proposed constant
+is \(q^{s-r}(q+1)^r\), the product of \(s\) integers whose mean is
+\(d/s\). Their product is at most \((d/s)^s\), with strict inequality
+exactly when \(r>0\). Thus Conjecture 5.10 holds for divisible pairs
+and fails for every nondivisible pair. For example, at \((d,s)=(3,2)\)
+the polytope is a regular octahedron, and its equatorial square has area
+\(6\) compared with the proposed bound \(4\sqrt2\).
+
+For any number of blocks the same polytope is the convex hull of the
+section cubes. For \(x\in K\) write \(t_j=a_j\|x_j\|_\infty\).
+If \(t_j>0\), the vector supported on block \(j\) with value \(x_j/t_j\)
+belongs to its cube. These vectors with weights \(t_j\), together with
+the origin with weight \(1-\sum_j t_j\), give \(x\).
+The reverse inclusion follows from convexity.
+
+\paragraph{Earlier results.}
+The symmetric upper bound in ordinary John position appears in
+Alonso-Guti\'errez and Brazitikos, Theorem~1.1, who credit Markesinis.
+Theorem~8 of Alonso-Guti\'errez, Brazitikos and Chasapis attains it
+when a Hadamard matrix of order \(s\) exists and \(s<d<2s\). In
+that range their examples already exceed the proposed cube factor.
+The construction here applies to every dimension pair and all the
+prescribed orthogonal blocks at once.
+
+\begin{thebibliography}{9}
+\bibitem{ilns} G. Ivanov, Z. L\'angi, M. Nasz\'odi and \'A. Sagmeister,
+\emph{John Ellipsoids of Revolution},
+\href{https://arxiv.org/abs/2507.06947v2}{arXiv:2507.06947v2}.
+\bibitem{ab} D. Alonso-Guti\'errez and S. Brazitikos,
+\emph{Sections of Convex Bodies in John's and Minimal Surface Area Position},
+\href{https://doi.org/10.1093/imrn/rnab273}{IMRN (2023), 243--297}.
+\bibitem{abc} D. Alonso-Guti\'errez, S. Brazitikos and G. Chasapis,
+\emph{On Sections of Convex Bodies in John's Position and of Generalised
+\(B_p^n\) Balls},
+\href{https://arxiv.org/abs/2510.14047v2}{arXiv:2510.14047v2}.
+\end{thebibliography}
+\end{document}

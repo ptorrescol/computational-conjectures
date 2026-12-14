@@ -1,0 +1,34 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Opposite-face separation for FM-tetrahedra}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Fernique and Pchelina's Conjecture~1 asserts that each vertex ball of an FM-tetrahedron avoids the closed triangular face of the other three centers \cite{FP}. A common smaller support ball gives a separating plane and a positive distance bound.
+
+\paragraph{Separation lemma.}
+Let the balls with centers $A_i$ and radii $a_i>0$ be pairwise interior disjoint. Suppose that a ball with center $O$ and radius $R$ is externally tangent to all of them. Fix $i$ with $R<a_i$ and let $u_i=(O-A_i)/(a_i+R)$. For every $j\ne i$, the tangencies and packing condition give
+\begin{align*}
+ 2(a_i+R)(A_j-A_i)\cdot u_i
+ &= (a_i+R)^2+|A_j-A_i|^2-(a_j+R)^2 \\
+ &\ge 2a_i(a_i+R)+2a_j(a_i-R).
+\end{align*}
+The vertex ball lies in the half-space $(x-A_i)\cdot u_i\le a_i$. Every other center, and hence their convex hull, lies beyond its supporting plane by a projected distance at least
+\[
+ \left(\min_{j\ne i} a_j\right)\frac{a_i-R}{a_i+R}>0.
+\]
+This is also a lower bound for the Euclidean distance from the $i$th ball to that convex hull.
+
+\paragraph{Application to the FM-decomposition.}
+A common additively weighted Voronoi vertex gives an empty ball tangent to the balls whose centers form the corresponding dual cell. Every tetrahedron used to subdivide a nongeneric cell has vertices among those same centers and inherits the same empty support ball. Its radius satisfies $R<r$ in a saturated packing with smallest allowed radius $r$. Otherwise a ball of radius $r$ could be inserted at its center, with disjoint interior. Thus $R<a_i$ for every vertex ball and the lemma proves Conjecture~1. In a nondegenerate tetrahedron each ray from a vertex through its opposite face reaches that face beyond the corresponding vertex ball. Accordingly, the solid-angle sectors give the exact covered volume in the formula of Section~2.2 of \cite{FP}.
+
+\paragraph{The radius threshold.}
+In $\mathbb R^3$, put one unit ball at the origin and use as the other three centers an equilateral triangle on the circle of radius $\sqrt3$ centered at $e_1$ in the plane $x_1=1$. The three pairwise distances on that circle are $3$, and each center is at distance $2$ from both the origin and $2e_1$. The unit support ball at $2e_1$ is therefore externally tangent to all four packed balls. The opposite triangular face contains $e_1$, where it touches the ball at the origin. This shows why strict inequality in the support radius is needed for strict separation under the lemma's hypotheses.
+
+\begin{thebibliography}{1}
+\bibitem{FP} T.~Fernique and D.~Pchelina, \emph{On Dense Tetrahedra in Binary Sphere Packings}, \href{https://arxiv.org/abs/2505.14110v2}{arXiv:2505.14110v2}, Conjecture~1.
+\end{thebibliography}
+\end{document}

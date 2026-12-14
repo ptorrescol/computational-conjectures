@@ -1,0 +1,14 @@
+{
+  "id": "chen-jia-generalized-markov-ordered-uniqueness",
+  "title": "An infinite family of ordered generalized Markov collisions",
+  "source": {
+    "doi": "10.48550/arXiv.2511.03428",
+    "statement": "Conjecture 8.2, arXiv v2",
+    "page": null
+  },
+  "verification": "analytic family, direct substitution and exact bounded replay",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

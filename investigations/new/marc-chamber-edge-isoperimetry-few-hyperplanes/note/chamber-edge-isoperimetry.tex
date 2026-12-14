@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Chamber edge isoperimetry with few hyperplanes}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+Write $m(k,d)=\sum_{i=0}^d\binom{k}{i}$, using real binomial parameters for $k\ge d-1$. Marc's Conjecture 1 asks that any set $S$ of $m=m(k,d)$ chambers in a general-position arrangement in $\mathbb R^d$, with $S$ occupying at most half the chambers, satisfy $|\partial S|\ge m-\binom{k}{d}$ \cite{M}.
+
+\paragraph{Result.}
+This bound holds when the number $n$ of hyperplanes is at most $d+1$. When $n=d+2$, it also holds at $m=2^d$, and for $2^{d-1}\le m\le 2^d-2$ if $d\ge3$. Consequently all eligible integer $k$ are covered when $n\le d+2$. Marc proves all planar cases. In dimension one the graph is a path and the required bound is one.
+
+\paragraph{The chamber graph as an induced cube.}
+The chambers are the sign vectors realized by the affine evaluations of the hyperplanes. When two realized vectors differ in one sign, a segment between their chambers crosses only that hyperplane, giving adjacency. Define $g(s)$ as the sum of the binary digit counts of $0,\ldots,s-1$. The cube edge-isoperimetric theorem gives $g(s)$ as the maximum internal edge count of $s$ vertices in a cube with capacity at least $s$ \cite{H}. In particular $2g(s)\le s\log_2s$. If $n<d$ there are too few chambers. For $n=d$ all signs occur and $m\le2^{d-1}$, so cube isoperimetry gives $|\partial S|\ge m$. For $n=d+1$ precisely one sign is missing, by the chamber count $m(n,d)$. The half-size restriction gives $m<2^d$, so the cube boundary exceeds $m$. Losing at most one edge still gives $|\partial S|\ge m$.
+
+\paragraph{The omitted path when $n=d+2$.}
+The image of the evaluation map is a $d$-plane $Bx=b$ in $\mathbb R^n$. The matrix $B$ has two rows, every two columns $B_i$ are independent, and $b$ is nonzero and parallel to none of the columns. For the independence, a nonzero kernel vector supported on a pair would be a translation in the evaluation plane with the other $d$ coordinates fixed, contradicting independence of the corresponding normals. For the condition on $b$, a point on any coordinate axis would give an intersection of $d+1$ hyperplanes.
+
+A sign vector $\sigma$ is realized exactly when $b$ is a strictly positive combination of the $\sigma_iB_i$. The closed cone condition already suffices because $b$ is on none of the generating rays. If $b$ lies in the cone it lies in its interior, so one can subtract a small positive multiple of the sum of all the generators and remain in the cone. If $b$ lies outside, separation gives $w\cdot b<0$ and $w\cdot\sigma_i B_i\ge0$. At most one equality can occur and a small perturbation removes it. On the open semicircle $w\cdot b<0$, the signs of $w\cdot B_i$ each change once, at distinct points. Thus the missing signs form an antipodal geodesic of length $n$ in the cube.
+
+\paragraph{Boundary estimates with the path deleted.}
+A vertex off the path has at most two neighbors on it. Two neighbors must be separated by two steps on the geodesic, and their unique common neighbor off the path is the other corner of their square. There are at most $n-1$ such corners, so deleting the path costs at most $m+n-1$ boundary edges. For $m=2^d-t$ with $2\le t\le2^{d-1}$ the cube boundary is at least $2m+dt-2g(t)$ by the identity $g(2^d-t)=g(2^d)-dt+g(t)$. The concave function $t(d-\log_2t)$ has minimum on this interval at an endpoint, with both endpoint values at least $d+1$ for $d\ge3$. After deletion at least $m$ boundary edges remain.
+
+For $m=2^d$, if $S$ is a subcube, the deleted path costs at most $n+1$ edges because each outside vertex has at most one neighbor in a subcube. This leaves $2m-(n+1)\ge m-1$ for $d\ge2$. Otherwise, $S$ has internal deficit at least $d-1$ from $d2^{d-1}$, as shown below. This gives
+\[
+ |\partial S|\ge 2m+2(d-1)-(m+n-1)=m+d-3\ge m-1.
+\]
+At integer $k$, no other case needs checking here: $m(n-1,d)>m(n,d)/2$ by Pascal's identity, hence $k\le n-2=d$, and $k=d-1$ is covered by Marc's Proposition 3.2.
+
+\paragraph{The internal edge deficit.}
+For two vertices the only extremizers are adjacent pairs. For $d\ge2$, split along a nonconstant coordinate and put $h=2^{d-1}$. If the smaller slice has size $a<h$, the number of crossing edges is at most $a$. The complement identity gives a deficit of at least $a(d-1)-2g(a)$, whose value is unchanged by replacing $a$ by $h-a$. Set $s=\min(a,h-a)$ and bound below by $s(d-1-\log_2s)$. On $[1,2^{d-2}]$ its minimum is at least $\min(d-1,2^{d-2})=d-1$. If both slices have size $h$ and are distinct subcubes they overlap in at most $h/2$, losing at least $h/2\ge d-1$ crossing edges. If they are the same subcube then $S$ is a subcube. Otherwise induction gives a deficit at least $d-2$ inside a slice which is not a subcube. Distinct slices cost at least one further crossing edge. Identical slices lose at least $2(d-2)$ internal edges, sufficient for $d\ge3$. In the remaining base case $d=2$, identical slices of nonadjacent pairs have internal deficit two.
+
+\paragraph{An arbitrary number of hyperplanes.}
+The number of chamber edges is $n\,m(n-1,d-1)$ by counting induced regions in each hyperplane. Therefore the realized sign vectors have exactly $n\binom{n-1}{d}$ cube edges to missing signs. The conjectured bound follows whenever
+\[
+ nm-2g(m)-n\binom{n-1}{d}\ \ge\ m-\binom{k}{d}.
+\]
+For integer $k\le n-2$, one has $m\le2^{n-2}$ and may use $nm-2g(m)\ge2m$. In particular, if $n-d$ is fixed, this suffices for all eligible integer $k$ in sufficiently large $d$, because $n\binom{n-1}{d}$ grows polynomially in $d$, while $m\ge2^d$ for $k\ge d$. The general real-parameter conjecture remains open here outside the stated ranges and sufficient criterion.
+\begin{thebibliography}{2}
+\bibitem{M} T.~Marc, \emph{Edge-Isoperimetric Inequalities in Chamber Graphs of Hyperplane Arrangements}, \href{https://arxiv.org/abs/2604.01061v1}{arXiv:2604.01061v1}.
+\bibitem{H} L.~H.~Harper, \emph{Optimal numberings and isoperimetric problems on graphs}, J. Combin. Theory \textbf{1} (1966), 385--393.
+\end{thebibliography}
+\end{document}

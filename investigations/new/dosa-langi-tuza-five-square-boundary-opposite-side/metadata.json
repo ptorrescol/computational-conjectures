@@ -1,0 +1,14 @@
+{
+  "id": "dosa-langi-tuza-five-square-boundary-opposite-side",
+  "title": "An analytic boundary argument and slice bounds for unit-square covers",
+  "source": {
+    "doi": "10.48550/arXiv.2601.16535",
+    "statement": "Theorem 1.4(iii), Case 3 opposite-side subcase, and Conjecture 1.1, arXiv v3",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Gamma coefficients under snake-poset suffix swaps}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Write a generalized snake word as \(w=\varepsilon w_1\cdots w_n\),
+where the letters after \(\varepsilon\) are \(L\) or \(R\).
+A suffix swap complements all letters past a cut. Call the cut
+eligible if the letters on either side agree. A global complement
+is also allowed. Lee, Vindas-Mel\'endez and Wang prove ordinary
+coefficient monotonicity of the Ehrhart \(h^*\)-polynomial at these
+cuts. Put \(p=1+z\) and \(x=z/p^2\). The coefficients in \(x\) of
+\(h^*(w;z)/p^{n+1}\) are the gamma coefficients.
+
+\begin{theorem}
+For an eligible swap, the unswapped minus swapped gamma polynomial
+has nonnegative coefficients. If the cut splits a run into lengths
+\(a,b>0\), its coefficient of \(x\) is \(ab\). A global complement
+preserves the polynomial.
+\end{theorem}
+
+\begin{proof}
+Let \(N_c(x)\) count Motzkin excursions of length \(c\), with weight
+\(x\) per up step. These paths stay at nonnegative height and return
+to zero. One chooses the \(2j\) nonhorizontal steps and a Dyck path
+on those steps, giving \([x^j]N_c=\binom c{2j}\mathrm{Cat}_j\).
+The Narayana polynomial \(P_c\) in Braun and Jal is \(p^cN_c(x)\).
+Indeed, its coefficient of \(z^k\) in this expansion, by Vandermonde's
+identity, is \(\binom{c+1}{k}\binom{c+1}{k+1}/(c+1)\).
+
+In the recurrence of Braun and Jal, Theorem 3.5, appending a run of
+length \(c\) uses the coefficients \(P_c\) and
+\(zG_c=P_{c+1}-pP_c\), acting on the current word and the word with
+its last letter removed. Normalizing the two polynomials by the
+respective powers of \(p\) gives the matrix
+\[
+ T_c=\begin{pmatrix}
+ N_c & N_{c+1}-N_c\\
+ N_{c-1} & N_c-N_{c-1}
+ \end{pmatrix}.
+\]
+The lower row uses the run of length \(c-1\), or simply retains the
+previous first entry for \(c=1\). The initial vector \((1,1)^{\mathsf T}\)
+maps to \((N_{c+1},N_c)^{\mathsf T}\), the two ladder polynomials
+after normalization. The difference \(N_c-N_{c-1}\) counts excursions
+beginning up, since those beginning horizontally correspond to all
+excursions of length \(c-1\).
+
+We claim \(T_{a+b}\ge T_bT_a\) coefficient by coefficient in each
+entry. For the upper left entry, the first product on the right
+counts excursions of length \(a+b\) at height zero after step \(a\).
+The second counts excursions whose step \(a\) is up from zero,
+formed by appending an excursion of length \(b+1\) beginning up
+to a free excursion of length \(a-1\). The two classes are disjoint.
+For the upper right entry use excursions of length \(a+b+1\)
+beginning up. The two classes use height zero after step \(a+1\)
+and an up step from zero at step \(a+1\), respectively.
+Both decompositions preserve the number of up steps. The lower row
+follows by using \(b-1\) in place of \(b\) for \(b>1\).
+For \(b=1\) the lower rows agree.
+
+A non-global eligible cut replaces the factor \(T_{a+b}\) by
+\(T_bT_a\). The other factors and initial vector preserve nonnegativity.
+A global complement preserves every run length. At \(x=0\) each
+\(T_c\) has rows \((1,0)\), and \(T_{a+b}-T_bT_a\) has zero
+constant term. The first coefficient of the full difference is thus
+the first coefficient obtained by applying the local difference to
+\((1,1)^{\mathsf T}\) and taking the first coordinate. Using
+\([x]N_c=\binom c2\), this coefficient is
+\(\binom{a+b+1}{2}-\binom{b+1}{2}-\binom{a+1}{2}=ab\).
+\end{proof}
+
+\paragraph{The highest three Ehrhart coefficients.}
+Take \(m=n+1\) and \(d=2n+4\). Write the \(h^*\)-difference as
+\(\sum_j q_j z^j\), with \(q_j=q_{m-j}\ge0\). Its Ehrhart difference
+is \(\sum_j q_j\binom{t+d-j}{d}\). In the product
+\(d!\binom{t+d-j}{d}=\prod_{r=1}^d(t+r-j)\), put
+\(C=(d+1)/2-j\). The coefficients of \(t^d,t^{d-1},t^{d-2}\)
+are
+\[
+ 1,\qquad dC,\qquad
+ \frac{d(d-1)}2\left(C^2-\frac{d+1}{12}\right).
+\]
+Average the terms at \(j,m-j\). Their centers average to
+\(C_0=(n+4)/2\), and their squared centers average to at least
+\(C_0^2>(d+1)/12\). All three averaged coefficients are positive.
+The difference is nonzero at every non-global eligible cut, so these
+three Ehrhart coefficients strictly decrease. At dilate \(t=1\),
+the point-count decrease is \(ab\), since \(q_0=0\), \(q_1=ab\)
+and all higher terms vanish in the binomial formula.
+
+\paragraph{Scope of the comparison.}
+Conjecture 5.3 concerns ordinary Ehrhart power coefficients. The
+three highest are covered here for eligible cuts. The lower
+coefficients require a further argument. An unequal-letter cut that
+reverses the inequality is already recorded in the online
+\href{https://www.trureturing.org/research/lee-vindas-melendez-wang-2026-ehrhart-suffix-swap/}{unrestricted refutation}.
+
+\paragraph{References.}
+E. Lee, A. R. Vindas-Mel\'endez and Z. Wang,
+\emph{Generalized snake posets, order polytopes, and lattice-point enumeration},
+\href{https://doi.org/10.1016/j.disc.2026.115072}{Discrete Mathematics 349, 115072}.
+B. Braun and A. Jal, \emph{Order polytopes of generalized snake posets
+are \(h^*\)-real-rooted},
+\href{https://arxiv.org/abs/2607.00922}{arXiv:2607.00922}.
+\end{document}

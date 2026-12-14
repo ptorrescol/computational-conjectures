@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to the continuous Gromov--Hausdorff product bound}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Abdullaev's Conjecture 2.16 concerns the continuous
+Gromov--Hausdorff distance \(d^c_{\rm GH}\) between sup-metric
+products. This distance is half the infimum over continuous maps
+\(F:X\to Y\) and \(G:Y\to X\) of the maximum of \(\operatorname{dis}F\),
+\(\operatorname{dis}G\), and
+\[
+ \operatorname{codis}(F,G)
+ =\sup_{x,y}|d_X(x,G(y))-d_Y(F(x),y)|.
+\]
+For a single map the distortion is the supremum of the absolute
+change in distances between pairs of points.
+
+\begin{theorem}
+For every \(0<\eta\le1/10\) there are two sequences of compact interval
+factors of diameter one with \(d^c_{\rm GH}(X_n,Y_n)\le\eta/2\),
+whose sup-metric products \(X,Y\) satisfy \(d^c_{\rm GH}(X,Y)=1/4\).
+\end{theorem}
+
+\begin{proof}
+Let \(X_n=[0,1]\) have the Euclidean metric. On \(Y_n=[0,1]\)
+use
+\[
+ d_n(s,t)=|s-t|+\eta|h_n(s)-h_n(t)|,
+\]
+where \(h_n\) is zero outside \([1/2,1/2+1/(10n)]\) and interpolates
+linearly between \(2n+1\) equally spaced knots with successive
+values \(0,1,0,\ldots,1,0\). The metric is the one induced by the
+graph embedding into the plane with the Manhattan metric, and
+has the usual interval topology. If the second term is nonzero
+then one point lies in \((1/2,3/5)\), so the distance is at most
+\(3/5+\eta<1\). The endpoints realize diameter one. The two
+factor identities give all three bounds by \(\eta\).
+
+For the lower bound suppose continuous \(F,G\) have codistortion
+\(\delta<1/2\). Setting \(x=G(y)\) gives \(d_Y(F(G(y)),y)\le\delta\).
+The product \(X\) is path connected by linear interpolation, so
+the images under \(F\circ G\) of the all-zero and all-one points
+are joined by a continuous path in \(Y\). Each coordinate starts
+at most \(\delta\) and ends at least \(1-\delta\). For all
+sufficiently large \(n\), the coordinate path traverses the entire
+knot interval of \(h_n\). Its successive first hitting times at
+the ordered knots are strictly increasing by the intermediate value
+theorem. Between successive hits the product distance is at
+least \(\eta\). Uniform continuity of the path on \([0,1]\) gives
+a positive minimum separation between all these pairs of times,
+independent of \(n\). This contradicts the \(2n\) successive
+pairs for arbitrarily large \(n\).
+
+For the upper bound put \(F(x)_n=x_n/2\) and \(G(y)_n=y_n\).
+Both maps are Lipschitz because \(F\) avoids the bumps and
+\(d_n(s,t)\ge |s-t|\). Their distortions are at most \(1/2\)
+and \(\eta\). For \(x,y\) in one coordinate the signed codistortion
+difference is \(|x-y|-|x/2-y|-\eta h_n(y)\). If \(h_n(y)=0\),
+its absolute value is at most \(1/2\) by the reverse triangle
+inequality. Otherwise \(1/2<y<3/5\). For \(x\le y\) the
+difference is \(-x/2-\eta h_n(y)\ge-2/5\). For \(x>y\)
+it is \(3x/2-2y-\eta h_n(y)\) in \([-2/5,1/2]\).
+Taking suprema of the coordinate distances cannot increase the
+uniform error. Thus the product codistortion is at most \(1/2\).
+\end{proof}
+
+\paragraph{When the product bound holds.}
+Put \(D=\sup_n d^c_{\rm GH}(X_n,Y_n)\). If for each \(\varepsilon>0\)
+there are factor maps with distortion and codistortion at most
+\(2D+\varepsilon\) and a common modulus of continuity in each
+direction, their coordinatewise product maps are continuous.
+The estimate \(|\sup_n a_n-\sup_n b_n|\le \sup_n|a_n-b_n|\)
+gives the same bound on all three product terms. Letting
+\(\varepsilon\) decrease to zero gives the conjectured inequality
+under this hypothesis.
+
+For ordinary Euclidean intervals, center the shorter interval in
+the longer and use its inclusion and the nearest-point clamp.
+These two maps are 1-Lipschitz. Their maximum distortion term is
+at most the difference of the lengths, and the diameter lower bound
+makes this optimal. Thus all uniformly bounded families of Euclidean
+intervals satisfy the product inequality.
+
+\paragraph{Reference.}
+E. Abdullaev, \emph{The Gromov--Hausdorff distance between \(l^p\)-products
+of metric spaces}, \href{https://arxiv.org/abs/2603.00796v1}{arXiv:2603.00796v1},
+Conjecture 2.16.
+\end{document}

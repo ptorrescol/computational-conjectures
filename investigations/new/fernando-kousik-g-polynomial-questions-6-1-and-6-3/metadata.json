@@ -1,0 +1,14 @@
+{
+  "id": "fernando-kousik-g-polynomial-questions-6-1-and-6-3",
+  "title": "A trace reduction for two permutation-polynomial questions",
+  "source": {
+    "doi": "10.48550/arXiv.2606.01037",
+    "statement": "Fernando and Kousik ask when the specified polynomials in Questions 6.1 and 6.3 induce permutations of the field with q^e elements, for even q>2 and even e.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

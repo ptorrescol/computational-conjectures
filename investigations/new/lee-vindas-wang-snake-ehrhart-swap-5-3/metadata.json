@@ -1,0 +1,14 @@
+{
+  "id": "lee-vindas-wang-snake-ehrhart-swap-5-3",
+  "title": "Gamma coefficients under snake-poset suffix swaps",
+  "source": {
+    "doi": "10.1016/j.disc.2026.115072",
+    "statement": "Theorem 4.19 and the eligible version of Conjecture 5.3",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

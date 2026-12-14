@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An infinite family of ordered generalized Markov collisions}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Chen and Jia's Conjecture 8.2 asks whether two positive integer
+solutions of the same generalized Markov equation,
+\[
+ a^2+b^2+c^2+\lambda_1bc+\lambda_2ca+\lambda_3ab
+ =(3+\lambda_1+\lambda_2+\lambda_3)abc,
+\]
+can have the same maximum in the first position and both satisfy
+\(a\ge b\ge c\) without coinciding. The parameters are nonnegative
+integers. The order of the two smaller positions matters because the
+equation need not be symmetric.
+
+\begin{theorem}
+For every integer \(L\ge0\), take
+\((\lambda_1,\lambda_2,\lambda_3)=(2,L,L+4)\), put
+\[
+ A=2L+9,\qquad t=L+6,\qquad R=2L^2+19L+43.
+\]
+Then \((R^2,AR-1,1)\) and \((R^2,R-t,t)\) are distinct strictly
+decreasing solutions.
+\end{theorem}
+
+\begin{proof}
+A Vieta flip at position \(i\) replaces the old coordinate \(v\) by
+\((x^2+y^2+\lambda_i xy)/v\), where \(x,y\) are the other two
+coordinates. This follows by viewing the equation as a monic
+quadratic in \(v\) and taking its other root. The root triple is
+\((1,1,1)\). A word in \(1,2,3\) lists the positions flipped in order.
+
+Along \(12121\), the first three new entries are \(4,2A-1,A^2\).
+The fourth is
+\[
+ \frac{A^4+LA^2+1}{2A-1}
+ =\frac{A^3+A^2-4A-2}{2}=AR-1,
+ \qquad
+ R=\frac{A^2+A-4}{2}.
+\]
+The fifth flip gives \(((AR-1)+1)^2/A^2=R^2\), because the
+coefficient for the first coordinate is two.
+
+Along \(321\), the first two new entries are \(t\) and
+\(t^2+Lt+1=R-t\). The third is \(((R-t)+t)^2=R^2\).
+The inequalities \(R>A\), \(R>2t\), and \(t\ge6\)
+establish the strict orders and distinctness.
+\end{proof}
+
+\paragraph{Exact examples.}
+At \(L=0\) the triples are \((1849,386,1)\) and \((1849,37,6)\).
+At \(L=1\) every coefficient is positive and the common maximum is
+\(4096\). At \((9,8,2)\), the words \(121\) and \(321\) yield
+\((4181,210,1)\) and \((4181,49,4)\).
+The earlier examples of Gyoda at \(81\) and \(89\) concern looser
+notions of order or position.
+
+\paragraph{Bounded replay.}
+By Chen and Jia's Theorem 3.2, every solution is generated from
+\((1,1,1)\). Consecutive copies of a flip cancel. In any reduced
+word the first flip gives a new strict maximum, and every subsequent
+flip acts on a nonmaximum coordinate. If that entry is \(v\) and
+\(x\) is the old maximum, the new entry is strictly larger than
+\(x^2/v\ge x\). Therefore the first entry above a cap ends that branch.
+The accompanying verifier checks all \(40{,}684\) visited triples for
+coefficient vectors in \([0,12]^3\) and maximum at most \(4181\).
+It finds four collisions in the conjectured order, at maxima
+\(1849,2209,4096,4181\).
+
+\paragraph{References.}
+Z. Chen and Z. Jia, \emph{Tropicalization and cluster asymptotic
+phenomenon of generalized Markov equations},
+\href{https://arxiv.org/abs/2511.03428v2}{arXiv:2511.03428v2}.
+Y. Gyoda, \emph{An Introduction to the Lagrange and Markov Spectra
+through the Lens of Generalized Markov Numbers},
+\href{https://arxiv.org/html/2609.28097#S8.SS6}{arXiv:2609.28097, \S8.6}.
+\end{document}

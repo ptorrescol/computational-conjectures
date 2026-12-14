@@ -1,0 +1,91 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Fifteen directions for Schejter's three-dimensional product}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+Let \(D\) be the closed unit disc in \(\mathbb C\), let
+\(\omega=e^{2\pi i/3}\), and put \(v_j=(\omega^j,\omega^{-j})\)
+for \(j=0,1,2\). Schejter considers
+\(K=\operatorname{conv}(Dv_0\cup Dv_1\cup Dv_2)\).
+His product estimate gives \(\operatorname{ill}(K\times D)\ge14\).
+
+\begin{theorem}
+The product \(K\times D\) is illuminated by fifteen directions.
+Among families whose first components are nonzero complex multiples
+of the differences \(v_{j+1}-v_j\), fifteen is minimal.
+\end{theorem}
+
+\begin{proof}
+It suffices to illuminate the extreme points, which lie on
+\(C_j\times\partial D\), where \(C_j=\{e^{i\theta}v_j\}\).
+Both components of a direction must illuminate the corresponding
+coordinates. Conversely, if they do, convexity gives simultaneous
+entry for all sufficiently small positive steps.
+
+Use degrees for angles, with \(e^{i\theta}\) understood after
+conversion of \(\theta\) to radians. For each \(j\) use the five
+directions indexed by \(\ell=0,\ldots,4\):
+\[
+ \big(e^{i(\alpha_j+144\ell)}(v_{j+1}-v_j),
+       -e^{i(\gamma_j+72\ell)}\big),\qquad
+ \boldsymbol\alpha=(0,288,216),\quad\boldsymbol\gamma=(0,24,48).
+\]
+Indices on \(v_j\) are cyclic. By Schejter's arc calculation, the first
+component illuminates the open radius-60 arc centered at
+\(\alpha_j+144\ell\) on \(C_j\), and the opposite arc on \(C_{j+1}\).
+The second component illuminates the open semicircle about
+\(\gamma_j+72\ell\).
+
+On a given \(C_j\), use the incoming edge \(j-1\) as phase reference.
+The outgoing offsets relative to the incoming centers are
+\((108,24)\) for \(j=1,2\). At \(j=0\) they are \((324,-48)\),
+which gives the same center families after incrementing the index
+\(\ell\). Thus every torus has horizontal centers \(144\ell\) and
+\(108+144\ell\). The corresponding vertical centers are \(72\ell\)
+and \(24+72\ell\). Shifting the vertical phase by 72 rotates both
+horizontal families by 144. For one vertical period the active
+indices and largest circular horizontal gap are
+\[
+\begin{array}{c|c|c|c}
+ y & \text{incoming} & \text{outgoing} &\text{gap}\\ \hline
+ {[0,6]} &0,1,4 &0,4 &108\\
+ (6,18)&0,1,4 &0,1,4 &108\\
+ {[18,42)}&0,1 &0,1,4 &108\\
+ {[42,54]}&0,1 &0,1 &108\\
+ (54,72)&0,1,2 &0,1 &108
+\end{array}
+\]
+The open semicircle tests give the endpoint inclusions shown.
+Since \(108<120\), the active horizontal arcs cover every phase.
+
+For the restricted lower bound, Schejter's Lemma~2 bounds the
+total illuminated angular length on the three circles by 240 degrees.
+The two known open arcs of length 120 each already use this budget.
+Since the illuminated sets are open, these are exactly the arcs
+illuminated by any rotated pair difference. Every horizontal point
+must be illuminated by at least three first components: two open
+semicircles cannot cover the vertical circle. A threefold cover of
+a horizontal circle by proper open arcs has total angular length
+strictly greater than \(3\cdot360\). At an endpoint of an arc,
+three other arcs cover a neighborhood, so there is a fourth arc on
+one side of the endpoint. Thus each of the three horizontal circles
+needs at least ten arcs of length 120. Every allowed direction
+contributes two arcs, so at least fifteen directions are necessary.
+\end{proof}
+
+The unrestricted illumination number of \(K\times D\) remains
+fourteen or fifteen. A fourteen-direction solution would have to
+use at least one first component outside the pair-difference class.
+
+\paragraph{References.}\small
+A. Schejter, \emph{Counterexamples to the complex illumination conjectures},
+\href{https://arxiv.org/abs/2612.09159v2}{arXiv:2612.09159v2}.
+L. Rotem, A. Schejter and B. A. Slomka, \emph{The complex illumination problem},
+\href{https://doi.org/10.1007/s00493-025-00195-7}{Combinatorica 46 (2026), 3}.
+\end{document}

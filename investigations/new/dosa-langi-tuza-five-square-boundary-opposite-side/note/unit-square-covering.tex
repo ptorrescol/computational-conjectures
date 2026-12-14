@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\title{An analytic boundary argument and slice bounds for unit-square covers}
+\author{Pablo Torres}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+D\'osa, L\'angi and Tuza compute the largest square boundary coverable
+by five unit squares in Theorem 1.4(iii). We replace the numerical
+convexity step in the opposite-side subcase of their proof. We also give
+two restricted impossibility results for six-square covers of the
+entire target, as in their Conjecture 1.1.
+
+\paragraph{The opposite-side boundary subcase.}
+Use the paper's notation \(l(x)=x(1-\sqrt{x^2-1})\) and
+\(\bar x-l(\bar x)=\sqrt2-1\). Suppose the full target side is
+\(a\ge 1+\bar x\), and that the opposite side has decomposition
+\(x_2+x_3=a\). Both \(a-l(x_i)\), for \(i=2,3\), are long legs
+bounded above by \(\sqrt2\). Thus
+\[
+ 1\le x_2,x_3\le R=l^{-1}(a-\sqrt2)\le\bar x.
+\]
+Write \(g_a(x)=l(a-l(x))\). The source's equation (3) becomes
+\[
+ \sqrt2+g_a(x_2)+g_a(a-x_2)-a=0.
+\]
+We show that its left-hand side is largest at the feasible endpoint
+\(x_2=R\), after swapping \(x_2,x_3\) if necessary.
+
+For \(1<x\le\bar x<\sqrt5/2\), put \(s=\sqrt{x^2-1}\le1/2\).
+The bound on \(\bar x\) follows by evaluating \(x-l(x)\) at
+\(\sqrt5/2\) and using monotonicity. Differentiation gives
+\[
+ l'(x)=1-2s-s^{-1},\qquad l''(x)=x(1-2s^2)/s^3,\qquad
+ l'''(x)=-3/s^5.
+\]
+Since \(|l'(x)|\le 1/s\), one has
+\(l''(x)/(l'(x))^2\ge x(1-2s^2)/s\ge1\).
+For \(y=a-l(x)\) in \((1,\sqrt2]\), one has
+\(-l'(y)\ge2\sqrt2-1\) by arithmetic--geometric mean, and
+\(l''(y)\ge-\sqrt2\) by the sign of the third derivative and the
+value at \(\sqrt2\). Therefore
+\[
+ g_a''(x)= l''(y)(l'(x))^2-l'(y)l''(x)>0 .
+\]
+This gives strict convexity, including the endpoint by continuity.
+For \(x_2\ge a/2\) the symmetric sum is increasing in \(x_2\)
+as far as \(R\). In fact \(a-R\ge1\) because
+\(a\ge1+\bar x\) and \(R\le\bar x\), and all intermediate pairs stay
+in \([1,R]\). At \(x_2=R\), \(g_a(R)=0\), while
+\(a-l(a-R)\ge a-1\ge\bar x\). The left-hand side is thus at most
+\(\sqrt2+l(\bar x)-a=1+\bar x-a\). It is negative for \(a>1+\bar x\).
+At equality, strict increase forces \(x_2=\bar x\), \(x_3=1\)
+up to exchange. This argument uses the earlier reductions of the paper.
+
+\paragraph{Parallel chords.}
+For the rest of the note the target is \([-A,A]^2\) with \(A>1\).
+A unit square meeting two parallel lines at distance \(A\) contributes
+at most \(1-(A-1)/(\sqrt2-1)\) of total chord length.
+For a non-axis-aligned square take the angle \(\theta\in(0,\pi/4]\),
+write \(c=\cos\theta\), \(s=\sin\theta\), and put \(w=c+s\).
+At distance \(t\) from the leftmost support the chord has length
+at most both \(t/(cs)\) and \((w-t)/(cs)\), by the two wedges at
+the extreme vertices. Apply the first bound at \(t\) and the
+second at \(t+A\). Their sum is bounded by
+\[
+ \frac{w-A}{cs}=\frac{2(w-A)}{w^2-1}
+ \le\frac{w-A}{w-1}\le1-\frac{A-1}{\sqrt2-1}.
+\]
+An axis-aligned unit square cannot meet both lines.
+
+\paragraph{Four maximally embedded corners.}
+Suppose each target corner is covered by a corner square in the
+maximal embedding of Lemma 2.2, with its longer leg horizontal.
+For a longer leg \(x>1\), set \(\tau=\sqrt{x^2-1}\).
+In local coordinates \(u,v\) pointing horizontally and vertically
+inward, the vertex \((x,0)\) supports an edge giving
+\(u\le x-\tau v\). Indeed, the edge direction from that vertex is
+proportional to \((-\sin\theta,\cos\theta)\) with
+\(\sec\theta=x\) in the maximal embedding. Thus the reach on the
+middle line \(u=A\), measured from the horizontal target side,
+is at most \(v_x=\max(0,(x-A)/\tau)\).
+For \(x=1\) the embedded square is axis-aligned and the reach is zero.
+For \(x>1\) we have
+\(v_x\le(x-1)/\tau=\tau/(x+1)\le\sqrt2-1\).
+Also \(l(x)+v_x\le1\), since for \(\tau>0\),
+\[
+ l(x)+\frac{\tau}{x+1}-1
+ =\tau\left(\frac{1+\tau}{x+1}-x\right)\le0 .
+\]
+On the two outer vertical lines and the middle line the total
+corner contribution is therefore at most four, while the central
+gap exceeds \(4-2\sqrt2>1\). Both outer lines need a filler, and
+the two fillers must meet different outer lines because \(2A>\sqrt2\).
+A single such filler cannot cover the entire central gap, by the
+parallel chord bound. Thus both fillers must also meet the middle
+line and each contributes at most one. The total is at most six,
+short of the required \(6A\).
+
+\paragraph{Arbitrary embeddings under a chord condition.}
+Suppose instead each of the four corner squares covers at most one
+unit of its incident vertical side. That square still contributes
+at most one over the three vertical lines, using the parallel chord
+bound if it also meets the middle line. It cannot reach the opposite
+outer line. Both outer lines require different fillers.
+The center point is farther than \(\sqrt2\) from every corner,
+so a filler also meets the middle line. It contributes at most
+\(1-(A-1)/(\sqrt2-1)\) across its two lines. The other contributes
+at most \(\sqrt2\), whether or not it meets the middle line.
+Therefore \(6A\le 5+\sqrt2-(A-1)/(\sqrt2-1)\) would be necessary.
+It implies \(A-1\le(\sqrt2-1)/(7+\sqrt2)<1/20\).
+This rules out full target side at least \(21/10\) under this chord
+condition. Conjecture 1.1 remains open in general.
+
+\paragraph{Reference.}
+G. D\'osa, Z. L\'angi and Z. Tuza,
+\emph{Covering a square by congruent squares},
+\href{https://arxiv.org/abs/2601.16535v3}{arXiv:2601.16535v3}.
+\end{document}

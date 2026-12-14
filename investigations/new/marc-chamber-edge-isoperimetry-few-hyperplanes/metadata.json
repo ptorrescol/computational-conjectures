@@ -1,0 +1,14 @@
+{
+  "id": "marc-chamber-edge-isoperimetry-few-hyperplanes",
+  "title": "Chamber edge isoperimetry with few hyperplanes",
+  "source": {
+    "doi": "10.48550/arXiv.2604.01061",
+    "statement": "Marc’s Conjecture 1 bounds the edge boundary of arbitrary chamber sets of size m(k,d)=∑ᵢ₌₀ᵈ binom(k,i), for k≥d−1 and at most half the chambers. The paper uses real binomial parameters. The scope of each exact range is stated explicitly.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

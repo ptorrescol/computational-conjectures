@@ -1,0 +1,14 @@
+{
+  "id": "kalisnik-lesnik-skew-cubical-determinant",
+  "title": "The leading determinant of a cubical thickening",
+  "source": {
+    "doi": "10.48550/arXiv.2603.04271",
+    "statement": "Conjecture 6.3 in version 2 predicts leading coefficient 4^k for the vertex kernel of small sup-norm cubes about skew centers in ℓ₁^N.",
+    "page": null
+  },
+  "verification": "analytic proof",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

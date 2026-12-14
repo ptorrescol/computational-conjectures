@@ -1,0 +1,14 @@
+{
+  "id": "randall-shaw-deletion-shadow-signature-prefix",
+  "title": "Counterexamples to deletion-shadow signature prefixes",
+  "source": {
+    "doi": "10.37236/14141",
+    "statement": "Question 6 and Conjecture 7 in the journal paper propose minimality for capped-symbol families and for signature prefixes, respectively. Conjecture 7 appears as Conjecture 5.1 in the preprint.",
+    "page": null
+  },
+  "verification": "analytic counterexample and exact exhaustive enumeration",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}
