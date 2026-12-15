@@ -46,7 +46,7 @@ Expected outcomes: three labelled balanced graph candidates, twelve labelled bal
 ## Publication and correspondence
 
 - Public research note on GitHub; no journal submission or Zenodo DOI.
-- Email sent to Dr Gao, as reported by Pablo; no reply reported.
+- I emailed Dr Gao and have yet to receive a reply.
 
 The optional [exploration](exploration/) folder preserves the larger searches and recorded results. Those scripts are not needed to check the counterexamples and do not run automatically. The note is public-facing and separate from the correspondence note prepared for Dr Gao.
 

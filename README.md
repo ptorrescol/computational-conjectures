@@ -2,7 +2,7 @@
 
 Investigating published mathematical conjectures through computation and rigorous analysis, searching for proofs, counterexamples, and new insights.
 
-A research project by **Pablo Torres**, an Applied Mathematics undergraduate at IE University. Each investigation follows a mathematical question from its original statement through computational exploration and mathematical arguments, with notes and code that others can inspect and reproduce.
+I’m an Applied Mathematics undergraduate at IE University. In each investigation, I start with the original mathematical question, explore it computationally, and work through the mathematical arguments. I share my notes and code so you can inspect and reproduce the work.
 
 [Featured investigations](#featured-investigations) · [All investigations](#investigations) · [Read the research approach](docs/methodology.md) · [Reproduce the findings](#reproduce-the-findings)
 
@@ -80,7 +80,7 @@ There are no third-party JavaScript dependencies or packages to install. These c
 
 ## AI assistance
 
-AI tools assist with finding candidate problems, exploring constructions, writing code, and preparing drafts. Pablo is responsible for understanding, checking, and accurately presenting the work. Explicit arguments and reproducible checks allow readers to assess the findings; AI assistance does not constitute independent mathematical review.
+I use AI tools to find candidate problems, explore constructions, write code, and prepare drafts. I’m responsible for understanding, checking, and accurately presenting the work. I share explicit arguments and reproducible checks so you can assess my findings. I record independent mathematical review separately in each investigation.
 
 ## Citation and licensing
 

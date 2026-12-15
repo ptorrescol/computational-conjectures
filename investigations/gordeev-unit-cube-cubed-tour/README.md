@@ -40,4 +40,4 @@ Independent mathematical review and confirmation of priority remain pending. The
 
 Use Node.js 22 or later. From the repository root, `npm run verify` runs the small exact checks and confirms the archived evidence hashes. The [full replay instructions](verification.md) cover the larger certificates without rerunning the searches. The [exploration directory](exploration/) contains the supporting arguments, programs, and archives. Compile the note by running `tectonic main.tex` in [note](note/) and inspect the resulting PDF.
 
-To cite this investigation, use **Pablo Torres, “Cubed tour lengths in the unit cube: Exact bounds for five, six and seven points,” 5 December 2026**, with the version or commit you examined.
+To cite my note, use **Pablo Torres, “Cubed tour lengths in the unit cube: Exact bounds for five, six and seven points,” 5 December 2026**, with the version or commit you examined.

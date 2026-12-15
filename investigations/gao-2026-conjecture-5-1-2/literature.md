@@ -26,7 +26,7 @@ These are at least two verified citing works, not a claim of a complete or fixed
 
 ## Author enquiry
 
-Pablo reports sending Dr Gao an email asking whether the examples meet the intended hypotheses and whether these counterexamples or another resolution are already known. No reply has been reported. This enquiry supplies no author confirmation of correctness or priority at present.
+I emailed Dr Gao to ask whether my examples meet the intended hypotheses and whether these counterexamples or another resolution are already known. I have yet to receive a reply.
 
 ## Next originality checks
 
@@ -34,6 +34,6 @@ Pablo reports sending Dr Gao an email asking whether the examples meet the inten
 - Seek independent review by a graph theory or combinatorics specialist.
 - Check MathSciNet/zbMATH and equivalent graph-index extremal results where accessible.
 - Repeat correction and citation searches before a further release or submission.
-- Record correspondence dates and references when available, identifying user-reported events.
+- Record correspondence dates and references when available.
 
 The graph constructions themselves are elementary and familiar. Any possible novelty is their application and the resulting argument for this published conjecture, not invention of a triangle with a pendant edge.
