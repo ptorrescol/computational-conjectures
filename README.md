@@ -30,9 +30,7 @@ An explicit centrally symmetric polytope attains the general section-volume boun
 
 The project explores problems across mathematics. Each investigation links to its result, supporting evidence, and reproduction instructions.
 
-### New investigations
-
-These are results developed in this project for which the checks to date found no matching earlier result. Each case records the scope of its priority check and its review status.
+Each investigation records its contribution, related work, and review status.
 
 | Investigation | Finding | Current status |
 | --- | --- | --- |
@@ -61,14 +59,7 @@ These are results developed in this project for which the checks to date found n
 | [Fernique and Pchelina, opposite faces of FM-tetrahedra](investigations/new/fernique-pchelina-fm-tetrahedron-opposite-face/) | General separation lemma proving the opposite-face conjecture | Exact |
 | [Song, Dalfo, Fiol and Zhang, token graph Laplacian radius](investigations/new/song-dalfo-fiol-zhang-token-radius-connected/) | Proof for connected graphs, quantitative gap, and unrestricted equality classification | Exact |
 | [Fernando and Kousik, permutation polynomial questions](investigations/new/fernando-kousik-g-polynomial-questions-6-1-and-6-3/) | Classification at q=4 and exclusions for larger q outside degree four, with an additional degree-four obstruction | Partial |
-
-### Independent rediscoveries
-
-These investigations include a result or example I found independently that had already appeared in earlier work. Each case credits the earlier source and identifies any additional result proved here.
-
-| Investigation | Finding | Current status |
-| --- | --- | --- |
-| [Cross-intersecting matchings of triples](investigations/independent-rediscoveries/furedi-imolay-schweitzer-cross-intersecting-matchings/) | Sharp bound 24 and a classification of all violations of the proposed bound 20 | The affine-plane example was published earlier. The sharp upper bound and classification have analytic proofs and executable checks. Independent review is pending. |
+| [Sharp bound and uniqueness for cross-intersecting matchings of triples](investigations/independent-rediscoveries/furedi-imolay-schweitzer-cross-intersecting-matchings/) | Sharp bound of 24. Up to relabeling, the affine-plane example is the only violation of the proposed bound of 20. | Aharoni, Berger, Guo and Kotlar published the example. This investigation proves sharpness and uniqueness. Independent review is pending. |
 
 ## Research approach
 
