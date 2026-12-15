@@ -80,8 +80,7 @@ There are no third-party JavaScript dependencies or packages to install. These c
 
 ## AI assistance
 
-I use AI tools to find candidate problems, explore constructions, write code, and prepare drafts. I’m responsible for understanding, checking, and accurately presenting the work. I share explicit arguments and reproducible checks so you can assess my findings. I record independent mathematical review separately in each investigation.
-
+AI tools have been used to find candidate problems, explore constructions, write code, and prepare drafts. 
 ## Citation and licensing
 
 To cite the overall project, see [CITATION.cff](CITATION.cff). For a specific finding, cite its investigation note and version. Review, originality, and publication status are recorded within each investigation.
