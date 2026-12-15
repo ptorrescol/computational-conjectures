@@ -1,3 +1,4 @@
+
 # Cubed tour lengths in the unit cube
 
 I investigated the three-dimensional case of the revised Bollobás–Meir conjecture. Given a finite set of points in the unit cube, does some cyclic ordering have sum of cubed Euclidean edge lengths at most **8√2**? Balogh, Clemen and Dumitrescu proposed this value in Conjecture 5.5. Alexey Gordeev restated the exact question as Question 4.1 of the Sofia problem list. [Original conjecture](https://arxiv.org/html/2310.02839#S5) · [Gordeev's question](https://arxiv.org/html/2611.03403#S4)
