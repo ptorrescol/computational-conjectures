@@ -4,7 +4,27 @@ Investigating published mathematical conjectures through computation and rigorou
 
 A research project by **Pablo Torres**, an Applied Mathematics undergraduate at IE University. Each investigation follows a mathematical question from its original statement through computational exploration and mathematical arguments, with notes and code that others can inspect and reproduce.
 
-[Explore the investigations](#investigations) · [Read the research approach](docs/methodology.md) · [Reproduce the findings](#reproduce-the-findings)
+[Featured investigations](#featured-investigations) · [All investigations](#investigations) · [Read the research approach](docs/methodology.md) · [Reproduce the findings](#reproduce-the-findings)
+
+## Featured investigations
+
+### Cubed tour lengths in the unit cube
+
+For five, six and seven distinct points in the unit cube, the sharp supremum of the minimum sum of cubed tour-edge lengths is **8√2**. Exact certificates cover the continuous coordinate domain for each of those sizes. The general bound for arbitrary finite point sets remains open.
+
+[Read the proof note](investigations/new/gordeev-unit-cube-cubed-tour/note/note.pdf) · [Replay the certificates](investigations/new/gordeev-unit-cube-cubed-tour/verification.md)
+
+### Cubic clique growth in Kneser XOR-powers
+
+For every fixed set size k ≥ 4, the clique number grows on the order of **n³** for both five and six XOR factors, where n is the ground-set size. This refutes the conjectured quadratic growth. The construction also gives lower bounds that beat the predicted exponent for infinitely many other factor counts.
+
+[Read the proof note](investigations/new/furedi-imolay-schweitzer-kneser-xor-growth/note/note.pdf) · [Run the verification checks](investigations/new/furedi-imolay-schweitzer-kneser-xor-growth/verification.md)
+
+### Sharp symmetric section bounds in John position
+
+An explicit centrally symmetric polytope attains the general section-volume bound for **every section dimension below the ambient dimension**. The proposed cube factor holds exactly when the section dimension divides the ambient dimension. The construction extends earlier Hadamard examples and attains the bounds simultaneously across any prescribed orthogonal decomposition.
+
+[Read the proof note](investigations/new/ivanov-langi-naszodi-sagmeister-john-section-volume/note/john-section-volume.pdf) · [Read the related work](investigations/new/ivanov-langi-naszodi-sagmeister-john-section-volume/literature.md)
 
 ## Investigations
 
@@ -49,30 +69,6 @@ These investigations include a result or example I found independently that had 
 | Investigation | Finding | Current status |
 | --- | --- | --- |
 | [Cross-intersecting matchings of triples](investigations/independent-rediscoveries/furedi-imolay-schweitzer-cross-intersecting-matchings/) | Sharp bound 24 and a classification of all violations of the proposed bound 20 | The affine-plane example was published earlier. The sharp upper bound and classification have analytic proofs and executable checks. Independent review is pending. |
-
-## A small example with a larger consequence
-
-Which connected graph with four edges maximizes the sum of the Randić and reciprocal Randić indices? For this case, Gao's Conjecture 5.1(2) proposes a four-cycle, where every vertex has two neighbours.
-
-A triangle with one extra vertex attached to it gives a larger value:
-
-```mermaid
-graph TD
-    v1((1)) --- v2((2))
-    v2 --- v3((3))
-    v3 --- v1
-    v1 --- v4((4))
-```
-
-This graph scores approximately **10.524877**, compared with **10** for the four-cycle. An exact inequality establishes the strict difference. The example contradicts the proposed description of a maximizer; it does not need to be the best graph itself.
-
-[Read the illustrated note](investigations/new/gao-2026-conjecture-5-1-2/note/note.pdf) · [Inspect the examples](investigations/new/gao-2026-conjecture-5-1-2/examples.json) · [View the verifier](investigations/new/gao-2026-conjecture-5-1-2/verify.cjs)
-
-## Cubed tour lengths in the unit cube
-
-The cube-tour investigation reduces a continuous geometry problem to boxes that can be certified with exact arithmetic. It proves the sharp supremum for five through seven points and records the analytic approaches to arbitrary point sets, including the limits of the flow and tour-joining arguments.
-
-[Read the note](investigations/new/gordeev-unit-cube-cubed-tour/note/note.pdf) · [Replay the certificates](investigations/new/gordeev-unit-cube-cubed-tour/verification.md) · [Read the original question](https://arxiv.org/html/2611.03403#S4)
 
 ## Research approach
 
