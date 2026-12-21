@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=24mm]{geometry}
-\usepackage{amsmath,booktabs}
+\usepackage{amsmath,amssymb,booktabs}
 \usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
@@ -10,16 +10,22 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Twelve distances in a triangular lattice}\\[4pt]
-Sharp bound for sets of diameter at most six\\[7pt]
+Sharp bound for diameter six, and no 28 points up to diameter fourteen\\[7pt]
 Pablo Torres \quad\textbar\quad IE University\\[3pt]
-10 December 2026
+22 December 2026
 \end{center}
 
 \textbf{Abstract.} A subset of the unit triangular lattice with at
 most twelve distinct distances and diameter at most six has at most
 27 points. A 27-point example attains the bound with exactly twelve
 distances and two diameter pairs. The upper bound follows from an
-exhaustive integer check of 466 finite cases.
+exhaustive integer check of 466 finite cases. A search reported by
+Ahmed and Snevily in 2013 already covers this upper bound.
+A divisibility lemma shows that any 28-point set with at most twelve
+distances needs a squared distance divisible by 27, among other
+conditions. With it, a longer search finds no 28-point set of
+diameter at most fourteen. I also give a partial diameter bound and
+explain what is still missing for the unrestricted question.
 
 \section*{A 27-point set with two diameter pairs}
 Use coordinates in the basis \((1,0),(1/2,\sqrt{3}/2)\).
@@ -118,18 +124,133 @@ all remaining points are compatible. The accompanying
 points in every case. The largest initial pool contains 40 points.
 The set \(S\) gives equality.
 
+\section*{A divisibility lemma}
+
+\textbf{Lemma.}
+\emph{Let \(X\) be 28 lattice points with at most twelve distances,
+and let \(A\) be its set of squared distances. Then \(A\) contains at
+least the following number of multiples of each \(N\):}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+\(N\)&3&4&7&9&12&13&16&19&21&25&27\\
+\midrule
+Multiples&5&3&2&2&1&1&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Proof.} Identify the lattice with the Eisenstein integers, so
+that \(Q\) is the norm and norms multiply. Fix an element \(\alpha\)
+of norm \(N\). The multiples of \(\alpha\) form a sublattice of index
+\(N\), so one of its \(N\) cosets contains at least \(\lceil 28/N\rceil\)
+points of \(X\). Any two of them differ by \(\alpha\beta\), whose norm
+\(N\,Q(\beta)\) is a multiple of \(N\). If \(A\) has \(s\) multiples of
+\(N\), these points form a planar set with at most \(s\) distances,
+so \(\lceil 28/N\rceil\le g(s)\), where \(g(0),\dots,g(6)=1,3,5,7,9,12,13\)
+are the planar maxima \cite{ef,wei}. The table lists the least such
+\(s\) for every lattice norm \(N\) between 2 and 27. \(\square\)
+
+The lemma does not depend on the diameter. Going from 27 to 28 points is
+exactly what forces a multiple of 27: neither 27-point distance set
+found by my searches up to diameter seven contains one.
+
+\section*{No 28-point set up to diameter fourteen}
+
+\textbf{Computed result.}
+\emph{No set of 28 lattice points with at most twelve distances has
+diameter at most fourteen. A 28-point example would need squared
+diameter at least 199.}
+
+The program \emph{search.rs} fixes a diameter vector \(v\) as before,
+for every sector representative with \(Q(v)\le196\). It chooses the
+allowed squared distances one at a time. A partial list is dropped when
+even its best completion leaves fewer than 26 candidate points, or when
+it can no longer meet the lemma. Complete lists go to the same
+conflict-matching recursion as in the diameter-six proof. The logs cover
+all 71 directions with no set found, and \emph{verify.cjs} checks this
+coverage. Diameters up to thirteen ran on a laptop in about 22 minutes.
+Diameter fourteen took under eight minutes on 64 cores of a university
+cluster. Each extra unit of diameter costs about five times more.
+
+This result is weaker than the diameter-six theorem in two ways. It
+relies on the lemma, and so on the published values of
+\(g(1),\dots,g(6)\). Without the lemma the program also finds no
+28-point set up to diameter nine. Also, only the diameter-six case has an
+independent replay. For larger diameters the evidence is the search
+program and its logs.
+
+\section*{Toward the unrestricted question}
+
+The search cannot reach every diameter, so I tried to bound the
+diameter. The full bound is still open. Proofs are in
+\emph{diameter.md} and have not been reviewed. Let
+\(a_1<\dots<a_S\) be the squared distances of a 28-point set, with
+\(7\le S\le12\).
+
+\textbf{Theorem 1.} \emph{For \(S-6\le j<S\),
+\(a_{j+1}<250000\,a_j^3\). Hence \(a_S<250000^{364}a_{S-6}^{729}\).}
+
+After a huge jump the set splits into far-apart clusters. A pair of
+clusters with \(p\) and \(q\) points shows at least \((p+q-1)/2\)
+distances. At most six distances are large, and counting clusters
+then allows at most 27 points.
+
+\textbf{Theorem 2.} \emph{If primitive 28-point lattice sets with at
+most twelve distances have unbounded diameter, then some 28-point
+planar set with at most twelve distances can be deformed continuously
+without changing its distance pattern.}
+
+So a rigidity theorem for such planar sets would give a diameter bound.
+It would not give a number. The bound must also use more than 16
+points: the points \(\alpha+t\beta\), with \(\alpha\in\{0,1+\omega,-1+2\omega\}\)
+and \(\beta\) ranging over 7, 4 and 5 small elements respectively,
+have at most twelve distances for every integer \(t\) and unbounded
+diameter.
+
+Two cases remain open. The first is a large jump among the five
+smallest distances. Closing it needs size bounds for sets whose
+distances fall into 7 to 10 tight groups, and these are at least as
+hard as the open lattice maxima for 8 to 10 distances. The second is
+a primitive set whose distances are all large, which is the rigidity
+question.
+
+\section*{Earlier work}
+Ahmed and Snevily \cite[\S2.1]{as} report an exhaustive search of
+eight consecutive lattice rows, with alternately eight and seven points,
+in which 27 is the largest size found for twelve distances.
+A set of diameter at most six spans at most seven rows and has width
+at most six. It can be translated into their region with its leftmost
+point at the start of an eight-point row. Their search therefore covers
+the upper bound above. Their paper does not give the method or code.
+The proof here can be replayed. I have not found the example \(S\)
+in earlier work.
+
+Amit has posted unrefereed, computer-assisted preprints claiming the planar
+maxima \(g(7)=16\) and \(g(8)=19\) \cite{amit}. If they are correct, they
+settle the lattice maxima for seven and eight distances, but not those
+for nine or more.
+
 \section*{Implications}
 The example fails the multiplicity threshold in Bao and Yu's
 Conjecture~5 \cite[\S5.2]{by} within the diameter-restricted class.
 A 28-point lattice set with at most twelve distances, as asked for
 by Erd\H{o}s and Fishburn \cite[p.~124]{ef}, must have squared
-diameter at least 37 in these lattice units. If the unrestricted
+diameter at least 199 in these lattice units, if the lemma's inputs and
+the search are correct. If the unrestricted
 lattice maximum is 27, the same example refutes the lattice
 interpretation of Conjecture~5. The unrestricted lattice and
 planar maxima are outside the verified range.
 
-\begin{thebibliography}{2}
+\begin{thebibliography}{5}
 \raggedright
+\bibitem{amit} A. Amit.
+The largest planar seven-distance sets.
+\href{https://hexagonmath.org/2610.00534v3}{Hexagon 2610.00534v3}, 2026. Unrefereed.
+\bibitem{as} T. Ahmed and H. Snevily.
+Sparse distance sets in the triangular lattice.
+\emph{Electronic Journal of Combinatorics} 20(4) (2013), \#P33.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v20i4p33}{Article}.
 \bibitem{by} L.-R. Bao and W.-H. Yu.
 \emph{Constructions of large \(m\)-distance sets on triangular lattice}.
 \href{https://arxiv.org/abs/2509.00880}{arXiv:2509.00880v1}, 2025.
@@ -137,5 +258,9 @@ planar maxima are outside the verified range.
 Maximum planar sets that determine \(k\) distances.
 \emph{Discrete Mathematics} 160 (1996), 115--125.
 \href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Erdos2.pdf}{Article}.
+\bibitem{wei} X. Wei.
+A proof of Erd\H{o}s--Fishburn's conjecture for \(g(6)=13\).
+\emph{Electronic Journal of Combinatorics} 19(4) (2012), \#P38.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v19i4p38}{Article}.
 \end{thebibliography}
 \end{document}

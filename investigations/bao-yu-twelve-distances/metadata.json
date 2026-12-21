@@ -6,8 +6,8 @@
     "statement": "Conjecture 5 at twelve distances under a diameter bound, and the related Erdős–Fishburn 28-point question",
     "page": 4
   },
-  "verification": "exact computational proof with executable replay",
-  "originality": "no matching result located in bounded searches as of 2026-12-10",
+  "verification": "exact computational proof with executable replay for diameter six; logged search with divisibility filter through diameter fourteen",
+  "originality": "upper bound covered by a search reported by Ahmed and Snevily (2013); no earlier instance of the two-diameter-pair example located as of 2026-12-21",
   "independent_review": "pending",
   "publication": "repository research note",
   "zenodo": null
