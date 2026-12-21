@@ -113,7 +113,87 @@ function checkUpperBound() {
   return { cases, largestPool, nodes };
 }
 
+// Divisibility requirements for 28 points: a class modulo a lattice element of squared
+// length N holds at least ceil(28/N) points, all at squared distances divisible by N.
+const planarMax = [1, 3, 5, 7, 9, 12, 13];
+function checkDivisibility() {
+  const latticeNorms = new Set();
+  for (let x = 0; x <= 6; x++) for (let y = 0; y <= 6; y++) latticeNorms.add(squaredDistance([x, y], origin));
+  const table = [];
+  for (let n = 2; n < targetSize; n++) {
+    if (!latticeNorms.has(n)) continue;
+    const need = Math.ceil(targetSize / n);
+    table.push([n, planarMax.findIndex((g) => g >= need)]);
+  }
+  assert.deepEqual(table, [[3, 5], [4, 3], [7, 2], [9, 2], [12, 1], [13, 1], [16, 1], [19, 1], [21, 1], [25, 1], [27, 1]]);
+  return table;
+}
+
+// The logs must cover every diameter direction through squared diameter 196 with no set found.
+function checkLogs(table) {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, 'logs');
+  const seen = new Map();
+  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.txt'))) {
+    const lines = fs.readFileSync(path.join(dir, name), 'utf8').split(/\r?\n/);
+    const header = lines[0].match(/^size 28 filter true requirements \[(.*)\]$/);
+    assert.ok(header, name);
+    assert.equal(header[1], table.map(([n, s]) => `(${n}, ${s})`).join(', '), name);
+    assert.ok(lines.some((l) => l.startsWith('DONE ')), name);
+    for (const line of lines) {
+      assert.ok(!/FOUND|OVERFLOW/.test(line), `${name}: ${line}`);
+      const m = line.match(/^d (\d+) v \((\d+),(\d+)\) .* feasible (\d+) /);
+      if (!m) continue;
+      const [d, x, y, feasible] = m.slice(1).map(Number);
+      assert.equal(squaredDistance([x, y], origin), d);
+      assert.equal(feasible, 0, line);
+      seen.set(`${x},${y}`, d);
+    }
+  }
+  let directions = 0;
+  for (let x = 1; x * x <= 196; x++) {
+    for (let y = 0; y <= x; y++) {
+      if (squaredDistance([x, y], origin) > 196) continue;
+      assert.ok(seen.has(`${x},${y}`), `missing direction (${x},${y})`);
+      directions++;
+    }
+  }
+  assert.equal(directions, 71);
+  return directions;
+}
+
+// A 16-point family alpha + t*beta with at most 12 distances for every t. Each squared distance
+// is Q(a) + t*B(a,b) + t^2*Q(b), so it is enough to count distinct coefficient triples.
+function checkFamily() {
+  const units = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+  const groups = [
+    [[0, 0], [[0, 0], ...units]],
+    [[1, 1], [[0, 0], [1, 0], [0, 1], [1, -1]]],
+    [[-1, 2], [[0, 0], [-1, 1], [-1, 0], [0, 1], [1, 0]]],
+  ];
+  const points = groups.flatMap(([a, betas]) => betas.map((b) => [a, b]));
+  assert.equal(new Set(points.map(String)).size, 16);
+  const triples = new Set();
+  for (const [i, [a, b]] of points.entries()) {
+    for (const [c, e] of points.slice(0, i)) {
+      const [x, y] = [a[0] - c[0], a[1] - c[1]];
+      const [u, v] = [b[0] - e[0], b[1] - e[1]];
+      triples.add([x * x + x * y + y * y, 2 * x * u + x * v + y * u + 2 * y * v, u * u + u * v + v * v].join());
+    }
+  }
+  assert.equal(triples.size, 12);
+  assert.ok(!triples.has('0,0,0'));
+  assert.ok(triples.has('3,0,0') && triples.has('0,0,1'));
+  return triples.size;
+}
+
 checkWitness();
 const result = checkUpperBound();
+const table = checkDivisibility();
+const directions = checkLogs(table);
+const familyDistances = checkFamily();
 console.log('Verified the 27-point witness and both pairs at squared distance 28.');
 console.log(JSON.stringify(result));
+console.log(`Divisibility table verified; search logs cover all ${directions} directions through squared diameter 196 with no set found.`);
+console.log(`The 16-point family has at most ${familyDistances} distances for every integer t.`);

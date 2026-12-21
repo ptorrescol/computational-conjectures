@@ -1,0 +1,13 @@
+size 28 filter true requirements [(3, 5), (4, 3), (7, 2), (9, 2), (12, 1), (13, 1), (16, 1), (19, 1), (21, 1), (25, 1), (27, 1)]
+d 139 v (10,3) norms 48 lens 200 nodes 55440358 lists 270370 cliqueNodes 270370 feasible 0 sec 13.02 total 13.0
+d 144 v (12,0) norms 49 lens 199 nodes 515323355 lists 10778995 cliqueNodes 10778995 feasible 0 sec 114.69 total 127.7
+d 147 v (7,7) norms 50 lens 208 nodes 2024117407 lists 37117500 cliqueNodes 137906142 feasible 0 sec 414.88 total 542.6
+d 147 v (11,2) norms 50 lens 208 nodes 247696801 lists 2117856 cliqueNodes 2117970 feasible 0 sec 48.48 total 591.1
+d 148 v (8,6) norms 51 lens 215 nodes 87371259 lists 440085 cliqueNodes 440085 feasible 0 sec 21.21 total 612.3
+d 151 v (9,5) norms 52 lens 220 nodes 91217811 lists 487209 cliqueNodes 487209 feasible 0 sec 23.06 total 635.4
+d 156 v (10,4) norms 53 lens 223 nodes 238244832 lists 1570989 cliqueNodes 1570989 feasible 0 sec 56.79 total 692.2
+d 157 v (12,1) norms 54 lens 230 nodes 129116956 lists 307280 cliqueNodes 307280 feasible 0 sec 32.87 total 725.0
+d 163 v (11,3) norms 55 lens 232 nodes 157454294 lists 479569 cliqueNodes 479569 feasible 0 sec 41.43 total 766.5
+d 169 v (8,7) norms 56 lens 238 nodes 365658364 lists 1316591 cliqueNodes 1316591 feasible 0 sec 80.09 total 846.6
+d 169 v (13,0) norms 56 lens 238 nodes 2249766939 lists 19800849 cliqueNodes 19802329 feasible 0 sec 342.27 total 1188.9
+DONE 134..169
