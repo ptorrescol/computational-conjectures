@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Abar}{\bar A}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\im}{Im}
+\title{Real roots of a matching determinant\\ averaged over labellings}
+\author{Pablo Torres}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+Let $G$ be a finite simple graph on $n$ vertices. A labelling $\lambda$ numbers the vertices from $1$ to $n$, and we orient every edge from its smaller label to its larger one. Let $X_\lambda$ be the skew-adjacency matrix of this orientation, so $(X_\lambda)_{vw}=1$ if $v\to w$, $-1$ if $w\to v$, and $0$ if $v,w$ are not adjacent. The matrix $iX_\lambda$ is Hermitian, so $\det(xI+iX_\lambda)$ has only real roots. Write
+\[
+ \Abar(G;x)=\frac1{n!}\sum_\lambda \det(xI+iX_\lambda).
+\]
+This is $\Abar(G;x,-1)$ in the notation of Mira-Alban\'es, whose Conjecture 6.6 states that it has only real roots \cite{M}. An average of polynomials with real roots can have nonreal roots, so the statement needs an argument. I prove it from a more general fact about random Hermitian matrices, and then compare the largest root of $\Abar(G;x)$ with that of the matching polynomial.
+
+\section*{Averaging one vertex at a time}
+
+Let $V$ be a finite set, and attach to each $v\in V$ a random variable $U_v$, all of them independent. Consider a random Hermitian matrix $H$ indexed by $V$ in which $H_{vw}$ depends only on $U_v$ and $U_w$, and $H_{vv}$ depends only on $U_v$. For simplicity assume the entries are bounded.
+
+\begin{theorem}\label{main}
+Let $z=(z_v)_{v\in V}$ be complex numbers with $\im z_v>0$ for all $v$. Then $\E\det(\operatorname{diag}(z)-H)\neq0$. In particular $\E\det(xI-H)$ has only real roots.
+\end{theorem}
+
+\begin{proof}
+We use induction on the number of vertices whose variable is not constant, for all such matrices at once. If every variable is constant, $H$ is a fixed Hermitian matrix. If $(\operatorname{diag}(z)-H)u=0$, the imaginary part of $u^*(\operatorname{diag}(z)-H)u$ is $\sum_v \im(z_v)|u_v|^2=0$, so $u=0$ and the determinant is not zero.
+
+Otherwise choose $v$ with $U_v$ not constant and condition on $U_v=a$. The determinant has degree one in $z_v$, and the coefficient of $z_v$ is the determinant with row and column $v$ removed. Hence the conditional expectation has the form
+\[
+ P_a(z)=z_v\,Q(z')-R_a(z'),
+\]
+where $z'$ omits $z_v$. The matrix with $v$ removed does not involve $U_v$, so by independence $Q$ does not depend on $a$. Both $Q$ and $P_a$ come from matrices with fewer nonconstant variables. By induction neither vanishes when all the variables have positive imaginary part. For fixed $z'$ the number $R_a(z')/Q(z')$ is the zero of $P_a$ in $z_v$, so $\im\bigl(R_a(z')/Q(z')\bigr)\le0$ for every $a$. Averaging over $a$ preserves this inequality. Therefore
+\[
+ \E\det(\operatorname{diag}(z)-H)=Q(z')\Bigl(z_v-\frac{\E_a R_a(z')}{Q(z')}\Bigr)
+\]
+is not zero when $\im z_v>0$.
+
+For the last statement put $z_v=x$ for all $v$. The polynomial $\E\det(xI-H)$ is real, because each characteristic polynomial is, and it has no root in the upper half-plane. Its nonreal roots come in conjugate pairs, so there are none.
+\end{proof}
+
+Independence is what makes $Q$ the same for every $a$. The matrices that occur for different values of $U_v$ agree outside one row and column, and the averaged minor $Q$ interlaces all of them.
+
+\begin{corollary}[Conjecture 6.6 of \cite{M}]\label{conj}
+For every graph $G$, all roots of $\Abar(G;x)$ are real.
+\end{corollary}
+\begin{proof}
+Let the $U_v$ be independent and uniform on $[0,1]$. With probability one they are distinct, and their order is then a uniformly random labelling. Set $H_{vw}=-i\sgn(U_w-U_v)$ for adjacent $v,w$ and $H_{vw}=0$ otherwise. This matrix is Hermitian and equals $-iX_\lambda$ for the labelling given by the order. Hence $\E\det(xI-H)=\Abar(G;x)$, and Theorem \ref{main} applies.
+\end{proof}
+
+\section*{Interlacing and a good labelling}
+
+For a polynomial $p$ with only real roots let $\rho(p)$ be its largest root. Write $\rho(\Abar(G))$ for that of $\Abar(G;x)$, and set $\Abar(\varnothing;x)=1$ for the empty graph.
+
+\begin{lemma}\label{inter}
+In the proof of Theorem \ref{main} set all $z_v=x$, and let $q_1$ be the largest root of $Q$. Each $P_a$, and also $P=\E_aP_a$, has a root in $[q_1,\infty)$ and at most one root in $(q_1,\infty)$. In particular $\rho(\Abar(G-v))\le\rho(\Abar(G))$ for each vertex $v$.
+\end{lemma}
+\begin{proof}
+The rational function $R_a/Q$ is real on the real line and has nonpositive imaginary part on the upper half-plane. The degree of $R_a$ is at most that of $Q$. Hence its poles are simple with nonnegative residues, and
+\[
+ \frac{P_a(x)}{Q(x)}=x-c_a-\sum_j\frac{m_j}{x-q_j},\qquad m_j\ge0,
+\]
+where $q_1>q_2>\cdots$ are the distinct roots of $Q$. This function is strictly increasing on $(q_1,\infty)$ and tends to infinity, so it has at most one zero there. If $m_1>0$ it tends to $-\infty$ at $q_1$ and has a zero in $(q_1,\infty)$. If $m_1=0$ it is finite at $q_1$ and $P_a(q_1)=0$. The same reasoning applies to $P$. For $\Abar(G)$, the polynomial $Q$ is $\Abar(G-v)$.
+\end{proof}
+
+\begin{corollary}
+Some labelling $\lambda$ satisfies $\rho(\det(xI+iX_\lambda))\le\rho(\Abar(G))$.
+\end{corollary}
+\begin{proof}
+Let $x>\rho(P)$ in Lemma \ref{inter}. Then $P(x)>0$, so $P_a(x)>0$ for a set of values $a$ of positive probability. Since $x>q_1$, and $P_a$ is negative between $q_1$ and any root it has above $q_1$, we get $\rho(P_a)<x$. Thus fixing one variable suitably raises the largest root by less than any prescribed $\varepsilon>0$. Fix all $n$ variables in turn, avoiding the null set of ties. For every $\varepsilon>0$ this gives a labelling with largest root below $\rho(\Abar(G))+n\varepsilon$. There are finitely many labellings, so one of them works for all $\varepsilon$.
+\end{proof}
+
+\section*{Comparison with the matching polynomial}
+
+Let $M(G;x)=\sum_k(-1)^k m_k(G)x^{n-2k}$ be the matching polynomial, where $m_k(G)$ is the number of matchings with $k$ edges. Let $\tau_k>0$ be the coefficient of $t^{k-1}$ in $\tan t$ for even $k$, so $\tau_4=1/3$ and $\tau_6=2/15$. Theorem 6.3 of \cite{M} says, at the present weights, that
+\begin{equation}\label{expansion}
+ \Abar(G;x)=\sum_{F}\Bigl(\prod_{C\in F}(-2\tau_{|C|})\Bigr)M(G-V(F);x),
+\end{equation}
+where $F$ runs over all families of disjoint even cycles, including the empty one. Every even cycle has a negative weight.
+
+\begin{theorem}\label{compare}
+Let $\rho(G)$ be the largest adjacency eigenvalue of $G$. Then
+\[
+ \rho(M(G))\le\rho(\Abar(G))\le\rho(G).
+\]
+If $G$ is connected, the first inequality is an equality exactly when $G$ has no even cycle.
+\end{theorem}
+
+We first show that for connected graphs, deleting a vertex strictly lowers the largest root.
+
+\begin{lemma}\label{strict}
+If $G$ is connected and has at least two vertices, then $\rho(\Abar(G-v))<\rho(\Abar(G))$ for every vertex $v$.
+\end{lemma}
+\begin{proof}
+We use induction on the number of vertices. Suppose the two roots are equal, with common value $\rho$. Since $\Abar$ is multiplicative over components, some component $K$ of $G-v$ has $\rho(\Abar(K))=\rho$. Let $G'$ be the subgraph induced on $K\cup\{v\}$, which is connected. By Lemma \ref{inter} its largest root is also $\rho$. In \eqref{expansion}, and in the matchings that it involves, $v$ is uncovered, or lies in an edge, or lies in an even cycle. Sorting the terms in this way gives
+\[
+ \Abar(G';x)=x\,\Abar(K;x)-\sum_{w\sim v}\Abar(K-w;x)-\sum_{C\ni v}2\tau_{|C|}\,\Abar(G'-V(C);x),
+\]
+with $w$ running over neighbours of $v$ in $K$ and $C$ over even cycles of $G'$ through $v$. At $x=\rho$ the left side and the first term on the right vanish. By Lemma \ref{inter} the remaining polynomials have no root above $\rho$, so their values at $\rho$ are nonnegative. Hence all of them vanish, and $\Abar(K-w;\rho)=0$ for a neighbour $w$ of $v$ in $K$. If $K$ is a single vertex this says $1=0$. Otherwise $\rho(\Abar(K-w))=\rho=\rho(\Abar(K))$, which contradicts the induction hypothesis for the connected graph $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{compare}]
+The expansion \eqref{expansion} can be inverted by changing the signs of the weights:
+\begin{equation}\label{inverse}
+ M(G;x)=\sum_F\Bigl(\prod_{C\in F}2\tau_{|C|}\Bigr)\Abar(G-V(F);x).
+\end{equation}
+Indeed, insert \eqref{expansion} on the right. The total coefficient of $M(G-V(F);x)$ is $\prod_{C\in F}(2\tau_{|C|}-2\tau_{|C|})$, which is zero unless $F$ is empty.
+
+Let $x\ge\rho(\Abar(G))$. By Lemma \ref{inter} no term in \eqref{inverse} is negative, and the term with $F$ empty is $\Abar(G;x)$. So $M(G;x)\ge\Abar(G;x)$, which is positive for $x>\rho(\Abar(G))$. This proves the first inequality.
+
+For the second, the entries of $iX_\lambda$ have the same absolute values as those of the adjacency matrix, so every eigenvalue of $-iX_\lambda$ is at most $\rho(G)$. Each polynomial in the average is then positive for $x>\rho(G)$.
+
+If $G$ has no even cycle, \eqref{expansion} gives $\Abar(G)=M(G)$. Suppose that $G$ is connected and contains an even cycle $C$, and put $\rho=\rho(\Abar(G))$. Lemmas \ref{strict} and \ref{inter} give $\rho(\Abar(G-V(C)))<\rho$, or $G-V(C)$ is empty. In both cases the term with $F=\{C\}$ in \eqref{inverse} is positive at $\rho$. Hence $M(G;x)>0$ for all $x\ge\rho$, and $\rho(M(G))<\rho$.
+\end{proof}
+
+\begin{example}
+For the four-cycle, $M=x^4-4x^2+2$ and $\Abar=x^4-4x^2+\frac43$. The largest roots are $\sqrt{2+\sqrt2}\approx1.848$ and $\sqrt{2+\sqrt{8/3}}\approx1.906$, and $\rho(C_4)=2$. For the complete graph all labellings give the same polynomial up to a permutation of the vertices, so $\Abar(K_n;x)$ is itself one of the determinants.
+\end{example}
+
+\section*{Relation to earlier work and what remains}
+
+Averaging characteristic polynomials that share an interlacing polynomial is the method of Marcus, Spielman and Srivastava \cite{MSS}. Hall, Puder and Sawin \cite{HPS} prove a general averaging theorem for independent random unitaries of rank one and apply it to random labels on the edges of a graph. Here the randomness sits on the vertices, and the directions of different edges are dependent. I have not found Theorem \ref{main} or Theorem \ref{compare} in the literature, although the first uses only standard tools and may be known in another form.
+
+Remark 6.7 of \cite{M} asks whether $\Abar(G)$ is itself the determinant of a matrix attached to $G$. The argument above gives real roots without producing such a matrix, and that question stays open here.
+
+\begin{thebibliography}{3}
+\bibitem{HPS} C.~Hall, D.~Puder and W.~F.~Sawin, \emph{Ramanujan coverings of graphs}, \href{https://arxiv.org/abs/1506.02335}{arXiv:1506.02335}, Theorem 4.2.
+\bibitem{MSS} A.~W.~Marcus, D.~A.~Spielman and N.~Srivastava, \emph{Interlacing families I: Bipartite Ramanujan graphs of all degrees}, Ann.\ of Math.\ (2) \textbf{182} (2015), 307--325.
+\bibitem{M} J.~J.~Mira-Alban\'es, \emph{On matching polynomials and matching matrices of graphs}, \href{https://arxiv.org/abs/2612.29742v1}{arXiv:2612.29742v1}, Theorem 6.3, Conjecture 6.6 and Remark 6.7.
+\end{thebibliography}
+\end{document}

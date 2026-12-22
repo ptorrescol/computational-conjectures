@@ -1,0 +1,14 @@
+{
+  "id": "mira-albanes-label-averaged-matching-determinant",
+  "title": "Real roots of a matching determinant averaged over labellings",
+  "source": {
+    "doi": "10.48550/arXiv.2612.29742",
+    "statement": "Conjecture 6.6, arXiv v1",
+    "page": null
+  },
+  "verification": "analytic proof with exact small-order checks",
+  "originality": "priority open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}
