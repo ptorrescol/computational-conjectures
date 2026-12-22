@@ -148,6 +148,11 @@ function check(adj, n, perms) {
   sum.forEach((x, i) => assert.equal(SCALE * x, perms.length * formula[i]));
   const A = sturm(formula);
   assert(realRooted(A));
+  const degree = Math.max(...adj.map((m) => m.toString(2).replaceAll('0', '').length));
+  if (degree >= 2) {
+    const bound = (2 / Math.PI) * (Math.sqrt(degree - 1) + 1) ** 2;
+    assert.equal(above(A, BigInt(Math.floor(bound * 1e6) - 1), 1000000n), 0);
+  }
   if (!connected(adj, n)) return 'disconnected';
   const M = matching(adj, (1 << n) - 1);
   if (!evenCycles(adj, n).length) {
@@ -182,7 +187,7 @@ function main() {
   const perms = permutations(6);
   for (const [name, edges] of Object.entries(six)) {
     assert.equal(check(graph(6, edges), 6, perms), 'strict');
-    console.log(`${name}: average, real roots and strict comparison checked`);
+    console.log(`${name}: average, real roots, comparison and degree bound checked`);
   }
 }
 main();

@@ -11,6 +11,7 @@
 \newcommand{\Abar}{\bar A}
 \DeclareMathOperator{\sgn}{sgn}
 \DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
 \title{Real roots of a matching determinant\\ averaged over labellings}
 \author{Pablo Torres}
 \date{22 December 2026}
@@ -21,7 +22,7 @@ Let $G$ be a finite simple graph on $n$ vertices. A labelling $\lambda$ numbers 
 \[
  \Abar(G;x)=\frac1{n!}\sum_\lambda \det(xI+iX_\lambda).
 \]
-This is $\Abar(G;x,-1)$ in the notation of Mira-Alban\'es, whose Conjecture 6.6 states that it has only real roots \cite{M}. An average of polynomials with real roots can have nonreal roots, so the statement needs an argument. I prove it from a more general fact about random Hermitian matrices, and then compare the largest root of $\Abar(G;x)$ with that of the matching polynomial.
+This is $\Abar(G;x,-1)$ in the notation of Mira-Alban\'es, whose Conjecture 6.6 states that it has only real roots \cite{M}. An average of polynomials with real roots can have nonreal roots, so the statement needs an argument. A computer-checked proof of the conjecture was posted on 21 December 2026 \cite{T}, the day before the first version of this note. I found it afterwards. The proof here comes from a more general fact about random Hermitian matrices. I then compare the largest root of $\Abar(G;x)$ with that of the matching polynomial and bound it in terms of the maximum degree.
 
 \section*{Averaging one vertex at a time}
 
@@ -71,7 +72,7 @@ The rational function $R_a/Q$ is real on the real line and has nonpositive imagi
 where $q_1>q_2>\cdots$ are the distinct roots of $Q$. This function is strictly increasing on $(q_1,\infty)$ and tends to infinity, so it has at most one zero there. If $m_1>0$ it tends to $-\infty$ at $q_1$ and has a zero in $(q_1,\infty)$. If $m_1=0$ it is finite at $q_1$ and $P_a(q_1)=0$. The same reasoning applies to $P$. For $\Abar(G)$, the polynomial $Q$ is $\Abar(G-v)$.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{good}
 Some labelling $\lambda$ satisfies $\rho(\det(xI+iX_\lambda))\le\rho(\Abar(G))$.
 \end{corollary}
 \begin{proof}
@@ -125,15 +126,74 @@ If $G$ has no even cycle, \eqref{expansion} gives $\Abar(G)=M(G)$. Suppose that 
 For the four-cycle, $M=x^4-4x^2+2$ and $\Abar=x^4-4x^2+\frac43$. The largest roots are $\sqrt{2+\sqrt2}\approx1.848$ and $\sqrt{2+\sqrt{8/3}}\approx1.906$, and $\rho(C_4)=2$. For the complete graph all labellings give the same polynomial up to a permutation of the vertices, so $\Abar(K_n;x)$ is itself one of the determinants.
 \end{example}
 
+\section*{A bound from the maximum degree}
+
+Heilmann and Lieb proved that $\rho(M(G))\le2\sqrt{\Delta-1}$ when $G$ has maximum degree $\Delta\ge2$ \cite{HL}. The even cycles make $\Abar(G)$ larger, and complete graphs show that it can grow linearly in $\Delta$. The next theorem finds the right constant.
+
+\begin{theorem}\label{degree}
+Let $G$ have maximum degree $\Delta\ge2$ and put $d=\Delta-1$. Then
+\[
+ \rho(\Abar(G))\le\min_{0<s<\pi/2}\Bigl(\frac ds+\tan s\Bigr)<\frac2\pi\bigl(\sqrt{\Delta-1}+1\bigr)^2 .
+\]
+\end{theorem}
+
+\begin{corollary}\label{acyclic}
+Every graph of maximum degree $\Delta\ge2$ has an acyclic orientation for which all eigenvalues of $iX$ have absolute value less than $\frac2\pi(\sqrt{\Delta-1}+1)^2=\frac2\pi\Delta+O(\sqrt\Delta)$. The constant $\frac2\pi$ cannot be lowered.
+\end{corollary}
+\begin{proof}
+The labelling from Corollary \ref{good} gives an acyclic orientation, and the eigenvalues of $iX_\lambda$ are symmetric about zero. For the last claim take $G=K_{\Delta+1}$. Each acyclic orientation of it is the transitive tournament, for which the largest eigenvalue of $iX$ is $\cot\frac{\pi}{2(\Delta+1)}$. This is asymptotic to $\frac2\pi\Delta$.
+\end{proof}
+
+The trivial bound is $\Delta$, and the closed form is smaller exactly when $\Delta\ge12$. If all orientations are allowed, their average is $M(G)$ \cite[Proposition 6.4]{M}, which leads to the much smaller scale $2\sqrt{\Delta-1}$. The corollary measures the cost of asking for no directed cycle.
+
+The proof works for other vertex models. Let $h$ be a bounded measurable function on $\Omega\times\Omega$, for a probability space $\Omega$, with $h(b,a)=\overline{h(a,b)}$. Let $K$ be the integral operator with kernel $h$, which is self-adjoint and Hilbert--Schmidt, and assume $K\ne0$. Give the vertices independent random points $U_v$ of $\Omega$, and set $H_{vw}=h(U_v,U_w)$ on edges and $0$ elsewhere. Write $P_G(x)=\E\det(xI-H)$ and
+\[
+ F(s)=\sum_{k\ge2}|\tr K^k|\,s^{k-1},\qquad 0\le s<1/\|K\|.
+\]
+
+\begin{theorem}\label{kernel}
+If $G$ has maximum degree $\Delta\ge2$ and $d=\Delta-1$, then $\rho(P_G)\le\min_{s}\bigl(\frac ds+F(s)\bigr)$, where $0<s<1/\|K\|$.
+\end{theorem}
+\begin{proof}
+Expand the determinant over permutations. Factors on disjoint cycles are independent. A fixed point contributes $x$, a transposition on an edge contributes $-\E|h|^2=-\tr K^2$, and the two directions of a cycle of length $k\ge3$ contribute $-2\tr K^k$. Sorting by the role of a vertex $v$ of a graph $J$ gives
+\begin{equation}\label{rec}
+ P_J=x\,P_{J-v}-\tr K^2\sum_{w\sim v}P_{J-v-w}-\sum_{C\ni v}2\tr K^{|C|}\,P_{J-V(C)} .
+\end{equation}
+
+The function $d/s+F(s)$ is convex and tends to infinity at both ends, because $\tr K^k\ge\|K\|^k$ for even $k$. Let $s$ be its minimizer, $r=s/d$, and take $x>d/s+F(s)$. We show by induction on the number of vertices that every induced subgraph $J$ of $G$ satisfies $P_J(x)>0$, and that
+\begin{equation}\label{ratio}
+ P_{J-v}(x)\le r\,P_J(x)\quad\text{whenever $v$ has degree at most $d$ in $J$.}
+\end{equation}
+For the empty graph $P=1$. Let $v$ have degree $\delta$ in $J$ and divide \eqref{rec} by $P_{J-v}(x)>0$. A neighbour $w$ of $v$ has degree at most $d$ in $J-v$, so $P_{J-v-w}\le r\,P_{J-v}$. For a cycle $v,w_1,\dots,w_{k-1}$ delete $w_1,w_2,\dots$ from $J-v$ in this order. Each $w_j$ has already lost a neighbour when it is deleted, so its degree is then at most $d$, and \eqref{ratio} gives $P_{J-V(C)}\le r^{k-1}P_{J-v}$. There are at most $\frac12\delta d^{k-2}$ cycles of length $k$ through $v$. As $dr=s$, we obtain
+\[
+ \frac{P_J(x)}{P_{J-v}(x)}\ge x-\frac\delta d\sum_{k\ge2}|\tr K^k|\,s^{k-1}=x-\frac\delta dF(s).
+\]
+If $\delta\le d$, the right side is greater than $d/s=1/r$, which proves both claims. If $\delta=d+1$, it is greater than $\frac ds-\frac1dF(s)$. The series $F$ has nonnegative coefficients and starts in degree one, so $F(s)\le sF'(s)=d/s$, where the equality holds at the minimizer. Hence $\frac ds-\frac1dF(s)\ge\frac{d-1}s\ge0$ and $P_J(x)>0$. Taking $J=G$ shows that $P_G$ has no root above $d/s+F(s)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{degree}]
+Use the kernel $h(a,b)=-i\sgn(b-a)$ on $[0,1]$. The eigenvalues of $K$ are $\pm\frac{2}{(2j+1)\pi}$ for $j\ge0$. Hence $\tr K^k=0$ for odd $k$, and the partial fractions of the tangent give
+\[
+ F(s)=\sum_{j\ge0}\frac{2\mu_j^2s}{1-\mu_j^2s^2}=\tan s,\qquad \mu_j=\frac2{(2j+1)\pi}.
+\]
+(This also reproves \eqref{expansion}.) Theorem \ref{kernel} gives the first bound. For $0<s<\frac\pi2$ we have $\tan s=\cot(\frac\pi2-s)<1/(\frac\pi2-s)$, and by the Cauchy--Schwarz inequality the minimum of $\frac ds+\frac1{\pi/2-s}$ is $\frac2\pi(\sqrt d+1)^2$.
+\end{proof}
+
+For a fixed kernel, Theorem \ref{kernel} gives $\rho(P_G)\le\|K\|\Delta+O(\sqrt\Delta)$. If only the first term $s\tr K^2$ of $F$ is kept, with $\tr K^2=1$, the minimum is $2\sqrt d$, which is the bound of Heilmann and Lieb.
+
 \section*{Relation to earlier work and what remains}
 
-Averaging characteristic polynomials that share an interlacing polynomial is the method of Marcus, Spielman and Srivastava \cite{MSS}. Hall, Puder and Sawin \cite{HPS} prove a general averaging theorem for independent random unitaries of rank one and apply it to random labels on the edges of a graph. Here the randomness sits on the vertices, and the directions of different edges are dependent. I have not found Theorem \ref{main} or Theorem \ref{compare} in the literature, although the first uses only standard tools and may be known in another form.
+Averaging characteristic polynomials that share an interlacing polynomial is the method of Marcus, Spielman and Srivastava \cite{MSS}. Hall, Puder and Sawin \cite{HPS} prove a general averaging theorem for independent random unitaries of rank one and apply it to random labels on the edges of a graph. Here the randomness sits on the vertices, and the directions of different edges are dependent. The proof of the conjecture in \cite{T} replaces labels by finitely many blocks and passes to a limit. I have not found Theorems \ref{main}, \ref{compare}, \ref{degree} or \ref{kernel} in the literature, although the first uses only standard tools and may be known in another form.
+
+The lower-order term in Theorem \ref{degree} is probably not sharp. Between $\cot\frac{\pi}{2(\Delta+1)}$ and the upper bound there is a gap of order $\sqrt\Delta$.
 
 Remark 6.7 of \cite{M} asks whether $\Abar(G)$ is itself the determinant of a matrix attached to $G$. The argument above gives real roots without producing such a matrix, and that question stays open here.
 
-\begin{thebibliography}{3}
+\begin{thebibliography}{5}
 \bibitem{HPS} C.~Hall, D.~Puder and W.~F.~Sawin, \emph{Ramanujan coverings of graphs}, \href{https://arxiv.org/abs/1506.02335}{arXiv:1506.02335}, Theorem 4.2.
+\bibitem{HL} O.~J.~Heilmann and E.~H.~Lieb, \emph{Theory of monomer--dimer systems}, Comm.\ Math.\ Phys.\ \textbf{25} (1972), 190--232.
 \bibitem{MSS} A.~W.~Marcus, D.~A.~Spielman and N.~Srivastava, \emph{Interlacing families I: Bipartite Ramanujan graphs of all degrees}, Ann.\ of Math.\ (2) \textbf{182} (2015), 307--325.
 \bibitem{M} J.~J.~Mira-Alban\'es, \emph{On matching polynomials and matching matrices of graphs}, \href{https://arxiv.org/abs/2612.29742v1}{arXiv:2612.29742v1}, Theorem 6.3, Conjecture 6.6 and Remark 6.7.
+\bibitem{T} The Omega Institute, \emph{Prove Mira--Alban\'es Conjecture 6.6 on averaged matching determinants}, \href{https://github.com/the-omega-institute/trureturing/pull/46298}{trureturing pull request 46298}, 21 December 2026.
 \end{thebibliography}
 \end{document}
