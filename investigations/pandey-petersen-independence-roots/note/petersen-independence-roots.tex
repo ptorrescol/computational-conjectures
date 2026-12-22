@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\title{Nonreal roots for almost all\\ generalized Petersen graphs $GP(n,2)$}
+\author{Pablo Torres}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+
+The generalized Petersen graph $GP(n,k)$ has outer vertices $u_i$ and inner vertices $v_i$, with $i$ modulo $n$, and edges $u_iu_{i+1}$, $u_iv_i$ and $v_iv_{i+k}$. Its independence polynomial $I(GP(n,k),x)$ has as coefficient of $x^s$ the number of independent sets of size $s$. Pandey conjectured that for $n\ge2k+1$ all its roots are real if and only if $k$ is even \cite[Conjecture 4.1]{P}.
+
+Single counterexamples are already known. Bhattacharjee \cite{B} gives $GP(9,2)$ and $GP(7,3)$, credits Erlbacher with finding them first, and observes that $GP(7,2)\cong GP(7,3)$. This note shows that for $k=2$ the failure is the rule.
+
+\begin{theorem}\label{main}
+There is an $N$ such that $I(GP(n,2),x)$ has a nonreal root for every $n\ge N$.
+\end{theorem}
+
+If $n$ is odd, then $2\cdot\frac{n-1}2\equiv-1\pmod n$, which gives the known isomorphism $GP(n,2)\cong GP(n,\frac{n-1}2)$. For $n\equiv1\pmod4$ the parameter $\frac{n-1}2$ is even, so the theorem has the following consequence.
+
+\begin{corollary}
+The conjecture also fails for $GP(n,\frac{n-1}2)$ for all sufficiently large $n\equiv1\pmod4$. In particular it fails for infinitely many even values of $k$.
+\end{corollary}
+
+\section*{A transfer matrix}
+
+Go around the graph one index at a time. To decide whether $u_{i+1}$ and $v_{i+1}$ may be added to an independent set, we need to know which of $u_i$, $v_i$ and $v_{i-1}$ were chosen. Since $u_i$ and $v_i$ are adjacent, there are six possible states. Let $T(x)$ be the $6\times6$ matrix whose entry between two compatible states is $x^m$, where $m$ is the number of new vertices chosen, and whose other entries are zero. For $n\ge5$, independent sets of $GP(n,2)$ correspond to closed walks of length $n$, so
+\[
+ I(GP(n,2),x)=\tr T(x)^n=\sum_j\lambda_j(x)^n,
+\]
+where the $\lambda_j$ are the eigenvalues of $T$. The characteristic polynomial is $t\,P(x,t)$ with
+\begin{equation}\label{P}
+ P(x,t)=t^5-t^4-xt^3-(x+2x^2)t^2-(2x^2+3x^3)t-(x^3+x^4).
+\end{equation}
+
+\section*{Where the roots gather}
+
+Call an eigenvalue dominant at $x$ if no other eigenvalue has larger modulus. We use the theorem of Beraha, Kahane and Weiss in the form of Sokal \cite[Theorem 1.5]{S}. Suppose that $\lambda_1,\dots,\lambda_m$ are analytic in a domain $D$ and that no two of them satisfy $\lambda_i\equiv\omega\lambda_j$ with $|\omega|=1$. If two or more are dominant at $x^*\in D$, then every neighbourhood of $x^*$ contains a zero of $\sum_j\lambda_j^n$ for all sufficiently large $n$. So it is enough to find such a point $x^*$ off the real line.
+
+\begin{lemma}\label{cert}
+Let $L$ be the segment from $p=-\frac34+0.04i$ to $q=-\frac34+0.09i$. For every $x\in L$ the polynomial $P(x,\cdot)$ has five distinct roots, so they form five continuous functions $\lambda_1,\dots,\lambda_5$ on $L$. At $p$ their moduli are pairwise different. The unique dominant root at $p$ and the unique dominant root at $q$ belong to different functions.
+\end{lemma}
+
+\begin{proof}
+This is a finite computation. Let $z_1,\dots,z_5$ be distinct numbers. By a theorem of Smith \cite{Sm}, the roots of a monic polynomial $f$ of degree five lie in the union of the discs
+\[
+ |t-z_i|\le\frac{5\,|f(z_i)|}{\prod_{j\ne i}|z_i-z_j|},
+\]
+and if the discs are pairwise disjoint, each contains exactly one root. Divide $L$ into $200$ equal pieces. On each piece fix approximate roots at the midpoint as the $z_i$, and bound $|P(x,z_i)|$ for all $x$ in the piece. The program \texttt{verify.cjs} does this with integer arithmetic and explicit error radii. The five discs are disjoint on every piece. On neighbouring pieces, a disc meets no disc with a different index. As the pieces share an endpoint, this fixes the labels along $L$. At the two ends the moduli are, to six decimals,
+\[
+\begin{array}{c|ccccc}
+ & \lambda_1&\lambda_2&\lambda_3&\lambda_4&\lambda_5\\\hline
+ p & 0.808672&0.788793&0.304368&0.696957&0.792726\\
+ q & 0.822340&0.844570&0.330172&0.634936&0.786580
+\end{array}
+\]
+and the discs are small enough to certify the strict inequalities. Thus $\lambda_1$ is dominant at $p$ and $\lambda_2$ at $q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Suppose that at every point of $L$ exactly one of the functions in Lemma \ref{cert} were dominant. For each $j$ the set of $x\in L$ where $|\lambda_j|$ is strictly larger than all the other moduli is open in $L$. These sets would be disjoint and cover $L$, and at least two of them are nonempty. This is impossible because $L$ is connected. So there is a point $x^*\in L$ with at least two dominant eigenvalues.
+
+The roots are simple on $L$, so they extend to analytic functions on a simply connected neighbourhood $D$ of $L$, which we may take inside the upper half-plane. If $\lambda_i\equiv\omega\lambda_j$ on $D$ with $|\omega|=1$ and $i\ne j$, then $|\lambda_i(p)|=|\lambda_j(p)|$, which contradicts Lemma \ref{cert}. The sixth eigenvalue is zero and does not contribute to the sum. The theorem quoted above now gives, for all large $n$, a root of $I(GP(n,2),x)$ in $D$, and such a root is not real.
+\end{proof}
+
+\section*{What remains}
+
+The argument does not give a value for $N$. Exact root counts found nonreal roots for all $9\le n\le26$ except $n=12$ and $n=13$, so it would be interesting to know whether these are the last exceptions. The same method can be tried for each fixed even $k\ge4$, with a larger matrix. I have not done this. I have not found Theorem \ref{main} in earlier work.
+
+\begin{thebibliography}{4}
+\bibitem{B} D.~Bhattacharjee, \emph{The parity conjecture for independence polynomials of generalized Petersen graphs contradicts itself}, \href{https://github.com/creelie/eConjectureGPParity}{github.com/creelie/eConjectureGPParity}, 2026.
+\bibitem{P} R.~Pandey, \emph{Parity-dependent real-rootedness in independence polynomials of generalized Petersen graphs}, \href{https://arxiv.org/abs/2601.03293v1}{arXiv:2601.03293v1}.
+\bibitem{Sm} B.~T.~Smith, \emph{Error bounds for zeros of a polynomial based upon Gerschgorin's theorems}, J.\ ACM \textbf{17} (1970), 661--674.
+\bibitem{S} A.~D.~Sokal, \emph{Chromatic roots are dense in the whole complex plane}, Combin.\ Probab.\ Comput.\ \textbf{13} (2004), 221--261, \href{https://arxiv.org/abs/cond-mat/0012369}{arXiv:cond-mat/0012369}.
+\end{thebibliography}
+\end{document}

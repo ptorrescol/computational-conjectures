@@ -1,0 +1,14 @@
+{
+  "id": "pandey-petersen-independence-roots",
+  "title": "Nonreal roots for almost all generalized Petersen graphs GP(n,2)",
+  "source": {
+    "doi": "10.48550/arXiv.2601.03293",
+    "statement": "Conjecture 4.1, arXiv v1",
+    "page": null
+  },
+  "verification": "analytic argument with an exact eigenvalue certificate",
+  "originality": "isolated counterexamples are earlier work; priority of the statement for all large n open",
+  "independent_review": "pending",
+  "publication": "repository research note",
+  "zenodo": null
+}

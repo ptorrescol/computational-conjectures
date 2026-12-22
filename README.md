@@ -61,6 +61,7 @@ Each investigation records its contribution, related work, and review status.
 | [Fernando and Kousik, permutation polynomial questions](investigations/fernando-kousik-g-polynomial-questions-6-1-and-6-3/) | Classification at q=4 and exclusions for larger q outside degree four, with an additional degree-four obstruction | Partial |
 | [Sharp bound and uniqueness for cross-intersecting matchings of triples](investigations/furedi-imolay-schweitzer-cross-intersecting-matchings/) | Sharp bound of 24. Up to relabeling, the affine-plane example is the only violation of the proposed bound of 20. | Aharoni, Berger, Guo and Kotlar published the example. This investigation proves sharpness and uniqueness. Independent review is pending. |
 | [Mira-Albanés, Conjecture 6.6](investigations/mira-albanes-label-averaged-matching-determinant/) | The matching determinant averaged over all labellings has only real roots, and its largest root is at least that of the matching polynomial | Analytic proof and exact small-graph checks available. Independent review and priority are pending. |
+| [Pandey, Conjecture 4.1](investigations/pandey-petersen-independence-roots/) | The independence polynomial of GP(n,2) has a nonreal root for every sufficiently large n | Earlier refutations by single graphs are credited. Analytic argument with an exact eigenvalue certificate. Independent review and priority are pending. |
 
 ## Research approach
 
